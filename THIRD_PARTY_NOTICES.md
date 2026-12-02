@@ -130,6 +130,5 @@ published or licensed the profile.
 Once the license is available, record its source URL, rights holder, final terms
 and required notices here. The repository's MIT license covers its original
 code and does not replace the source profile's eventual license or establish a
-present license grant for the material transcribed from it. The license of
-MagicDraw the application does not establish the license of a user-authored
+present license grant for the material transcribed from it. The MagicDraw application's license does not govern a user-authored
 model exported from it.
