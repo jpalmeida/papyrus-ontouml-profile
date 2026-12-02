@@ -38,7 +38,7 @@ With the profile inside the project, Papyrus records it as a relative path. The 
 1. In the palette, pick **Class** and click in the diagram. Type the class name, for example `Person`.
 2. With the class selected, open **Properties → Profile**. Under **Applied stereotypes**, add a stereotype, for example `kind`. The class now shows «kind». Papyrus offers only the stereotypes that can be applied: abstract ones, such as `Sortal` or `Parthood`, are not listed.
 3. In the same tab, expand the stereotype and set its tags:
-   - **`restrictedTo`** starts empty. On an ultimate sortal, such as `kind`, `relator` or `type`, you can leave it empty: the validator then takes the stereotype's own nature, FUNCTIONAL_COMPLEX for `Person` as a «kind». Papyrus still shows the tag as empty, because the default is applied by the validator, not stored in the model. Every other class stereotype needs at least one nature set by hand.
+   - **`restrictedTo`** starts empty. On an ultimate sortal, such as `kind`, `relator` or `type`, you can leave it empty: the validator then takes the stereotype's own nature, FUNCTIONAL_COMPLEX for `Person` as a «kind». On a subkind, role, phase or historical role you can leave it empty too: it then has the natures of the ultimate sortal above it, so a «role» `Student` under `Person` is FUNCTIONAL_COMPLEX. Papyrus still shows the tag as empty, because the validator fills it in, not the model. Only non-sortals, such as `category` or `mixin`, need their natures set by hand.
    - **`order`** stays 1 for ordinary classes. Use 2 or more for a class whose instances are types, or `*` for an orderless one.
    - **`isPowertype`** stays false unless the class is a powertype.
 
@@ -46,14 +46,14 @@ Give every class exactly one OntoUML class stereotype. The `restrictedTo` values
 
 | Stereotype | `restrictedTo` | When left empty |
 | --- | --- | --- |
-| `kind` | FUNCTIONAL_COMPLEX | taken as FUNCTIONAL_COMPLEX |
-| `collective`, `quantity`, `relator`, `quality`, `event`, `situation`, `abstract` | the nature of the same name: COLLECTIVE, QUANTITY, RELATOR, … | taken as that nature |
-| `intrinsicMode`, `extrinsicMode` | INTRINSIC_MODE, EXTRINSIC_MODE | taken as that nature |
-| `type` | TYPE, with `order` 2 or more | taken as TYPE; `order` must still be set |
-| `subkind`, `role`, `phase`, `historicalRole` | the natures of the class they specialize | reported by `restrictedToNotEmpty` |
+| `kind` | exactly FUNCTIONAL_COMPLEX | taken as FUNCTIONAL_COMPLEX |
+| `collective`, `quantity`, `relator`, `quality`, `event`, `situation`, `abstract` | exactly the nature of the same name: COLLECTIVE, QUANTITY, RELATOR, … | taken as that nature |
+| `intrinsicMode`, `extrinsicMode` | exactly INTRINSIC_MODE, EXTRINSIC_MODE | taken as that nature |
+| `type` | exactly TYPE, with `order` 2 or more | taken as TYPE; `order` must still be set |
+| `subkind`, `role`, `phase`, `historicalRole` | the natures of the class they specialize, or some of them | taken from the ultimate sortal above it; reported by `restrictedToNotEmpty` when there is none, or more than one |
 | `category`, `mixin`, `roleMixin`, `phaseMixin`, `historicalRoleMixin` | every nature found among the classes that specialize it, for example FUNCTIONAL_COMPLEX and COLLECTIVE | reported by `restrictedToNotEmpty` |
 
-A class may never list a nature that one of its parents lacks. The validator reports this as `restrictionCompatibleSpecialization`.
+A class may never list a nature that one of its parents lacks. The validator reports this as `restrictionCompatibleSpecialization`. An ultimate sortal set to any nature other than its own, such as a «kind» restricted to EVENT, is reported as `ultimateSortalRestrictedToItsNature`.
 
 ### 6. Add generalizations and relations
 
@@ -110,7 +110,7 @@ mvn -q compile exec:java "-Dexec.args=validate examples/invalid.uml rules"
 
 `.mvn/jvm.config` silences the `sun.misc.Unsafe` warnings that Maven 3.9 prints on JDK 24 and later. It sets `--sun-misc-unsafe-memory-access=allow`. It also sets `-XX:+IgnoreUnrecognizedVMOptions`, so that JDKs older than 23, which do not know that option, still start.
 
-The valid example exits zero. The invalid example exits nonzero and reports 16 named findings: every rule fails at least once, and each class in it is named for what it breaks. The smoke script checks both the distributed XMI and an independently generated set of files. For a model path containing spaces, quote the argument inside `exec.args`, for example `'-Dexec.args=validate "my models/model.uml" rules'`.
+The valid example exits zero. The invalid example exits nonzero and reports 18 named findings: every rule fails at least once, and each class in it is named for what it breaks. The smoke script checks both the distributed XMI and an independently generated set of files. For a model path containing spaces, quote the argument inside `exec.args`, for example `'-Dexec.args=validate "my models/model.uml" rules'`.
 
 ## The profile
 
@@ -152,6 +152,7 @@ The valid example exits zero. The invalid example exits nonzero and reports 16 n
 - The profile is flat. The export's `ClassStereotypes`, `Association Stereotypes` and `Property Stereotypes` packages are not reproduced, so rules refer to `OntoUML::kind` and so on.
 - The export repeats the base Class extension on several sub-stereotypes, and gives `addOnly` its own extension. Here only the roots extend a metaclass, and the sub-stereotypes inherit it.
 - Each ultimate sortal has a default nature: `kind` has FUNCTIONAL_COMPLEX, `collective` has COLLECTIVE, …, `type` has TYPE. This is declared as `kind.defaults=restrictedTo:FUNCTIONAL_COMPLEX` in the properties file. The export has no such defaults. UML would need `restrictedTo` redefined in each sub-stereotype, and Ecore, which Papyrus turns stereotypes into, supports neither that nor defaults for multi-valued tags. The builder therefore records each default as an annotation on its stereotype in `OntoUML.profile.uml`. Papyrus ignores these annotations; the validator reads them.
+- Subordinate sortals inherit natures. This is declared as `Sortal.inherits=restrictedTo:UltimateSortal`: a sortal left without natures takes those of the single class above it that is decorated with an ultimate sortal. The export has no such rule. It is recorded as an annotation, like the defaults.
 - Not carried over: the stereotype `Natural`, which extends Element and is not used by anything else; the generalization sets between stereotypes, such as `{disjoint, complete}`, which are noted as comments in the properties file; and MagicDraw's own profiles and diagrams.
 
 ## Build the profile and samples
@@ -175,14 +176,15 @@ Saved files get XMI ids derived from each element's place in the model, such as 
 The validator loads the saved model, resolves cross-references, and requires the defined OntoUML profile on its root package. It runs two rule files, using the rule names and messages of the export:
 
 - `rules/ontouml.ocl` is a Complete OCL document over the profile's Ecore definition. It holds the rules that read only one class's tags: `nonTypeClassesHaveOrderOneAndPowertypeFalse`, `exclusiveTypeNatureImpliesHighOrderOrOrderless`, `mixedTypeNatureImpliesOrderless`, `mixedTypeNatureImpliesIsPowertypeFalse` and `typeOrderedAndRestrictedToType`. A `-- message <rule>: <text>` comment gives each rule's message. In Ecore, `order` is an integer, so `*` is written `-1`.
-- `rules/ontouml.evl` holds the rules that need several elements: `classesMustHaveExactlyOneStereotype`, `orderCompatibleSpecialization`, `restrictionCompatibleSpecialization`, `sortalMustSpecializeUltimateSortal`, `cantSpecializeMoreThanOneUltimateSortal`, `rigidSortalCantSpecializeAntiRigid`, `ultimateSortalCantSpecializeAnotherSortal`, `antiRigidSortalCannotSpecializeAbstractOrEvent` and `antiRigidNonSortalCannotSpecializeAbstractOrEvent`. The model is registered as `OntoUML`, and the rules reach UML generalizations through each stereotype application's `base_Class`. [Epsilon Validation Language reference](https://eclipse.dev/epsilon/doc/evl/)
+- `rules/ontouml.evl` holds the rules that need several elements: `classesMustHaveExactlyOneStereotype`, `orderCompatibleSpecialization`, `restrictionCompatibleSpecialization`, `sortalMustSpecializeUltimateSortal`, `cantSpecializeMoreThanOneUltimateSortal`, `rigidSortalCantSpecializeAntiRigid`, `ultimateSortalCantSpecializeAnotherSortal`, `antiRigidSortalCannotSpecializeAbstractOrEvent`, `antiRigidNonSortalCannotSpecializeAbstractOrEvent` and the added `ultimateSortalRestrictedToItsNature`. The model is registered as `OntoUML`, and the rules reach UML generalizations through each stereotype application's `base_Class`. [Epsilon Validation Language reference](https://eclipse.dev/epsilon/doc/evl/)
 
 Where the rules depart from the export:
 
 - `sortalMustSpecializeUltimateSortal` looks for the ultimate sortal among all ancestors. The export's OCL looks only at parents and grandparents, so it rejects a «role» three levels below its «kind».
-- Before any rule runs, the validator fills each empty `restrictedTo` on an ultimate sortal with its default nature. This happens in memory only; the model file is not changed. All rules, OCL and EVL alike, therefore see the same natures. For example, a «role» under a «kind» with an empty `restrictedTo` is checked against FUNCTIONAL_COMPLEX.
+- Before any rule runs, the validator fills each empty `restrictedTo`. An ultimate sortal gets its default nature. A subordinate sortal then gets the natures of the single ultimate sortal above it. This happens in memory only; the model file is not changed. All rules, OCL and EVL alike, therefore see the same natures. For example, a «role» `Student` and its «kind» `Person`, both left empty, are both checked as FUNCTIONAL_COMPLEX.
+- `ultimateSortalRestrictedToItsNature` is added. It requires an ultimate sortal to be restricted to exactly its stereotype's nature, as recorded in the profile. The export checks this only for «type», in `typeOrderedAndRestrictedToType`, so a «type» set to another nature is reported by both rules.
 - `exclusiveTypeNatureImpliesHighOrderOrOrderless` ignores classes whose `restrictedTo` is still empty. In the export, an empty `restrictedTo` satisfies "all natures are TYPE", so every class left empty would fail it.
-- `restrictedToNotEmpty` is added. It enforces the `[1..*]` multiplicity of `restrictedTo`, which Papyrus does not enforce when a stereotype is applied. Ultimate sortals always pass it, through their default nature.
+- `restrictedToNotEmpty` is added. It enforces the `[1..*]` multiplicity of `restrictedTo`, which Papyrus does not enforce when a stereotype is applied. Ultimate sortals always pass it, and subordinate sortals pass it whenever there is a single ultimate sortal above them.
 - `cantSpecializeMoreThanOneUltimateSortal` has no message in the export, so it has one written here.
 
 Commit the declarative inputs, released profile, semantic models, and any diagram companions together when changing them. The `target/` directory is ignored.

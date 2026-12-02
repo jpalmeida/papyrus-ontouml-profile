@@ -258,6 +258,9 @@
     </ownedAttribute>
   </packagedElement>
   <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.Sortal" name="Sortal" isAbstract="true">
+    <eAnnotations xmi:id="_OntoUML.Sortal.eAnnotations0" source="org.example.profile/tag-inheritance">
+      <details xmi:id="_OntoUML.Sortal.eAnnotations0.details0" key="restrictedTo" value="UltimateSortal"/>
+    </eAnnotations>
     <generalization xmi:id="_OntoUML.Sortal.generalization0" general="_OntoUML.OntoUMLClass"/>
   </packagedElement>
   <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.NonSortal" name="NonSortal" isAbstract="true">

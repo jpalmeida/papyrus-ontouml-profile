@@ -49,9 +49,11 @@ final class Examples {
         Class university = ontoClass("University", "kind");
         person.createGeneralization(agent);
         university.createGeneralization(agent);
-        ontoClass("Child", "phase", FC).createGeneralization(person);
-        ontoClass("Adult", "phase", FC).createGeneralization(person);
-        Class student = ontoClass("Student", "role", FC);
+        // Child, Adult and Student leave restrictedTo empty too: a subordinate sortal then has the
+        // natures of the ultimate sortal it specializes (Person: FUNCTIONAL_COMPLEX).
+        ontoClass("Child", "phase").createGeneralization(person);
+        ontoClass("Adult", "phase").createGeneralization(person);
+        Class student = ontoClass("Student", "role");
         student.createGeneralization(person);
 
         Class enrollment = ontoClass("Enrollment", "relator");
@@ -74,8 +76,9 @@ final class Examples {
         tag(higherOrderType, "order", 3);
         higherOrderType.createGeneralization(typeCategory);
 
-        // sortalMustSpecializeUltimateSortal
-        ontoClass("Orphan", "role", FC);
+        // sortalMustSpecializeUltimateSortal, and restrictedToNotEmpty: with no ultimate sortal
+        // above it, Orphan has no natures to inherit
+        ontoClass("Orphan", "role");
 
         // restrictionCompatibleSpecialization
         Class organization = ontoClass("Organization", "kind", FC);
@@ -115,6 +118,9 @@ final class Examples {
         Class hybrid = ontoClass("Hybrid", "role", FC);
         hybrid.createGeneralization(person);
         hybrid.createGeneralization(organization);
+
+        // ultimateSortalRestrictedToItsNature
+        ontoClass("Party", "kind", "EVENT");
 
         // restrictedToNotEmpty: a non-sortal has no default nature
         ontoClass("Unspecified", "mixin");

@@ -37,6 +37,7 @@
       <generalization xmi:id="_Violations.Hybrid.generalization0" general="_Violations.Person"/>
       <generalization xmi:id="_Violations.Hybrid.generalization1" general="_Violations.Organization"/>
     </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_Violations.Party" name="Party"/>
     <packagedElement xmi:type="uml:Class" xmi:id="_Violations.Unspecified" name="Unspecified"/>
     <profileApplication xmi:id="_Violations.profileApplication0">
       <eAnnotations xmi:id="_Violations.profileApplication0.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML">
@@ -51,9 +52,7 @@
   <OntoUML:type xmi:id="_Violations.HigherOrderType.type" base_Class="_Violations.HigherOrderType" order="3">
     <restrictedTo>TYPE</restrictedTo>
   </OntoUML:type>
-  <OntoUML:role xmi:id="_Violations.Orphan.role" base_Class="_Violations.Orphan">
-    <restrictedTo>FUNCTIONAL_COMPLEX</restrictedTo>
-  </OntoUML:role>
+  <OntoUML:role xmi:id="_Violations.Orphan.role" base_Class="_Violations.Orphan"/>
   <OntoUML:kind xmi:id="_Violations.Organization.kind" base_Class="_Violations.Organization">
     <restrictedTo>FUNCTIONAL_COMPLEX</restrictedTo>
   </OntoUML:kind>
@@ -96,5 +95,8 @@
   <OntoUML:role xmi:id="_Violations.Hybrid.role" base_Class="_Violations.Hybrid">
     <restrictedTo>FUNCTIONAL_COMPLEX</restrictedTo>
   </OntoUML:role>
+  <OntoUML:kind xmi:id="_Violations.Party.kind" base_Class="_Violations.Party">
+    <restrictedTo>EVENT</restrictedTo>
+  </OntoUML:kind>
   <OntoUML:mixin xmi:id="_Violations.Unspecified.mixin" base_Class="_Violations.Unspecified"/>
 </xmi:XMI>

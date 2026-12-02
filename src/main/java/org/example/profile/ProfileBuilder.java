@@ -27,6 +27,13 @@ final class ProfileBuilder {
      */
     static final String TAG_DEFAULTS = "org.example.profile/tag-defaults";
 
+    /**
+     * Source of the annotation that lets an empty multi-valued tag take its values from an ancestor
+     * class: each detail maps a tag name to a stereotype, and the tag is copied from the single
+     * ancestor decorated with that stereotype (or a sub-stereotype of it), if there is exactly one.
+     */
+    static final String TAG_INHERITANCE = "org.example.profile/tag-inheritance";
+
     /** name:Type, then an optional [lower..upper] or [n], then an optional =default. */
     private static final Pattern TAG = Pattern.compile(
             "(\\w+)\\s*:\\s*(\\w+)\\s*(?:\\[\\s*(\\d+)\\s*(?:\\.\\.\\s*(\\d+|\\*)\\s*)?\\])?\\s*(?:=\\s*(.+))?");
@@ -107,10 +114,8 @@ final class ProfileBuilder {
             Stereotype stereotype = profile.getOwnedStereotype(name);
             for (String declaration : entries(spec, name + ".defaults")) {
                 String[] parts = declaration.split(":", -1);
-                Property tag = parts.length == 2 ? stereotype.getAllAttributes().stream()
-                        .filter(attribute -> attribute.getName().equals(parts[0].trim()))
-                        .findFirst().orElse(null) : null;
-                if (tag == null || !tag.isMultivalued()) {
+                Property tag = parts.length == 2 ? multivaluedTag(stereotype, parts[0].trim()) : null;
+                if (tag == null) {
                     throw new IllegalArgumentException(
                             "Expected multiValuedTag:VALUE|VALUE in " + name + ".defaults: " + declaration);
                 }
@@ -128,10 +133,30 @@ final class ProfileBuilder {
                 }
                 annotation.getDetails().put(tag.getName(), String.join("|", values));
             }
+            for (String declaration : entries(spec, name + ".inherits")) {
+                String[] parts = declaration.split(":", -1);
+                Property tag = parts.length == 2 ? multivaluedTag(stereotype, parts[0].trim()) : null;
+                Stereotype source = parts.length == 2 ? profile.getOwnedStereotype(parts[1].trim()) : null;
+                if (tag == null || source == null) {
+                    throw new IllegalArgumentException(
+                            "Expected multiValuedTag:Stereotype in " + name + ".inherits: " + declaration);
+                }
+                var annotation = stereotype.getEAnnotation(TAG_INHERITANCE);
+                if (annotation == null) {
+                    annotation = stereotype.createEAnnotation(TAG_INHERITANCE);
+                }
+                annotation.getDetails().put(tag.getName(), source.getName());
+            }
         }
         profile.define();
         files.save(output, profile);
         return profile;
+    }
+
+    private static Property multivaluedTag(Stereotype stereotype, String name) {
+        return stereotype.getAllAttributes().stream()
+                .filter(attribute -> attribute.getName().equals(name) && attribute.isMultivalued())
+                .findFirst().orElse(null);
     }
 
     private static List<String> entries(Properties spec, String key) {

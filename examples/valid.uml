@@ -54,15 +54,9 @@
     <restrictedTo>FUNCTIONAL_COMPLEX</restrictedTo>
   </OntoUML:kind>
   <OntoUML:kind xmi:id="_University.University.kind" base_Class="_University.University"/>
-  <OntoUML:phase xmi:id="_University.Child.phase" base_Class="_University.Child">
-    <restrictedTo>FUNCTIONAL_COMPLEX</restrictedTo>
-  </OntoUML:phase>
-  <OntoUML:phase xmi:id="_University.Adult.phase" base_Class="_University.Adult">
-    <restrictedTo>FUNCTIONAL_COMPLEX</restrictedTo>
-  </OntoUML:phase>
-  <OntoUML:role xmi:id="_University.Student.role" base_Class="_University.Student">
-    <restrictedTo>FUNCTIONAL_COMPLEX</restrictedTo>
-  </OntoUML:role>
+  <OntoUML:phase xmi:id="_University.Child.phase" base_Class="_University.Child"/>
+  <OntoUML:phase xmi:id="_University.Adult.phase" base_Class="_University.Adult"/>
+  <OntoUML:role xmi:id="_University.Student.role" base_Class="_University.Student"/>
   <OntoUML:relator xmi:id="_University.Enrollment.relator" base_Class="_University.Enrollment"/>
   <OntoUML:mediation xmi:id="_University.EnrollmentStudent.mediation" base_Association="_University.EnrollmentStudent"/>
   <OntoUML:mediation xmi:id="_University.EnrollmentUniversity.mediation" base_Association="_University.EnrollmentUniversity"/>

@@ -55,6 +55,21 @@ context OntoUML!UltimateSortal {
     }
 }
 
+context OntoUML!UltimateSortal {
+    // Not in the export. Each ultimate sortal fixes the nature of its instances: the default nature
+    // recorded on its stereotype in the profile. An empty restrictedTo has already been filled with
+    // that default, so this catches only a nature set explicitly to something else.
+    constraint ultimateSortalRestrictedToItsNature {
+        guard: self.defaultNatures().notEmpty()
+        check {
+            var natures = self.restrictedTo.collect(n | n.name).asSet();
+            return natures.includesAll(self.defaultNatures()) and self.defaultNatures().includesAll(natures);
+        }
+        message: "A class decorated with «" + self.eClass().name + "» must be restricted exactly to "
+            + self.defaultNatures().concat(", ") + "."
+    }
+}
+
 context OntoUML!AntiRigidNonSortal {
     constraint antiRigidNonSortalCannotSpecializeAbstractOrEvent {
         check: not self.base_Class.general.exists(g | g.includesAbstractOrEvent())
@@ -95,6 +110,24 @@ operation Any natures() : Collection {
 operation Any includesAbstractOrEvent() : Boolean {
     var natures = self.natures();
     return natures.includes("ABSTRACT") or natures.includes("EVENT");
+}
+
+// The default natures recorded for a stereotype application's stereotype, or for the nearest
+// ancestor stereotype that records any, as names.
+operation Any defaultNatures() : Set {
+    var stereotype = self.base_Class.getAppliedStereotypes().selectOne(s | s.name == self.eClass().name);
+    if (stereotype.isUndefined()) {
+        return Set{};
+    }
+    for (candidate in Sequence{stereotype}.includingAll(stereotype.allParents())) {
+        var annotation = candidate.getEAnnotation("org.example.profile/tag-defaults");
+        if (annotation.isDefined()) {
+            if (annotation.details.containsKey("restrictedTo")) {
+                return annotation.details.get("restrictedTo").split("\\|").asSet();
+            }
+        }
+    }
+    return Set{};
 }
 
 // Every ancestor (not only direct generals) decorated with an ultimate sortal stereotype.

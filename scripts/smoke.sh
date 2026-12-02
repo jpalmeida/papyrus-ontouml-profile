@@ -4,8 +4,10 @@ cd "$(dirname "$0")/.."
 maven=(mvn -B -q "$@")
 demo=target/smoke
 
-# Every rule of the specification, plus restrictedToNotEmpty, fails once in invalid.uml, except
-# sortalMustSpecializeUltimateSortal, which fails for Orphan and for Hybrid.
+# Every rule of the specification, plus the added restrictedToNotEmpty and
+# ultimateSortalRestrictedToItsNature, fails in invalid.uml: once each, except
+# sortalMustSpecializeUltimateSortal (Orphan and Hybrid) and restrictedToNotEmpty (Unspecified and
+# Orphan, which has no ultimate sortal to inherit natures from).
 rules=(
     classesMustHaveExactlyOneStereotype orderCompatibleSpecialization
     sortalMustSpecializeUltimateSortal restrictionCompatibleSpecialization
@@ -14,9 +16,9 @@ rules=(
     mixedTypeNatureImpliesOrderless mixedTypeNatureImpliesIsPowertypeFalse
     typeOrderedAndRestrictedToType antiRigidNonSortalCannotSpecializeAbstractOrEvent
     antiRigidSortalCannotSpecializeAbstractOrEvent cantSpecializeMoreThanOneUltimateSortal
-    restrictedToNotEmpty
+    restrictedToNotEmpty ultimateSortalRestrictedToItsNature
 )
-expected=16
+expected=18
 
 "${maven[@]}" compile exec:java "-Dexec.args=generate profile/ontouml.properties $demo"
 

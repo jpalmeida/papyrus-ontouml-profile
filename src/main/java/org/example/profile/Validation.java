@@ -46,6 +46,7 @@ final class Validation {
             throw new IOException("The root package must apply the defined " + PROFILE + " profile");
         }
         applyTagDefaults(resource);
+        applyTagInheritance(resource);
         String base = PROFILE.toLowerCase();
         var findings = new ArrayList<String>();
         checkOcl(resource, profile, rules.resolve(base + ".ocl"), findings);
@@ -64,9 +65,7 @@ final class Validation {
             if (stereotype == null) {
                 continue;
             }
-            var lineage = new ArrayList<Classifier>(List.of(stereotype));
-            lineage.addAll(stereotype.allParents());
-            for (Classifier candidate : lineage) {
+            for (Classifier candidate : lineage(stereotype)) {
                 var annotation = candidate.getEAnnotation(ProfileBuilder.TAG_DEFAULTS);
                 if (annotation == null) {
                     continue;
@@ -87,6 +86,56 @@ final class Validation {
                 }
             }
         }
+    }
+
+    /**
+     * Fills each empty multi-valued tag that is declared to be inherited by copying it from the
+     * single ancestor class decorated with the named stereotype. Runs after the defaults, so the
+     * ancestor's own defaults are already in place. A tag stays empty when there is no such
+     * ancestor, or more than one; the rules then report it.
+     */
+    private static void applyTagInheritance(Resource resource) {
+        for (EObject application : resource.getContents()) {
+            Stereotype stereotype = UMLUtil.getStereotype(application);
+            if (stereotype == null || !(UMLUtil.getBaseElement(application) instanceof Classifier base)) {
+                continue;
+            }
+            for (Classifier candidate : lineage(stereotype)) {
+                var annotation = candidate.getEAnnotation(ProfileBuilder.TAG_INHERITANCE);
+                if (annotation == null) {
+                    continue;
+                }
+                for (var detail : annotation.getDetails()) {
+                    var feature = application.eClass().getEStructuralFeature(detail.getKey());
+                    if (feature == null || !feature.isMany()) {
+                        continue;
+                    }
+                    @SuppressWarnings("unchecked")
+                    var values = (List<Object>) application.eGet(feature);
+                    Stereotype source = stereotype.getProfile().getOwnedStereotype(detail.getValue());
+                    var donors = base.allParents().stream()
+                            .flatMap(parent -> parent.getStereotypeApplications().stream())
+                            .filter(donor -> lineage(UMLUtil.getStereotype(donor)).contains(source))
+                            .toList();
+                    if (values.isEmpty() && donors.size() == 1) {
+                        var donorFeature = donors.get(0).eClass().getEStructuralFeature(detail.getKey());
+                        if (donorFeature != null) {
+                            values.addAll((List<?>) donors.get(0).eGet(donorFeature));
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /** A stereotype followed by all its ancestors; empty for a non-stereotype. */
+    private static List<Classifier> lineage(Stereotype stereotype) {
+        var lineage = new ArrayList<Classifier>();
+        if (stereotype != null) {
+            lineage.add(stereotype);
+            lineage.addAll(stereotype.allParents());
+        }
+        return lineage;
     }
 
     /** Evaluates every invariant of a Complete OCL document against the stereotype applications. */
