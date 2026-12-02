@@ -4,29 +4,12 @@ cd "$(dirname "$0")/.."
 maven=(mvn -B -q "$@")
 demo=target/smoke
 
-# Every rule of the specification, plus the added restrictedToNotEmpty and
-# ultimateSortalRestrictedToItsNature, fails in invalid.uml: once each, except
-# sortalMustSpecializeUltimateSortal (Orphan and Hybrid) and restrictedToNotEmpty (Unspecified and
-# Orphan, which has no ultimate sortal to inherit natures from). Each association rule fails once,
-# and UML's own checks report three problems with the association that has no ends.
-rules=(
-    classesMustHaveExactlyOneStereotype orderCompatibleSpecialization
-    sortalMustSpecializeUltimateSortal restrictionCompatibleSpecialization
-    nonTypeClassesHaveOrderOneAndPowertypeFalse rigidSortalCantSpecializeAntiRigid
-    ultimateSortalCantSpecializeAnotherSortal exclusiveTypeNatureImpliesHighOrderOrOrderless
-    mixedTypeNatureImpliesOrderless mixedTypeNatureImpliesIsPowertypeFalse
-    typeOrderedAndRestrictedToType antiRigidNonSortalCannotSpecializeAbstractOrEvent
-    antiRigidSortalCannotSpecializeAbstractOrEvent cantSpecializeMoreThanOneUltimateSortal
-    restrictedToNotEmpty ultimateSortalRestrictedToItsNature
-    binaryAssociationHasTwoEnds bringingAboutConnectsEventAndSituation
-    triggeringConnectsSituationAndEvent mediationInvolvesRelator
-    characterizationInvolvesIntrinsicMoment externalDependenceInvolvesMode creationInvolvesEvent
-    terminationInvolvesEvent participationInvolvesEvent manifestationInvolvesEvent
-    instantiationInvolvesType parthoodHasOneWhole componenthoodConnectsFunctionalComplexes
-    subCollectionConnectsCollectives subQuantityConnectsQuantities participationalConnectsEvents
-    membershipWholeIsCollective wellFormedness
-)
-expected=38
+# Every rule in rules/ fails at least once in invalid.uml, and so does UML's own well-formedness
+# check (three problems with the association that has no ends). The count covers every finding,
+# including the rules that fail more than once, because several rules of the specification overlap
+# (see the comments in Examples.java).
+rules=($(sed -nE 's/^[[:space:]]*(constraint|inv)[[:space:]]+([A-Za-z]+).*/\2/p' rules/ontouml.evl rules/ontouml.ocl | sort -u) wellFormedness)
+expected=105
 
 "${maven[@]}" compile exec:java "-Dexec.args=generate profile/ontouml.properties $demo"
 

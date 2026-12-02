@@ -313,9 +313,11 @@ final class Validation {
             String owner = element.getNamespace() != null && element.getNamespace().getQualifiedName() != null
                     ? element.getNamespace().getQualifiedName() + "::" : "";
             String kind = element.eClass().getName();
-            if (element instanceof Association association && !association.getEndTypes().isEmpty()) {
-                return owner + "(" + kind + " " + String.join(" - ", association.getEndTypes().stream()
-                        .map(type -> type.getName() == null ? "?" : type.getName()).toList()) + ")";
+            if (element instanceof Association association && !association.getMemberEnds().isEmpty()) {
+                // One name per end, so an association from a class to itself shows both ends.
+                return owner + "(" + kind + " " + String.join(" - ", association.getMemberEnds().stream()
+                        .map(end -> end.getType() == null || end.getType().getName() == null ? "?"
+                                : end.getType().getName()).toList()) + ")";
             }
             return owner + "(unnamed " + kind + ")";
         }

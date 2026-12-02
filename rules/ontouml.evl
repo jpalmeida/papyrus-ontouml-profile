@@ -1,7 +1,18 @@
-// OntoUML rules that relate classes through generalizations. Names and messages come from the
-// validation rules of "2026-11-03 - OntoUML Profile.xml". The model is registered as "OntoUML":
-// OntoUML!Class and OntoUML!Generalization are UML metaclasses; the other types are the
-// stereotypes, whose instances are stereotype applications reaching their class by base_Class.
+// OntoUML rules that need more than one class's tags. Names and messages come from the OntoUML
+// specification (2026-12-02), chapters 10 to 13: its constraints, and its "Allowed Supertypes",
+// "Allowed Subtypes" and "Allowed Ends" sections, which have no names there and are named here
+// allowedSupertypes, allowedSubtypes and <stereotype>AllowedEnds. A few rules are added here; each
+// says so. The model is registered as "OntoUML": OntoUML!Class, OntoUML!Generalization and
+// OntoUML!GeneralizationSet are UML metaclasses; the other types are the stereotypes, whose
+// instances are stereotype applications reaching their element by base_Class, base_Association
+// or base_Property.
+//
+// Before these rules run, the validator fills each empty restrictedTo (defaults, then
+// inheritance), so "natures" below are those of the class after that step.
+
+// =============================================================================================
+// Classes
+// =============================================================================================
 
 context OntoUML!Class {
     constraint classesMustHaveExactlyOneStereotype {
@@ -16,27 +27,50 @@ context OntoUML!Generalization {
     constraint orderCompatibleSpecialization {
         check: self.general.ontoUML().order == self.specific.ontoUML().order
             or self.general.ontoUML().order == -1
-        message: "Generalizations can only connect classes with the same value of order or with a general class whose order is set to '*'."
+        message: "An OntoUML class can only specialize another of the same order or of an unbound order."
     }
 
     constraint restrictionCompatibleSpecialization {
         check: self.general.natures().includesAll(self.specific.natures())
         message: "No OntoUML class can be restricted to a set of ontological natures not included in the set of natures restricted by one of its parents."
     }
+
+    // From the "Allowed Supertypes" section of the specific class's stereotype. «abstract» has none.
+    constraint allowedSupertypes {
+        guard: supertypesAllowed().containsKey(self.specific.stereotypeName())
+        check: supertypesAllowed().get(self.specific.stereotypeName()).includes(self.general.stereotypeName())
+        message: "A «" + self.specific.stereotypeName() + "» class can specialize classes decorated with any of: "
+            + supertypesAllowed().get(self.specific.stereotypeName()).guillemets() + "; not «"
+            + self.general.stereotypeName() + "»."
+    }
+
+    // From the "Allowed Subtypes" section of the general class's stereotype. «abstract» has none.
+    constraint allowedSubtypes {
+        guard: subtypesAllowed().containsKey(self.general.stereotypeName())
+        check: subtypesAllowed().get(self.general.stereotypeName()).includes(self.specific.stereotypeName())
+        message: "A «" + self.general.stereotypeName() + "» class can be specialized by classes decorated with any of: "
+            + subtypesAllowed().get(self.general.stereotypeName()).guillemets() + "; not «"
+            + self.specific.stereotypeName() + "»."
+    }
 }
 
 context OntoUML!Sortal {
-    // The export follows generalizations two levels up; this follows them all the way up.
+    // The specification's OCL follows generalizations two levels up; its text, and this rule,
+    // follow them all the way up.
     constraint sortalMustSpecializeUltimateSortal {
         guard: not self.isKindOf(OntoUML!UltimateSortal)
         check: self.ultimateSortalAncestors().size() == 1
         message: "Every class decorated with a subordinate sortal stereotype must specialize a unique class decorated with an ultimate sortal stereotype."
     }
 
-    // The export gives this rule no message.
-    constraint cantSpecializeMoreThanOneUltimateSortal {
-        check: self.ultimateSortalAncestors().size() <= 1
-        message: "A class decorated with a sortal stereotype cannot specialize more than one class decorated with an ultimate sortal stereotype."
+    // The specification states this rule for every sortal, and ultimateSortalUniqueNatureRestriction
+    // for ultimate sortals; here each sortal is checked by one of the two. An empty restrictedTo is
+    // left to restrictedToNotEmpty.
+    constraint restrictedToSingleNature {
+        guard: not self.isKindOf(OntoUML!UltimateSortal) and self.base_Class.natures().notEmpty()
+        check: self.base_Class.natures().size() == 1
+        message: "Every class decorated with a sortal stereotype must be restricted to a single ontological nature; this one is restricted to "
+            + self.base_Class.natures().concat(", ") + "."
     }
 }
 
@@ -49,31 +83,16 @@ context OntoUML!RigidSortal {
 }
 
 context OntoUML!UltimateSortal {
+    constraint ultimateSortalUniqueNatureRestriction {
+        guard: self.base_Class.natures().notEmpty()
+        check: self.base_Class.natures().size() == 1
+        message: "A class decorated with an UltimateSortal stereotype must be restricted to a unique ontological nature; this one is restricted to "
+            + self.base_Class.natures().concat(", ") + "."
+    }
+
     constraint ultimateSortalCantSpecializeAnotherSortal {
         check: not self.base_Class.general.exists(c | c.hasStereotype(OntoUML!Sortal))
         message: "A class decorated with an UltimateSortal stereotype cannot specialize another class decorated with a Sortal stereotype."
-    }
-}
-
-context OntoUML!UltimateSortal {
-    // Not in the export. Each ultimate sortal fixes the nature of its instances: the default nature
-    // recorded on its stereotype in the profile. An empty restrictedTo has already been filled with
-    // that default, so this catches only a nature set explicitly to something else.
-    constraint ultimateSortalRestrictedToItsNature {
-        guard: self.defaultNatures().notEmpty()
-        check {
-            var natures = self.restrictedTo.collect(n | n.name).asSet();
-            return natures.includesAll(self.defaultNatures()) and self.defaultNatures().includesAll(natures);
-        }
-        message: "A class decorated with «" + self.eClass().name + "» must be restricted exactly to "
-            + self.defaultNatures().concat(", ") + "."
-    }
-}
-
-context OntoUML!AntiRigidNonSortal {
-    constraint antiRigidNonSortalCannotSpecializeAbstractOrEvent {
-        check: not self.base_Class.general.exists(g | g.includesAbstractOrEvent())
-        message: "An anti-rigid non-sortal class cannot specialize a class whose extension can include events or abstract individuals."
     }
 }
 
@@ -83,6 +102,449 @@ context OntoUML!AntiRigidSortal {
         message: "An anti-rigid sortal class cannot specialize a class whose extension can include events or abstract individuals."
     }
 }
+
+context OntoUML!AntiRigidNonSortal {
+    // The specification's OCL checks only ABSTRACT; its text, and this rule, check EVENT too.
+    constraint antiRigidNonSortalCannotSpecializeAbstractOrEvent {
+        check: not self.base_Class.general.exists(g | g.includesAbstractOrEvent())
+        message: "An anti-rigid non-sortal class cannot specialize a class whose extension can include events or abstract individuals."
+    }
+}
+
+context OntoUML!NonSortal {
+    constraint nonSortalMustBeAbstract {
+        check: self.base_Class.isAbstract
+        message: "Classes decorated with non-sortal stereotypes must be abstract."
+    }
+
+    constraint nonSortalCantSpecializeSortal {
+        check: not self.base_Class.allParents().exists(p | p.hasStereotype(OntoUML!Sortal))
+        message: "Classes decorated with non-sortal stereotypes cannot specialize classes decorated with sortal stereotypes."
+    }
+
+    constraint nonSortalMustHaveSortalSpecialization {
+        check {
+            var nonSortal = self.base_Class;
+            var ancestors = nonSortal.allParents();
+            return OntoUML!Sortal.all().exists(s |
+                s.base_Class.allParents().includes(nonSortal)
+                or s.base_Class.allParents().exists(x | ancestors.includes(x)));
+        }
+        message: "Given a class N decorated with a non-sortal stereotype, there must be a class S decorated with a sortal stereotype that specializes N, or specializes a non-sortal supertype common to both N and S."
+    }
+}
+
+context OntoUML!category {
+    constraint categoryCantSpecializeAntiRigid {
+        check: not self.base_Class.allParents().exists(p | p.isAntiRigid())
+        message: "A class decorated with «category» cannot specialize a class decorated with an AntiRigidSortal or AntiRigidNonSortal stereotype."
+    }
+}
+
+context OntoUML!mixin {
+    constraint mixinCantSpecializeAntiRigid {
+        check: not self.base_Class.allParents().exists(p | p.isAntiRigid())
+        message: "A «mixin» class cannot specialize a class decorated with an AntiRigidSortal or AntiRigidNonSortal stereotype."
+    }
+
+    // Stated in prose only. Read as: at least one of its natures is an endurant nature.
+    constraint mixinHasToIncludeEndurantNatures {
+        guard: self.base_Class.natures().notEmpty()
+        check: self.base_Class.natures().exists(n | endurantNatures().includes(n))
+        message: "A «mixin» class must include ontological natures of endurant types (e.g., FUNCTIONAL_COMPLEX or RELATOR)."
+    }
+}
+
+context OntoUML!phase {
+    // The specification's OCL contradicts itself (it requires two non-phase classes in the set and
+    // also that none is not a phase); this follows its text.
+    constraint phaseMustBeDefinedInPartition {
+        check: self.base_Class.generalization.exists(g | g.generalizationSet.exists(set |
+            set.isDisjoint and set.isCovering and set.generalization.size() >= 2
+            and set.generalization.forAll(x | x.specific.hasStereotype(OntoUML!phase))))
+        message: "A «phase» class must be defined in a partition, i.e., a disjoint and complete generalization set containing at least two specializing classes decorated as «phase» and no specializing class decorated with another OntoUML class stereotype."
+    }
+}
+
+context OntoUML!historicalRole {
+    constraint historicalRoleMustParticipateInEvent {
+        check: OntoUML!participation.all().exists(p | p.hasTwoEnds()
+            and p.base_Association.memberEnd.exists(e | e.type == self.base_Class)
+            and p.base_Association.memberEnd.exists(e | e.type <> self.base_Class
+                and e.type.natures().includes("EVENT") and e.lower >= 1))
+        message: "A class decorated as «historicalRole» must be connected, through a «participation» association, to a class whose extension may include events, with a minimum cardinality of one at the event end."
+    }
+}
+
+// =============================================================================================
+// Generalization sets
+// =============================================================================================
+
+context OntoUML!GeneralizationSet {
+    guard: self.powertype.isDefined()
+
+    constraint generalizationSetPowertypeRestrictedToType {
+        check: self.powertype.ontoUML().isDefined() and self.powertype.natures().sameAs(Set{"TYPE"})
+        message: "The powertype of a generalization set must be an OntoUML class that has restrictedTo set to {TYPE}."
+    }
+
+    constraint generalizationSetPowertypeHasIsPowertypeFalse {
+        check: self.powertype.ontoUML().isDefined() and not self.powertype.ontoUML().isPowertype
+        message: "The powertype of a generalization set must be an OntoUML class that has isPowertype set to FALSE."
+    }
+
+    constraint generalizationSetPowertypeConnectedByInstantiation {
+        check: self.generalization.forAll(g | instantiationEndsBetween(g.general, self.powertype).notEmpty())
+        message: "The powertype of a generalization set must be connected to the general classifier of the set through an association stereotyped as «instantiation», with the general classifier at the base type end and the powertype at the higher-order type end."
+    }
+
+    // Stated in prose only.
+    constraint completeGeneralizationSetRequiresMandatoryInstantiation {
+        guard: self.isCovering
+        check: self.powertypeEnds().forAll(h | h.lower >= 1)
+        message: "A generalization set marked as {complete} whose powertype is connected by an association stereotyped as «instantiation» to the general classifier of the set must have the multiplicity on the higher-order type end of that association with a lower bound of at least 1."
+    }
+
+    // Stated in prose only.
+    constraint overlappingGeneralizationSetForbidsSingleInstantiation {
+        guard: not self.isDisjoint
+        check: self.powertypeEnds().forAll(h | h.upper <> 1)
+        message: "A generalization set marked as {overlapping} whose powertype is connected by an association stereotyped as «instantiation» to the general classifier of the set must not have the multiplicity on the higher-order type end of that association with an upper bound of 1."
+    }
+}
+
+// =============================================================================================
+// Associations. The specification names the ends of each stereotype (relator end, mediated end,
+// ...) but, except for «instantiation», does not say how they map to the ends of a UML
+// association. Here an "Allowed Ends" rule holds when the two ends can be matched to the two roles
+// in either order. Where a rule needs to know which end is which:
+// - for parthoods, the end with shared or composite aggregation is typed by the part, and the
+//   other end by the whole;
+// - for «instantiation», the higher-order type end is found from the classes' natures and orders
+//   (see instantiationEnds), because the specification's memberEnd order (base type first) is
+//   the reverse of the order Papyrus gives the ends of an association drawn from the base type;
+// - for «historicalDependence», the dependee is the end the association is navigable to, the
+//   target of the arrow drawn from the dependent.
+// =============================================================================================
+
+context OntoUML!OntoUMLBinaryAssociation {
+    // Added here: the other association rules assume two typed ends.
+    constraint binaryAssociationHasTwoEnds {
+        check: self.hasTwoEnds()
+        message: "An association decorated with «" + self.eClass().name
+            + "» must connect exactly two classes; it has "
+            + self.base_Association.memberEnd.select(e | e.type.isDefined()).size() + " typed end(s)."
+    }
+}
+
+context OntoUML!Parthood {
+    guard: self.hasTwoEnds()
+    // Added here: the specification distinguishes the whole end from the part end.
+    constraint parthoodHasOneWhole {
+        check: self.partEnds().size() == 1
+        message: "An association decorated with «" + self.eClass().name
+            + "» must show which class is the whole: exactly one end must have shared or composite aggregation."
+    }
+}
+
+context OntoUML!material {
+    guard: self.hasTwoEnds()
+    constraint materialAllowedEnds {
+        check: self.endNatures().forAll(n | n.within(endurantNatures()))
+        message: "The type of every end of a «material» association must be a class that can only be instantiated by endurants, i.e., each end's restrictedTo is a non-empty subset of the endurant natures."
+    }
+}
+
+context OntoUML!comparative {
+    guard: self.hasTwoEnds()
+    constraint comparativeAllowedEnds {
+        check: self.endNatures().forAll(n | n.within(concreteIndividualNatures()))
+        message: "The type of each end of a «comparative» must be a class whose instances are concrete individuals, i.e., each end's restrictedTo is a non-empty subset of the concrete individual natures."
+    }
+}
+
+context OntoUML!characterization {
+    guard: self.hasTwoEnds()
+    constraint characterizationAllowedEnds {
+        check: self.connects(Set{"INTRINSIC_MODE", "EXTRINSIC_MODE", "QUALITY"}, concreteIndividualNatures())
+        message: "A «characterization» must connect a characterising end, a class restricted to a non-empty subset of {INTRINSIC_MODE, EXTRINSIC_MODE, QUALITY}, to a bearer end, a class restricted to a non-empty subset of the concrete individual natures."
+    }
+}
+
+context OntoUML!mediation {
+    guard: self.hasTwoEnds()
+    constraint mediationAllowedEnds {
+        check: self.connects(Set{"RELATOR"}, endurantNatures())
+        message: "A «mediation» must connect a relator end, a class restricted exactly to {RELATOR}, to a mediated end, a class restricted to a non-empty subset of the endurant natures."
+    }
+}
+
+context OntoUML!externalDependence {
+    guard: self.hasTwoEnds()
+    constraint externalDependenceAllowedEnds {
+        check: self.connects(Set{"EXTRINSIC_MODE"}, concreteIndividualNatures())
+        message: "An «externalDependence» must connect a dependent end, a class restricted exactly to {EXTRINSIC_MODE}, to a dependee end, a class restricted to a non-empty subset of the concrete individual natures."
+    }
+}
+
+context OntoUML!componenthood {
+    guard: self.hasTwoEnds()
+    constraint componenthoodAllowedEnds {
+        check: self.connects(Set{"FUNCTIONAL_COMPLEX"}, Set{"FUNCTIONAL_COMPLEX"})
+        message: "Both ends of a «componenthood», the component and the whole, must be classes restricted exactly to {FUNCTIONAL_COMPLEX}."
+    }
+}
+
+context OntoUML!membership {
+    guard: self.hasTwoEnds()
+    // When the whole is marked, the collection must be the whole; otherwise either order will do.
+    constraint membershipAllowedEnds {
+        check {
+            if (self.partEnds().size() == 1) {
+                return self.wholeNatures().within(Set{"COLLECTIVE"})
+                    and self.partEnds().first().type.natures().within(substantialNatures());
+            }
+            return self.connects(substantialNatures(), Set{"COLLECTIVE"});
+        }
+        message: "A «membership» must connect a member end, a class restricted to a non-empty subset of the substantial natures, to a collection end (the whole), a class restricted exactly to {COLLECTIVE}."
+    }
+}
+
+context OntoUML!subCollection {
+    guard: self.hasTwoEnds()
+    constraint subCollectionAllowedEnds {
+        check: self.connects(Set{"COLLECTIVE"}, Set{"COLLECTIVE"})
+        message: "Both ends of a «subCollection», the subcollection and the whole, must be classes restricted exactly to {COLLECTIVE}."
+    }
+}
+
+context OntoUML!subQuantity {
+    guard: self.hasTwoEnds()
+    constraint subQuantityAllowedEnds {
+        check: self.connects(Set{"QUANTITY"}, Set{"QUANTITY"})
+        message: "Both ends of a «subQuantity», the subquantity and the whole, must be classes restricted exactly to {QUANTITY}."
+    }
+}
+
+context OntoUML!constitution {
+    guard: self.hasTwoEnds()
+
+    constraint constitutionAllowedEnds {
+        check: self.endNatures().forAll(n | n.within(concreteIndividualNatures()))
+        message: "Both ends of a «constitution», the constituent and the constituted, must be classes restricted to a non-empty subset of the concrete individual natures."
+    }
+
+    // Stated in prose only. Read with substantials {FUNCTIONAL_COMPLEX, COLLECTIVE, QUANTITY},
+    // aspects {RELATOR, INTRINSIC_MODE, EXTRINSIC_MODE, QUALITY} and events {EVENT}.
+    constraint constitutionEndsOfSameCategory {
+        guard: self.endNatures().forAll(n | n.within(concreteIndividualNatures()))
+        check: Sequence{substantialNatures(), aspectNatures(), Set{"EVENT"}}.exists(category |
+            self.endNatures().forAll(n | n.within(category)))
+        message: "The types of the ends of a «constitution» association must admit ontological natures within the same broad category of concrete individuals: substantials are constituted by substantials, aspects by aspects, and events by events."
+    }
+
+    // Stated in prose only. Ends whose identity provider is unknown (non-sortals, or sortals without
+    // a unique ultimate sortal) are left to the other rules.
+    constraint constitutionEndsOfDifferentKinds {
+        check {
+            var providers = self.base_Association.memberEnd.collect(e | e.type.identityProvider());
+            return providers.exists(p | p.isUndefined()) or providers.at(0) <> providers.at(1);
+        }
+        message: "The types of the ends of a «constitution» association cannot inherit their identity principle from the same ultimate sortal, since constituent and constituted must be of different kinds."
+    }
+}
+
+context OntoUML!historicalDependence {
+    guard: self.hasTwoEnds()
+
+    constraint historicalDependenceAllowedEnds {
+        check: self.endNatures().forAll(n | n.within(endurantNatures()) or n.within(Set{"EVENT"}))
+        message: "Both ends of a «historicalDependence», the dependent and the dependee, must be classes restricted to a non-empty subset of the endurant natures, or exactly to {EVENT}."
+    }
+
+    // Stated in prose only. Checked only when the association is navigable to exactly one end,
+    // which is taken as the dependee.
+    constraint historicalDependenceEventDependentRequiresEventDependee {
+        guard: self.targetEnd().isDefined()
+        check: self.sourceEnd().type.natures().sameAs(Set{"EVENT"})
+            implies self.targetEnd().type.natures().sameAs(Set{"EVENT"})
+        message: "An association stereotyped as «historicalDependence» whose dependent end is connected to an OntoUML class that has restrictedTo set to {EVENT} must have its dependee end connected to an OntoUML class that has restrictedTo set to {EVENT}."
+    }
+}
+
+context OntoUML!participation {
+    guard: self.hasTwoEnds()
+    // The specification reads "a non-empty subset of the object natures" and links to a definition
+    // it does not give; its text says "instantiated by endurants", which this rule follows.
+    constraint participationAllowedEnds {
+        check: self.connects(Set{"EVENT"}, endurantNatures())
+        message: "A «participation» must connect an event end, a class restricted exactly to {EVENT}, to a participant end, a class that can only be instantiated by endurants."
+    }
+}
+
+context OntoUML!creation {
+    guard: self.hasTwoEnds()
+    constraint creationAllowedEnds {
+        check: self.connects(Set{"EVENT"}, endurantNatures())
+        message: "A «creation» must connect an event end, a class restricted exactly to {EVENT}, to a created end, a class restricted to a non-empty subset of the endurant natures."
+    }
+}
+
+context OntoUML!termination {
+    guard: self.hasTwoEnds()
+    constraint terminationAllowedEnds {
+        check: self.connects(Set{"EVENT"}, endurantNatures())
+        message: "A «termination» must connect an event end, a class restricted exactly to {EVENT}, to a terminated end, a class restricted to a non-empty subset of the endurant natures."
+    }
+}
+
+context OntoUML!change {
+    guard: self.hasTwoEnds()
+    constraint changeAllowedEnds {
+        check: self.connects(Set{"EVENT"}, endurantNatures())
+        message: "A «change» must connect an event end, a class restricted exactly to {EVENT}, to a changed end, a class restricted to a non-empty subset of the endurant natures."
+    }
+}
+
+context OntoUML!manifestation {
+    guard: self.hasTwoEnds()
+    constraint manifestationAllowedEnds {
+        check: self.connects(Set{"INTRINSIC_MODE", "EXTRINSIC_MODE"}, Set{"EVENT"})
+        message: "A «manifestation» must connect a manifested end, a class restricted to a non-empty subset of {INTRINSIC_MODE, EXTRINSIC_MODE}, to an event end, a class restricted exactly to {EVENT}."
+    }
+}
+
+context OntoUML!structural {
+    guard: self.hasTwoEnds()
+    constraint structuralAllowedEnds {
+        check: self.connects(Set{"EVENT"}, Set{"EVENT"})
+        message: "Both ends of a «structural», the part and the whole, must be classes restricted exactly to {EVENT}."
+    }
+}
+
+context OntoUML!temporal {
+    guard: self.hasTwoEnds()
+    constraint temporalAllowedEnds {
+        check: self.connects(Set{"EVENT"}, Set{"EVENT"})
+        message: "Both ends of a «temporal», the segment and the whole, must be classes restricted exactly to {EVENT}."
+    }
+}
+
+context OntoUML!participational {
+    guard: self.hasTwoEnds()
+    constraint participationalAllowedEnds {
+        check: self.connects(Set{"EVENT"}, Set{"EVENT"})
+        message: "Both ends of a «participational», the portion and the whole, must be classes restricted exactly to {EVENT}."
+    }
+}
+
+context OntoUML!triggering {
+    guard: self.hasTwoEnds()
+    constraint triggeringAllowedEnds {
+        check: self.connects(Set{"SITUATION"}, Set{"EVENT"})
+        message: "A «triggering» must connect a situation end, a class restricted exactly to {SITUATION}, to an event end, a class restricted exactly to {EVENT}."
+    }
+}
+
+context OntoUML!bringingAbout {
+    guard: self.hasTwoEnds()
+    constraint bringingAboutAllowedEnds {
+        check: self.connects(Set{"EVENT"}, Set{"SITUATION"})
+        message: "A «bringingAbout» must connect an event end, a class restricted exactly to {EVENT}, to a situation end, a class restricted exactly to {SITUATION}."
+    }
+}
+
+context OntoUML!presence {
+    guard: self.hasTwoEnds()
+    constraint presenceAllowedEnds {
+        check: self.endNatures().exists(n | n.within(Set{"SITUATION"}))
+        message: "A «presence» must connect a situation end, a class restricted exactly to {SITUATION}, to an entity end, which can be any class."
+    }
+}
+
+context OntoUML!instantiation {
+    guard: self.hasTwoEnds()
+
+    constraint instantiationAllowedEnds {
+        check: self.instantiationEnds().at(0).type.ontoUML().isDefined()
+        message: "The type of the base type end of an «instantiation» must be an OntoUML class."
+    }
+
+    constraint instantiationHigherOrderEndRestrictedToType {
+        check: self.instantiationEnds().at(1).type.ontoUML().isDefined()
+            and self.instantiationEnds().at(1).type.natures().sameAs(Set{"TYPE"})
+        message: "An association stereotyped as «instantiation» must have the higher-order type end connected to an OntoUML class that has restrictedTo set to {TYPE}."
+    }
+
+    constraint instantiationOrderConstraint {
+        check: self.instantiationEnds().at(1).isHigherOrderEndFor(self.instantiationEnds().at(0))
+        message: "An association stereotyped as «instantiation» must have the higher-order type end connected to an OntoUML class that has order greater than the order of the OntoUML class connected to the base type end by exactly one, or set to *."
+    }
+
+    constraint instantiationBaseTypeEndMultiplicity {
+        check: self.instantiationEnds().at(0).lower == 0 and self.instantiationEnds().at(0).upper == -1
+        message: "An association stereotyped as «instantiation» must have the base type end multiplicity set to 0..*."
+    }
+
+    constraint instantiationPowertypeEndMultiplicity {
+        guard: self.instantiationEnds().at(1).type.ontoUML().isDefined()
+            and self.instantiationEnds().at(1).type.ontoUML().isPowertype
+        check: self.instantiationEnds().at(1).lower == 1 and self.instantiationEnds().at(1).upper == -1
+        message: "An association stereotyped as «instantiation» with the higher-order type end connected to an OntoUML class that has isPowertype set to TRUE must have that end's multiplicity set to 1..*."
+    }
+}
+
+// =============================================================================================
+// Properties
+// =============================================================================================
+
+context OntoUML!begin {
+    constraint beginOwnedByConcreteIndividualClass {
+        check: self.base_Property.owner.isOwnedByConcreteIndividualClass()
+        message: "A property decorated as «begin» must be owned by a class that can only be instantiated by concrete individuals, i.e., a class whose restrictedTo is a non-empty set excluding TYPE and ABSTRACT."
+    }
+
+    constraint beginIsReadOnly {
+        check: self.base_Property.isReadOnly
+        message: "A property decorated as «begin» must be read-only."
+    }
+
+    constraint beginValuedInADatatype {
+        check: self.base_Property.type.isKindOf(OntoUML!DataType)
+        message: "A property decorated as «begin» must be typed by a datatype representing a temporal value space."
+    }
+}
+
+context OntoUML!end {
+    constraint endOwnedByConcreteIndividualClass {
+        check: self.base_Property.owner.isOwnedByConcreteIndividualClass()
+        message: "A property decorated as «end» must be owned by a class that can only be instantiated by concrete individuals, i.e., a class whose restrictedTo is a non-empty set excluding TYPE and ABSTRACT."
+    }
+
+    constraint endValuedInADatatype {
+        check: self.base_Property.type.isKindOf(OntoUML!DataType)
+        message: "A property decorated as «end» must be typed by a datatype representing a temporal value space."
+    }
+}
+
+context OntoUML!addOnly {
+    // The specification's OCL (upper > 1) rejects both * (stored as -1) and the [0..1] its text
+    // allows; this follows the text.
+    constraint addOnlyMultiplicity {
+        check: self.base_Property.upper == -1 or self.base_Property.upper > 1
+            or (self.base_Property.lower == 0 and self.base_Property.upper == 1)
+        message: "A property decorated as «addOnly» must be multivalued or single-valued and optional [0..1]."
+    }
+
+    constraint addOnlyNotReadOnly {
+        check: not self.base_Property.isReadOnly
+        message: "A property decorated as «addOnly» must not be read-only."
+    }
+}
+
+// =============================================================================================
+// Operations
+// =============================================================================================
 
 // The OntoUML class stereotype applications of a UML classifier.
 operation Any ontoUMLApplications() : Collection {
@@ -98,8 +560,16 @@ operation Any ontoUML() : Any {
     return null;
 }
 
+operation Any stereotypeName() : String {
+    return self.ontoUML().eClass().name;
+}
+
 operation Any hasStereotype(stereotype : Any) : Boolean {
     return self.getStereotypeApplications().exists(a | a.isKindOf(stereotype));
+}
+
+operation Any isAntiRigid() : Boolean {
+    return self.hasStereotype(OntoUML!AntiRigidSortal) or self.hasStereotype(OntoUML!AntiRigidNonSortal);
 }
 
 // Names of the ontological natures a classifier is restricted to.
@@ -112,174 +582,62 @@ operation Any includesAbstractOrEvent() : Boolean {
     return natures.includes("ABSTRACT") or natures.includes("EVENT");
 }
 
-// The default natures recorded for a stereotype application's stereotype, or for the nearest
-// ancestor stereotype that records any, as names.
-operation Any defaultNatures() : Set {
-    var stereotype = self.base_Class.getAppliedStereotypes().selectOne(s | s.name == self.eClass().name);
-    if (stereotype.isUndefined()) {
-        return Set{};
-    }
-    for (candidate in Sequence{stereotype}.includingAll(stereotype.allParents())) {
-        var annotation = candidate.getEAnnotation("org.example.profile/tag-defaults");
-        if (annotation.isDefined()) {
-            if (annotation.details.containsKey("restrictedTo")) {
-                return annotation.details.get("restrictedTo").split("\\|").asSet();
-            }
-        }
-    }
-    return Set{};
-}
-
 // Every ancestor (not only direct generals) decorated with an ultimate sortal stereotype.
 operation Any ultimateSortalAncestors() : Collection {
     return self.base_Class.allParents().select(p | p.hasStereotype(OntoUML!UltimateSortal));
 }
 
-// =============================================================================================
-// Association rules. Not in the export, which constrains no association stereotype: a draft from
-// the OntoUML 2 rules, to be reviewed. They read the natures of the classes at the ends (after
-// defaults and inheritance). Except for parthood, where the aggregation marks the whole, they do
-// not depend on the order of the ends, since a UML association has no fixed source and target.
-// Not constrained yet: material, comparative, historicalDependence, presence, constitution,
-// change, and the parthoods temporal and structural beyond parthoodHasOneWhole.
-// =============================================================================================
-
-context OntoUML!OntoUMLBinaryAssociation {
-    constraint binaryAssociationHasTwoEnds {
-        check: self.hasTwoEnds()
-        message: "An association decorated with «" + self.eClass().name
-            + "» must connect exactly two classes; it has "
-            + self.base_Association.memberEnd.select(e | e.type.isDefined()).size() + " typed end(s)."
+// The class an OntoUML class gets its identity from: itself if it is an ultimate sortal, else the
+// single ultimate sortal above it; null if there is none, or more than one.
+operation Any identityProvider() : Any {
+    var application = self.ontoUML();
+    if (application.isUndefined() or not application.isKindOf(OntoUML!Sortal)) {
+        return null;
     }
+    if (application.isKindOf(OntoUML!UltimateSortal)) {
+        return self;
+    }
+    var ancestors = application.ultimateSortalAncestors();
+    if (ancestors.size() == 1) {
+        return ancestors.first();
+    }
+    return null;
 }
 
-context OntoUML!bringingAbout {
-    guard: self.hasTwoEnds()
-    constraint bringingAboutConnectsEventAndSituation {
-        check: self.connects(Set{"EVENT"}, Set{"SITUATION"})
-        message: "A «bringingAbout» association must connect an event to the situation it brings about."
-    }
+operation Any isOwnedByConcreteIndividualClass() : Boolean {
+    return self.isKindOf(OntoUML!Class) and self.natures().notEmpty()
+        and not self.natures().includes("TYPE") and not self.natures().includes("ABSTRACT");
 }
 
-context OntoUML!triggering {
-    guard: self.hasTwoEnds()
-    constraint triggeringConnectsSituationAndEvent {
-        check: self.connects(Set{"SITUATION"}, Set{"EVENT"})
-        message: "A «triggering» association must connect a situation to the event it triggers."
-    }
+// The named sets of natures of the specification (section 10, restrictedTo).
+operation substantialNatures() : Set {
+    return Set{"FUNCTIONAL_COMPLEX", "COLLECTIVE", "QUANTITY"};
 }
 
-context OntoUML!mediation {
-    guard: self.hasTwoEnds()
-    constraint mediationInvolvesRelator {
-        check: self.involves(Set{"RELATOR"})
-        message: "A «mediation» association must connect a relator to what it mediates."
-    }
+operation endurantNatures() : Set {
+    return substantialNatures().includingAll(Set{"RELATOR", "INTRINSIC_MODE", "EXTRINSIC_MODE", "QUALITY", "TYPE"});
 }
 
-context OntoUML!characterization {
-    guard: self.hasTwoEnds()
-    constraint characterizationInvolvesIntrinsicMoment {
-        check: self.involves(Set{"INTRINSIC_MODE", "QUALITY"})
-        message: "A «characterization» association must connect an intrinsic mode or quality to its bearer."
-    }
+operation concreteIndividualNatures() : Set {
+    return endurantNatures().includingAll(Set{"EVENT", "SITUATION"});
 }
 
-context OntoUML!externalDependence {
-    guard: self.hasTwoEnds()
-    constraint externalDependenceInvolvesMode {
-        check: self.involves(Set{"INTRINSIC_MODE", "EXTRINSIC_MODE"})
-        message: "An «externalDependence» association must connect a mode to the individual it externally depends on."
-    }
+// Used only by constitutionEndsOfSameCategory.
+operation aspectNatures() : Set {
+    return Set{"RELATOR", "INTRINSIC_MODE", "EXTRINSIC_MODE", "QUALITY"};
 }
 
-context OntoUML!creation {
-    guard: self.hasTwoEnds()
-    constraint creationInvolvesEvent {
-        check: self.involves(Set{"EVENT"})
-        message: "A «creation» association must connect an event to what it creates."
-    }
+// A set of nature names is non-empty and contained in the allowed natures.
+operation Any within(allowed : Set) : Boolean {
+    return self.notEmpty() and allowed.includesAll(self);
 }
 
-context OntoUML!termination {
-    guard: self.hasTwoEnds()
-    constraint terminationInvolvesEvent {
-        check: self.involves(Set{"EVENT"})
-        message: "A «termination» association must connect an event to what it terminates."
-    }
+operation Any sameAs(natures : Set) : Boolean {
+    return self.includesAll(natures) and natures.includesAll(self);
 }
 
-context OntoUML!participation {
-    guard: self.hasTwoEnds()
-    constraint participationInvolvesEvent {
-        check: self.involves(Set{"EVENT"})
-        message: "A «participation» association must connect an event to a participant in it."
-    }
-}
-
-context OntoUML!manifestation {
-    guard: self.hasTwoEnds()
-    constraint manifestationInvolvesEvent {
-        check: self.involves(Set{"EVENT"})
-        message: "A «manifestation» association must connect an event to what it manifests."
-    }
-}
-
-context OntoUML!instantiation {
-    guard: self.hasTwoEnds()
-    constraint instantiationInvolvesType {
-        check: self.involves(Set{"TYPE"})
-        message: "An «instantiation» association must connect a type to its instances."
-    }
-}
-
-context OntoUML!Parthood {
-    guard: self.hasTwoEnds()
-    constraint parthoodHasOneWhole {
-        check: self.partEnds().size() == 1
-        message: "An association decorated with «" + self.eClass().name
-            + "» must show which class is the whole: exactly one end must have shared or composite aggregation."
-    }
-}
-
-context OntoUML!componenthood {
-    guard: self.hasTwoEnds()
-    constraint componenthoodConnectsFunctionalComplexes {
-        check: self.connects(Set{"FUNCTIONAL_COMPLEX"}, Set{"FUNCTIONAL_COMPLEX"})
-        message: "A «componenthood» association must connect two functional complexes."
-    }
-}
-
-context OntoUML!subCollection {
-    guard: self.hasTwoEnds()
-    constraint subCollectionConnectsCollectives {
-        check: self.connects(Set{"COLLECTIVE"}, Set{"COLLECTIVE"})
-        message: "A «subCollection» association must connect two collectives."
-    }
-}
-
-context OntoUML!subQuantity {
-    guard: self.hasTwoEnds()
-    constraint subQuantityConnectsQuantities {
-        check: self.connects(Set{"QUANTITY"}, Set{"QUANTITY"})
-        message: "A «subQuantity» association must connect two quantities."
-    }
-}
-
-context OntoUML!participational {
-    guard: self.hasTwoEnds()
-    constraint participationalConnectsEvents {
-        check: self.connects(Set{"EVENT"}, Set{"EVENT"})
-        message: "A «participational» association must connect two events."
-    }
-}
-
-context OntoUML!membership {
-    guard: self.hasTwoEnds() and self.partEnds().size() == 1
-    constraint membershipWholeIsCollective {
-        check: self.wholeNatures().within(Set{"COLLECTIVE"})
-        message: "In a «membership» association, the whole must be a collective."
-    }
+operation Any guillemets() : String {
+    return self.collect(s | "«" + s + "»").concat(", ");
 }
 
 // Both ends of a stereotyped association are typed, and there are exactly two of them.
@@ -293,21 +651,11 @@ operation Any endNatures() : Collection {
     return self.base_Association.memberEnd.collect(e | e.type.natures());
 }
 
-// A set of nature names is non-empty and contained in the allowed natures.
-operation Any within(allowed : Set) : Boolean {
-    return self.notEmpty() and allowed.includesAll(self);
-}
-
 // One end has only natures from a, the other only natures from b, in either order.
 operation Any connects(a : Set, b : Set) : Boolean {
     var natures = self.endNatures();
     return (natures.at(0).within(a) and natures.at(1).within(b))
         or (natures.at(0).within(b) and natures.at(1).within(a));
-}
-
-// At least one end has only natures from the allowed set.
-operation Any involves(allowed : Set) : Boolean {
-    return self.endNatures().exists(n | n.within(allowed));
 }
 
 // The ends with shared or composite aggregation: in UML, such an end is typed by the part, and
@@ -319,4 +667,134 @@ operation Any partEnds() : Collection {
 operation Any wholeNatures() : Set {
     var part = self.partEnds().first();
     return self.base_Association.memberEnd.excluding(part).first().type.natures();
+}
+
+// The end an association is navigable to, if it is navigable to exactly one; else null.
+operation Any targetEnd() : Any {
+    var navigable = self.base_Association.memberEnd.select(e | e.isNavigable());
+    if (navigable.size() == 1) {
+        return navigable.first();
+    }
+    return null;
+}
+
+operation Any sourceEnd() : Any {
+    return self.base_Association.memberEnd.excluding(self.targetEnd()).first();
+}
+
+// An end can be the higher-order type end of an «instantiation» whose other end is the base type
+// end: its class is restricted to {TYPE}, and its order is * or one more than the base type's.
+operation Any isHigherOrderEndFor(base : Any) : Boolean {
+    var higher = self.type.ontoUML();
+    var lower = base.type.ontoUML();
+    if (higher.isUndefined() or lower.isUndefined() or not self.type.natures().sameAs(Set{"TYPE"})) {
+        return false;
+    }
+    if (lower.order == -1) {
+        return higher.order == -1;
+    }
+    return higher.order == -1 or higher.order == lower.order + 1;
+}
+
+// The ends of an «instantiation» as Sequence{base type end, higher-order type end}. The
+// higher-order end is the only one that can be (isHigherOrderEndFor); failing that, the only one
+// restricted to {TYPE}; failing that, the end the association is navigable to; failing that, the
+// second end, as in the specification's OCL.
+operation Any instantiationEnds() : Sequence {
+    var ends = self.base_Association.memberEnd;
+    var first = ends.at(0);
+    var second = ends.at(1);
+    if (first.isHigherOrderEndFor(second) <> second.isHigherOrderEndFor(first)) {
+        if (first.isHigherOrderEndFor(second)) {
+            return Sequence{second, first};
+        }
+        return Sequence{first, second};
+    }
+    var firstIsType = first.type.natures().sameAs(Set{"TYPE"});
+    var secondIsType = second.type.natures().sameAs(Set{"TYPE"});
+    if (firstIsType <> secondIsType) {
+        if (firstIsType) {
+            return Sequence{second, first};
+        }
+        return Sequence{first, second};
+    }
+    if (self.targetEnd() == first) {
+        return Sequence{second, first};
+    }
+    return Sequence{first, second};
+}
+
+// The higher-order type ends of the «instantiation» associations from base to higher.
+operation instantiationEndsBetween(base : Any, higher : Any) : Sequence {
+    var result = Sequence{};
+    for (instantiation in OntoUML!instantiation.all().select(i | i.hasTwoEnds())) {
+        var ends = instantiation.instantiationEnds();
+        if (ends.at(0).type == base and ends.at(1).type == higher) {
+            result.add(ends.at(1));
+        }
+    }
+    return result;
+}
+
+// The higher-order type ends of the «instantiation» associations from a generalization set's
+// general classifiers to its powertype.
+operation Any powertypeEnds() : Sequence {
+    var result = Sequence{};
+    for (general in self.generalization.collect(g | g.general).asSet()) {
+        result.addAll(instantiationEndsBetween(general, self.powertype));
+    }
+    return result;
+}
+
+// The "Allowed Supertypes" sections, by stereotype. The specification writes «instrinsicMode»
+// and «exstrinsicMode» for «subkind», «role» and «phase», and «mode» for «historicalRole»; these are
+// read as «intrinsicMode» and «extrinsicMode».
+@cached
+operation supertypesAllowed() : Map {
+    var nonSortals = Set{"category", "mixin"};
+    var endurantUltimateSortals = Set{"kind", "collective", "quantity", "relator", "intrinsicMode",
+        "extrinsicMode", "quality"};
+    var roleSupertypes = endurantUltimateSortals.includingAll(Set{"situation", "type", "subkind",
+        "role", "historicalRole", "phase", "category", "mixin", "roleMixin", "historicalRoleMixin"});
+    var allowed = Map{};
+    for (ultimateSortal in endurantUltimateSortals.includingAll(Set{"event", "situation", "type"})) {
+        allowed.put(ultimateSortal, nonSortals);
+    }
+    allowed.put("subkind", endurantUltimateSortals.includingAll(Set{"abstract", "event", "situation",
+        "type", "subkind", "category", "mixin"}));
+    allowed.put("role", roleSupertypes);
+    allowed.put("historicalRole", roleSupertypes);
+    allowed.put("phase", endurantUltimateSortals.includingAll(Set{"situation", "type", "subkind",
+        "phase", "category", "mixin", "phaseMixin"}));
+    allowed.put("category", nonSortals);
+    allowed.put("mixin", nonSortals);
+    allowed.put("roleMixin", Set{"category", "mixin", "roleMixin", "historicalRoleMixin", "phaseMixin"});
+    allowed.put("historicalRoleMixin", Set{"category", "mixin", "roleMixin", "historicalRoleMixin", "phaseMixin"});
+    allowed.put("phaseMixin", Set{"category", "mixin", "phaseMixin"});
+    return allowed;
+}
+
+// The "Allowed Subtypes" sections, by stereotype.
+@cached
+operation subtypesAllowed() : Map {
+    var subordinates = Set{"subkind", "role", "historicalRole", "phase"};
+    var everything = Set{"kind", "collective", "quantity", "relator", "intrinsicMode", "extrinsicMode",
+        "quality", "abstract", "event", "situation", "type", "subkind", "role", "historicalRole",
+        "phase", "category", "mixin", "roleMixin", "historicalRoleMixin", "phaseMixin"};
+    var allowed = Map{};
+    for (sortal in Set{"kind", "collective", "quantity", "relator", "intrinsicMode", "extrinsicMode",
+            "quality", "type", "subkind"}) {
+        allowed.put(sortal, subordinates);
+    }
+    allowed.put("event", Set{"subkind"});
+    allowed.put("situation", Set{"subkind", "phase"});
+    allowed.put("role", Set{"role", "historicalRole"});
+    allowed.put("historicalRole", Set{"role", "historicalRole"});
+    allowed.put("phase", Set{"phase", "role"});
+    allowed.put("category", everything);
+    allowed.put("mixin", everything);
+    allowed.put("roleMixin", Set{"role", "historicalRole", "roleMixin", "historicalRoleMixin"});
+    allowed.put("historicalRoleMixin", Set{"role", "historicalRole", "roleMixin", "historicalRoleMixin"});
+    allowed.put("phaseMixin", Set{"phase", "phaseMixin"});
+    return allowed;
 }

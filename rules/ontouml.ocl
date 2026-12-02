@@ -1,6 +1,7 @@
 -- OntoUML rules that read only the tags of one class's stereotype application, in
 -- Complete OCL over the Ecore definition of the OntoUML profile. Names and messages come from
--- the validation rules of "2026-11-03 - OntoUML Profile.xml".
+-- the constraints of the OntoUML specification (2026-12-02), chapters 10 to 13, which include
+-- those of "2026-11-03 - OntoUML Profile.xml".
 --
 -- The tag order is an UnlimitedNatural, which Ecore stores as an integer with * as -1.
 -- A "-- message <invariant>: <text>" line gives the text reported for that invariant.
@@ -38,6 +39,75 @@ inv mixedTypeNatureImpliesOrderless:
 inv mixedTypeNatureImpliesIsPowertypeFalse:
     (self.restrictedTo->size() > 1 and self.restrictedTo->includes(OntologicalNature::TYPE))
     implies self.isPowertype = false
+
+-- message firstOrderRestrictions: An OntoUML class representing a first-order class must not include types among its restrictions.
+inv firstOrderRestrictions:
+    self.order = 1 implies not self.restrictedTo->includes(OntologicalNature::TYPE)
+
+-- An empty restrictedTo would satisfy the forAll vacuously; restrictedToNotEmpty reports it.
+-- message secondOrderOrGreaterRestrictions: An OntoUML class representing an ordered class of second-order or higher must be restricted to types.
+inv secondOrderOrGreaterRestrictions:
+    self.order > 1 implies self.restrictedTo->forAll(n | n = OntologicalNature::TYPE)
+
+-- message powertypeOrderConstraint: An OntoUML class representing a Cardelli powertype must have an order greater than first-order or be an orderless class.
+inv powertypeOrderConstraint:
+    self.isPowertype implies (self.order > 1 or self.order = -1)
+
+context FirstOrderUltimateSortal
+
+-- The specification labels this rule kindIsFirstOrder and names the invariant isFirstOrder.
+-- message isFirstOrder: A class decorated with a first-order ultimate sortal stereotype, such as «kind», must have order 1.
+inv isFirstOrder:
+    self.order = 1
+
+-- Each ultimate sortal is restricted to exactly its own nature. An empty restrictedTo has already
+-- been filled with that nature, so these catch only a nature set explicitly to something else.
+-- The specification gives no such rule for «abstract».
+
+context kind
+-- message kindRestrictedToFunctionalComplex: A class decorated as «kind» must have its ontological nature restricted to functional complex.
+inv kindRestrictedToFunctionalComplex:
+    self.restrictedTo->asSet() = Set{OntologicalNature::FUNCTIONAL_COMPLEX}
+
+context collective
+-- message collectiveRestrictedTo: A class decorated as «collective» must have its ontological nature restricted to OntologicalNature::COLLECTIVE.
+inv collectiveRestrictedTo:
+    self.restrictedTo->asSet() = Set{OntologicalNature::COLLECTIVE}
+
+context quantity
+-- message quantityRestrictedTo: A class decorated as «quantity» must have its ontological nature restricted to OntologicalNature::QUANTITY.
+inv quantityRestrictedTo:
+    self.restrictedTo->asSet() = Set{OntologicalNature::QUANTITY}
+
+context relator
+-- message relatorRestrictedToRelator: A class decorated as «relator» must have its ontological nature restricted to OntologicalNature::RELATOR.
+inv relatorRestrictedToRelator:
+    self.restrictedTo->asSet() = Set{OntologicalNature::RELATOR}
+
+context intrinsicMode
+-- message intrinsicModeRestrictedTo: The ontological nature of an «intrinsicMode» class must be OntologicalNature::INTRINSIC_MODE.
+inv intrinsicModeRestrictedTo:
+    self.restrictedTo->asSet() = Set{OntologicalNature::INTRINSIC_MODE}
+
+context extrinsicMode
+-- message extrinsicModeRestrictedTo: The ontological nature of an «extrinsicMode» class must be OntologicalNature::EXTRINSIC_MODE.
+inv extrinsicModeRestrictedTo:
+    self.restrictedTo->asSet() = Set{OntologicalNature::EXTRINSIC_MODE}
+
+context quality
+-- message qualityRestrictedToQuality: The ontological nature of a «quality» class must be OntologicalNature::QUALITY.
+inv qualityRestrictedToQuality:
+    self.restrictedTo->asSet() = Set{OntologicalNature::QUALITY}
+
+context event
+-- message eventRestrictedToEvent: A class decorated as «event» must have its ontological nature restricted to event.
+inv eventRestrictedToEvent:
+    self.restrictedTo->asSet() = Set{OntologicalNature::EVENT}
+
+context situation
+-- message situationRestrictedToSituation: A class decorated as «situation» must have its ontological nature restricted to situation.
+inv situationRestrictedToSituation:
+    self.restrictedTo->asSet() = Set{OntologicalNature::SITUATION}
 
 context type
 

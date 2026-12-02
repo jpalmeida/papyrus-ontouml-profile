@@ -53,12 +53,16 @@ Give every class exactly one OntoUML class stereotype. The `restrictedTo` values
 | `subkind`, `role`, `phase`, `historicalRole` | the natures of the class they specialize, or some of them | taken from the ultimate sortal above it; reported by `restrictedToNotEmpty` when there is none, or more than one |
 | `category`, `mixin`, `roleMixin`, `phaseMixin`, `historicalRoleMixin` | every nature found among the classes that specialize it, for example FUNCTIONAL_COMPLEX and COLLECTIVE | reported by `restrictedToNotEmpty` |
 
-A class may never list a nature that one of its parents lacks. The validator reports this as `restrictionCompatibleSpecialization`. An ultimate sortal set to any nature other than its own, such as a «kind» restricted to EVENT, is reported as `ultimateSortalRestrictedToItsNature`.
+A class may never list a nature that one of its parents lacks. The validator reports this as `restrictionCompatibleSpecialization`. An ultimate sortal set to any nature other than its own, such as a «kind» restricted to EVENT, is reported by the rule for its stereotype, here `kindRestrictedToFunctionalComplex`.
+
+Non-sortals (`category`, `mixin`, `roleMixin`, `phaseMixin`, `historicalRoleMixin`) must be abstract classes: tick **Is abstract** in the class's **Properties → UML** tab. Papyrus then shows the name in italics.
 
 ### 6. Add generalizations and relations
 
-- **Generalization**: pick **Generalization** in the palette and drag from the specific class to the general one. For example, drag from a «role» `Student` to the «kind» `Person`. Every subkind, role and phase needs a path up to exactly one kind (or another ultimate sortal).
-- **Association**: pick **Association** in the palette and drag between two classes. Then select the association and, in **Properties → Profile**, apply a relation stereotype, for example `mediation` between a «relator» `Enrollment` and the `Student` it mediates. Always draw the association between two classes before stereotyping it. An association created in **Model Explorer** has no ends, and both UML and the OntoUML rules reject it.
+- **Generalization**: pick **Generalization** in the palette and drag from the specific class to the general one. For example, drag from a «role» `Student` to the «kind» `Person`. Every subkind, role and phase needs a path up to exactly one kind (or another ultimate sortal). Each stereotype admits only certain stereotypes above and below it; for example, a «kind» can specialize only a «category» or «mixin». See `allowedSupertypes` under [Validation rules](#validation-rules).
+- **Phases**: phases come in partitions. Select the generalizations from the phases to their common class, for example from `Child` and `Adult` to `Person`, and add them to one generalization set with **isDisjoint** and **isCovering** both true. Every class in that set must be a «phase».
+- **Association**: pick **Association** in the palette and drag between two classes. Then select the association and, in **Properties → Profile**, apply a relation stereotype, for example `mediation` between a «relator» `Enrollment` and the `Student` it mediates. Always draw the association between two classes before stereotyping it. An association created in **Model Explorer** has no ends, and both UML and the OntoUML rules reject it. Which class goes at which end follows from their natures, so for most stereotypes the direction you draw in does not matter. For `historicalDependence`, draw from the dependent to the dependee.
+- **Instantiation**: draw an `instantiation` between a class and the higher-order «type» that classifies it, for example between `Department` and a `DepartmentType` of order 2. Give the end at `Department` the multiplicity `0..*`. To use the type as the powertype of a generalization set, set the set's **powertype** to it.
 - **Parthood** (`componenthood`, `membership`, `subCollection`, `subQuantity`, `participational`, `temporal`, `structural`): mark the whole. Select the association end typed by the part, in **Model Explorer** or in the association's properties, and set its **Aggregation** to `composite` or `shared`. UML then draws the diamond at the whole. Exactly one end may carry an aggregation.
 - **Property stereotypes**: `begin`, `end` and `addOnly` apply to attributes and association ends. Select the attribute or end in **Model Explorer** and apply the stereotype in the same tab.
 
@@ -77,7 +81,7 @@ Save with **File → Save**. Then check the model in two ways:
 
 ### Explore the examples
 
-To look at the sample models, choose **File → Open Projects from File System** and select this repository's `examples` folder. It holds the profile and two models: `valid.uml`, a small university model, and `invalid.uml`, where each class is named after the rule it breaks. The samples have no diagrams. To draw one, select a `.uml` file in Project Explorer and choose **New → Papyrus Model**. In **Init Papyrus Diagram**, use the UML architecture context and keep the suggested filename. Then add a **Class Diagram** from the model root's **New Diagram** menu and drag classes from **Model Explorer** onto it. Work on a copy if you want to keep the samples unchanged.
+To look at the sample models, choose **File → Open Projects from File System** and select this repository's `examples` folder. It holds the profile and two models: `valid.uml`, a small university model, and `invalid.uml`, where every rule fails at least once and most elements are named after the rule they break. The samples have no diagrams. To draw one, select a `.uml` file in Project Explorer and choose **New → Papyrus Model**. In **Init Papyrus Diagram**, use the UML architecture context and keep the suggested filename. Then add a **Class Diagram** from the model root's **New Diagram** menu and drag classes from **Model Explorer** onto it. Work on a copy if you want to keep the samples unchanged.
 
 ### Share a model
 
@@ -182,42 +186,55 @@ Validation also follows references to other model files that apply the same Onto
 
 It first runs UML2's own well-formedness checks, the ones Papyrus runs under **Validation → Validate model**, on every model element and stereotype application. Each error becomes a `UML wellFormedness` finding. These catch broken UML that the OntoUML rules take for granted, such as an association without ends. Warnings are left to Papyrus.
 
-It then runs two rule files, using the rule names and messages of the export:
+It then runs two rule files. Their rules come from the OntoUML specification (2026-12-02), chapters 10 to 13, and use its rule names and messages. They include every rule of the MagicDraw export.
 
-- `rules/ontouml.ocl` is a Complete OCL document over the profile's Ecore definition. It holds the rules that read only one class's tags: `nonTypeClassesHaveOrderOneAndPowertypeFalse`, `exclusiveTypeNatureImpliesHighOrderOrOrderless`, `mixedTypeNatureImpliesOrderless`, `mixedTypeNatureImpliesIsPowertypeFalse` and `typeOrderedAndRestrictedToType`. A `-- message <rule>: <text>` comment gives each rule's message. In Ecore, `order` is an integer, so `*` is written `-1`.
-- `rules/ontouml.evl` holds the rules that need several elements: `classesMustHaveExactlyOneStereotype`, `orderCompatibleSpecialization`, `restrictionCompatibleSpecialization`, `sortalMustSpecializeUltimateSortal`, `cantSpecializeMoreThanOneUltimateSortal`, `rigidSortalCantSpecializeAntiRigid`, `ultimateSortalCantSpecializeAnotherSortal`, `antiRigidSortalCannotSpecializeAbstractOrEvent`, `antiRigidNonSortalCannotSpecializeAbstractOrEvent` and the added `ultimateSortalRestrictedToItsNature`. It also holds the association rules described below. The model is registered as `OntoUML`, and the rules reach UML generalizations through each stereotype application's `base_Class`. [Epsilon Validation Language reference](https://eclipse.dev/epsilon/doc/evl/)
+- `rules/ontouml.ocl` is a Complete OCL document over the profile's Ecore definition. It holds the rules that read only one class's tags:
+  - `restrictedToNotEmpty`, which is not in the specification (see below);
+  - `nonTypeClassesHaveOrderOneAndPowertypeFalse`, `exclusiveTypeNatureImpliesHighOrderOrOrderless`, `mixedTypeNatureImpliesOrderless`, `mixedTypeNatureImpliesIsPowertypeFalse`, `firstOrderRestrictions`, `secondOrderOrGreaterRestrictions`, `powertypeOrderConstraint`, `isFirstOrder` and `typeOrderedAndRestrictedToType`;
+  - one rule per ultimate sortal for its nature: `kindRestrictedToFunctionalComplex`, `collectiveRestrictedTo`, `quantityRestrictedTo`, `relatorRestrictedToRelator`, `intrinsicModeRestrictedTo`, `extrinsicModeRestrictedTo`, `qualityRestrictedToQuality`, `eventRestrictedToEvent` and `situationRestrictedToSituation`.
 
-Where the rules depart from the export:
+  A `-- message <rule>: <text>` comment gives each rule's message. In Ecore, `order` is an integer, so `*` is written `-1`.
+- `rules/ontouml.evl` holds the rules that need several elements. The model is registered as `OntoUML`, and the rules reach UML elements through each stereotype application's `base_Class`, `base_Association` or `base_Property`. [Epsilon Validation Language reference](https://eclipse.dev/epsilon/doc/evl/)
 
-- `sortalMustSpecializeUltimateSortal` looks for the ultimate sortal among all ancestors. The export's OCL looks only at parents and grandparents, so it rejects a «role» three levels below its «kind».
-- Before any rule runs, the validator fills each empty `restrictedTo`. An ultimate sortal gets its default nature. A subordinate sortal then gets the natures of the single ultimate sortal above it. This happens in memory only; the model file is not changed. All rules, OCL and EVL alike, therefore see the same natures. For example, a «role» `Student` and its «kind» `Person`, both left empty, are both checked as FUNCTIONAL_COMPLEX.
-- `ultimateSortalRestrictedToItsNature` is added. It requires an ultimate sortal to be restricted to exactly its stereotype's nature, as recorded in the profile. The export checks this only for «type», in `typeOrderedAndRestrictedToType`, so a «type» set to another nature is reported by both rules.
-- `exclusiveTypeNatureImpliesHighOrderOrOrderless` ignores classes whose `restrictedTo` is still empty. In the export, an empty `restrictedTo` satisfies "all natures are TYPE", so every class left empty would fail it.
-- `restrictedToNotEmpty` is added. It requires at least one nature, as the export's `[1..*]` multiplicity of `restrictedTo` did, but only after defaults and inheritance are applied. Ultimate sortals always pass it, and subordinate sortals pass it whenever there is a single ultimate sortal above them.
-- `cantSpecializeMoreThanOneUltimateSortal` has no message in the export, so it has one written here.
+  | Elements | Rules |
+  | --- | --- |
+  | Classes | `classesMustHaveExactlyOneStereotype`, `sortalMustSpecializeUltimateSortal`, `restrictedToSingleNature`, `ultimateSortalUniqueNatureRestriction`, `rigidSortalCantSpecializeAntiRigid`, `ultimateSortalCantSpecializeAnotherSortal`, `antiRigidSortalCannotSpecializeAbstractOrEvent`, `antiRigidNonSortalCannotSpecializeAbstractOrEvent`, `nonSortalMustBeAbstract`, `nonSortalCantSpecializeSortal`, `nonSortalMustHaveSortalSpecialization`, `categoryCantSpecializeAntiRigid`, `mixinCantSpecializeAntiRigid`, `mixinHasToIncludeEndurantNatures`, `phaseMustBeDefinedInPartition`, `historicalRoleMustParticipateInEvent` |
+  | Generalizations | `orderCompatibleSpecialization`, `restrictionCompatibleSpecialization`, `allowedSupertypes`, `allowedSubtypes` |
+  | Generalization sets | `generalizationSetPowertypeRestrictedToType`, `generalizationSetPowertypeHasIsPowertypeFalse`, `generalizationSetPowertypeConnectedByInstantiation`, `completeGeneralizationSetRequiresMandatoryInstantiation`, `overlappingGeneralizationSetForbidsSingleInstantiation` |
+  | Associations | `binaryAssociationHasTwoEnds`, `parthoodHasOneWhole`, one `<stereotype>AllowedEnds` rule per association stereotype, `constitutionEndsOfSameCategory`, `constitutionEndsOfDifferentKinds`, `historicalDependenceEventDependentRequiresEventDependee`, `instantiationHigherOrderEndRestrictedToType`, `instantiationOrderConstraint`, `instantiationBaseTypeEndMultiplicity`, `instantiationPowertypeEndMultiplicity` |
+  | Properties | `beginOwnedByConcreteIndividualClass`, `beginIsReadOnly`, `beginValuedInADatatype`, `endOwnedByConcreteIndividualClass`, `endValuedInADatatype`, `addOnlyMultiplicity`, `addOnlyNotReadOnly` |
 
-### Association rules
+The specification gives no names to its "Allowed Supertypes", "Allowed Subtypes" and "Allowed Ends" sections. Here they are `allowedSupertypes`, which checks the general class against the specific class's list; `allowedSubtypes`, which checks the specific class against the general class's list; and `mediationAllowedEnds` and so on. Where the two lists disagree, such as a «role» under a «situation», which «role» allows and «situation» does not, only one of the two rules reports it.
 
-The export constrains no association stereotype. The rules below are a draft from the OntoUML 2 rules, still to be reviewed. They read the natures of the classes at the ends, after defaults and inheritance. Except for parthood, they do not depend on which end is which, since a UML association has no fixed source and target.
+### Association ends
 
-| Rule | Applies to | Requires |
-| --- | --- | --- |
-| `binaryAssociationHasTwoEnds` | every stereotype under *OntoUMLBinaryAssociation* | exactly two ends, both typed |
-| `bringingAboutConnectsEventAndSituation` | `bringingAbout` | an EVENT at one end and a SITUATION at the other |
-| `triggeringConnectsSituationAndEvent` | `triggering` | a SITUATION at one end and an EVENT at the other |
-| `mediationInvolvesRelator` | `mediation` | a RELATOR at one end |
-| `characterizationInvolvesIntrinsicMoment` | `characterization` | an INTRINSIC_MODE or QUALITY at one end |
-| `externalDependenceInvolvesMode` | `externalDependence` | an INTRINSIC_MODE or EXTRINSIC_MODE at one end |
-| `creationInvolvesEvent`, `terminationInvolvesEvent`, `participationInvolvesEvent`, `manifestationInvolvesEvent` | `creation`, `termination`, `participation`, `manifestation` | an EVENT at one end |
-| `instantiationInvolvesType` | `instantiation` | a TYPE at one end |
-| `parthoodHasOneWhole` | every stereotype under *Parthood* | exactly one end with shared or composite aggregation, which marks the other end's class as the whole |
-| `componenthoodConnectsFunctionalComplexes` | `componenthood` | FUNCTIONAL_COMPLEX at both ends |
-| `subCollectionConnectsCollectives` | `subCollection` | COLLECTIVE at both ends |
-| `subQuantityConnectsQuantities` | `subQuantity` | QUANTITY at both ends |
-| `participationalConnectsEvents` | `participational` | EVENT at both ends |
-| `membershipWholeIsCollective` | `membership` | a COLLECTIVE as the whole |
+The specification names each stereotype's ends, such as the relator end and the mediated end of a «mediation», but does not say which end of a UML association is which. The rules match ends to roles as follows:
 
-"An EVENT at one end" means that the class at that end is restricted to EVENT only. A class that may also be something else does not qualify. No rule yet covers `material`, `comparative`, `historicalDependence`, `presence`, `constitution` or `change`. The parthoods `temporal` and `structural` are covered only by `parthoodHasOneWhole`.
+- An "Allowed Ends" rule holds when the two ends can be matched to the two roles in either order. A class "restricted exactly to {EVENT}" is one whose natures, after defaults and inheritance, are EVENT and nothing else.
+- For a parthood, the end with shared or composite aggregation is typed by the part, and the class at the other end is the whole. `parthoodHasOneWhole`, which is not in the specification, requires exactly one such end. `membershipAllowedEnds` then requires the whole to be the collective.
+- For «instantiation», the higher-order type end is the end whose class can classify the other one: restricted to {TYPE}, with an order one higher or `*`. Failing that, it is the only end restricted to {TYPE}; failing that, the end the association is navigable to. The specification's OCL takes the second member end, but Papyrus lists the ends of an association drawn from A to B with B's end first, so that convention would depend on drawing direction.
+- For «historicalDependence», the dependee is the end the association is navigable to: in Papyrus, the class the association was drawn to. When the association is navigable both ways or neither, `historicalDependenceEventDependentRequiresEventDependee` is not checked.
+
+### Departures from the specification
+
+- Before any rule runs, the validator fills each empty `restrictedTo`. An ultimate sortal gets its default nature. A subordinate sortal then gets the natures of the single ultimate sortal above it. This happens in memory only; the model file is not changed. All rules, OCL and EVL alike, therefore see the same natures. The specification derives the natures of subkinds and anti-rigid sortals from their parents instead. The results are the same unless a sortal also specializes a non-sortal, and the validator never overrides natures set by hand.
+- `restrictedToNotEmpty` is added. It requires at least one nature, as the export's `[1..*]` multiplicity of `restrictedTo` did, but only after defaults and inheritance are applied.
+- `binaryAssociationHasTwoEnds` and `parthoodHasOneWhole` are added; see above.
+- `sortalMustSpecializeUltimateSortal` looks for the ultimate sortal among all ancestors, as the specification's text says. Its OCL looks only at parents and grandparents.
+- `exclusiveTypeNatureImpliesHighOrderOrOrderless` and `secondOrderOrGreaterRestrictions` pass a class whose `restrictedTo` is empty, which `restrictedToNotEmpty` reports instead. In the specification, an empty `restrictedTo` satisfies "all natures are TYPE".
+- `restrictedToSingleNature` checks subordinate sortals and `ultimateSortalUniqueNatureRestriction` checks ultimate sortals, so a sortal with two natures is reported once.
+- These rules follow the specification's text where its OCL differs:
+  - `antiRigidNonSortalCannotSpecializeAbstractOrEvent` checks EVENT as well as ABSTRACT.
+  - `phaseMustBeDefinedInPartition` requires a disjoint, complete set of at least two phases. The OCL asks for two non-phases and no non-phase at once, which nothing satisfies.
+  - `addOnlyMultiplicity` accepts `[0..1]` and `*`. The OCL (`upper > 1`) rejects both.
+- `participationAllowedEnds` takes the participant to be any endurant, as the text says. The specification refers to "object natures", which it does not define.
+- The specification's lists write «instrinsicMode» and «exstrinsicMode», and «mode» among the supertypes of «historicalRole». These are read as «intrinsicMode» and «extrinsicMode».
+- Rules stated only in prose are read as follows:
+  - `mixinHasToIncludeEndurantNatures`: at least one of the mixin's natures is an endurant nature.
+  - `constitutionEndsOfSameCategory`: both ends are substantials {FUNCTIONAL_COMPLEX, COLLECTIVE, QUANTITY}, both aspects {RELATOR, INTRINSIC_MODE, EXTRINSIC_MODE, QUALITY}, or both events.
+  - `constitutionEndsOfDifferentKinds`: the ends do not get their identity from the same ultimate sortal.
+  - The two multiplicity rules on generalization sets apply to the «instantiation» from the set's general class to its powertype.
+- The export's `cantSpecializeMoreThanOneUltimateSortal` is dropped. `sortalMustSpecializeUltimateSortal` already requires a unique ultimate sortal.
 
 Commit the declarative inputs, released profile, semantic models, and any diagram companions together when changing them. The `target/` directory is ignored.
 

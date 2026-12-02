@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xmi:XMI xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:OntoUML="https://example.org/uml/profiles/ontouml/1" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xsi:schemaLocation="https://example.org/uml/profiles/ontouml/1 OntoUML.profile.uml#_OntoUML.eAnnotations0.OntoUML">
   <uml:Model xmi:id="_Violations" name="Violations">
-    <packagedElement xmi:type="uml:Class" xmi:id="_Violations.Thing" name="Thing"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_Violations.Thing" name="Thing">
+      <ownedAttribute xmi:id="_Violations.Thing.vesselType" name="vesselType" type="_Violations.VesselType" association="_Violations.ThingClassification">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.Thing.vesselType.lowerValue" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.Thing.vesselType.upperValue" value="*"/>
+      </ownedAttribute>
+    </packagedElement>
     <packagedElement xmi:type="uml:Class" xmi:id="_Violations.TypeCategory" name="TypeCategory"/>
     <packagedElement xmi:type="uml:Class" xmi:id="_Violations.HigherOrderType" name="HigherOrderType">
       <generalization xmi:id="_Violations.HigherOrderType.generalization0" general="_Violations.TypeCategory"/>
@@ -26,6 +31,14 @@
     </packagedElement>
     <packagedElement xmi:type="uml:Class" xmi:id="_Violations.Vehicle" name="Vehicle"/>
     <packagedElement xmi:type="uml:Class" xmi:id="_Violations.Person" name="Person">
+      <generalization xmi:id="_Violations.Person.generalization0" general="_Violations.Insurable"/>
+      <generalization xmi:id="_Violations.Person.generalization1" general="_Violations.Coverable"/>
+      <ownedAttribute xmi:id="_Violations.Person.nickname" name="nickname" type="_Violations.Instant">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.Person.nickname.lowerValue" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:id="_Violations.Person.aliases" name="aliases" type="_Violations.Instant" isReadOnly="true">
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.Person.aliases.upperValue" value="*"/>
+      </ownedAttribute>
       <ownedAttribute xmi:id="_Violations.Person.animal" name="animal" type="_Violations.Animal" association="_Violations.MediationWithoutRelator">
         <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.Person.animal.lowerValue"/>
         <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.Person.animal.upperValue" value="*"/>
@@ -66,9 +79,25 @@
         <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.Person.animal-10.lowerValue"/>
         <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.Person.animal-10.upperValue" value="*"/>
       </ownedAttribute>
+      <ownedAttribute xmi:id="_Violations.Person.amount" name="amount" type="_Violations.Amount" association="_Violations.ComparativeWithAbstract">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.Person.amount.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.Person.amount.upperValue" value="*"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:id="_Violations.Person.animal-11" name="animal" type="_Violations.Animal" association="_Violations.ChangeWithoutEvent">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.Person.animal-11.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.Person.animal-11.upperValue" value="*"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:id="_Violations.Person.animal-12" name="animal" type="_Violations.Animal" association="_Violations.PresenceWithoutSituation">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.Person.animal-12.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.Person.animal-12.upperValue" value="*"/>
+      </ownedAttribute>
     </packagedElement>
     <packagedElement xmi:type="uml:Class" xmi:id="_Violations.Customer" name="Customer">
       <generalization xmi:id="_Violations.Customer.generalization0" general="_Violations.Person"/>
+      <ownedAttribute xmi:id="_Violations.Customer.person" name="person" type="_Violations.Person" association="_Violations.ConstitutionOfSameKind">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.Customer.person.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.Customer.person.upperValue" value="*"/>
+      </ownedAttribute>
     </packagedElement>
     <packagedElement xmi:type="uml:Class" xmi:id="_Violations.VipCustomer" name="VipCustomer">
       <generalization xmi:id="_Violations.VipCustomer.generalization0" general="_Violations.Customer"/>
@@ -81,6 +110,10 @@
     <packagedElement xmi:type="uml:Class" xmi:id="_Violations.MixedBag" name="MixedBag"/>
     <packagedElement xmi:type="uml:Class" xmi:id="_Violations.OrderlessType" name="OrderlessType"/>
     <packagedElement xmi:type="uml:Class" xmi:id="_Violations.Meeting" name="Meeting">
+      <generalization xmi:id="_Violations.Meeting.generalization0" general="_Violations.Occurrent"/>
+      <ownedAttribute xmi:id="_Violations.Meeting.startTime" name="startTime" type="_Violations.Instant"/>
+      <ownedAttribute xmi:id="_Violations.Meeting.startedBy" name="startedBy" type="_Violations.Person" isReadOnly="true"/>
+      <ownedAttribute xmi:id="_Violations.Meeting.endedBy" name="endedBy" type="_Violations.Person" isReadOnly="true"/>
       <ownedAttribute xmi:id="_Violations.Meeting.person" name="person" type="_Violations.Person" association="_Violations.BringingAboutWithoutSituation">
         <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.Meeting.person.lowerValue"/>
         <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.Meeting.person.upperValue" value="*"/>
@@ -92,6 +125,26 @@
       <ownedAttribute xmi:id="_Violations.Meeting.person-3" name="person" type="_Violations.Person" aggregation="composite" association="_Violations.ParticipationalOfPerson">
         <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.Meeting.person-3.lowerValue"/>
         <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.Meeting.person-3.upperValue" value="*"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:id="_Violations.Meeting.person-4" name="person" type="_Violations.Person" association="_Violations.MaterialWithEvent">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.Meeting.person-4.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.Meeting.person-4.upperValue" value="*"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:id="_Violations.Meeting.person-5" name="person" type="_Violations.Person" aggregation="composite" association="_Violations.StructuralOfPerson">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.Meeting.person-5.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.Meeting.person-5.upperValue" value="*"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:id="_Violations.Meeting.person-6" name="person" type="_Violations.Person" aggregation="composite" association="_Violations.TemporalOfPerson">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.Meeting.person-6.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.Meeting.person-6.upperValue" value="*"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:id="_Violations.Meeting.person-7" name="person" type="_Violations.Person" association="_Violations.ConstitutionOfEvent">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.Meeting.person-7.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.Meeting.person-7.upperValue" value="*"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:id="_Violations.Meeting.person-8" name="person" type="_Violations.Person" association="_Violations.EventDependingOnPerson">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.Meeting.person-8.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.Meeting.person-8.upperValue" value="*"/>
       </ownedAttribute>
     </packagedElement>
     <packagedElement xmi:type="uml:Class" xmi:id="_Violations.ScheduledThing" name="ScheduledThing">
@@ -106,6 +159,65 @@
     </packagedElement>
     <packagedElement xmi:type="uml:Class" xmi:id="_Violations.Party" name="Party"/>
     <packagedElement xmi:type="uml:Class" xmi:id="_Violations.Unspecified" name="Unspecified"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_Violations.Squad" name="Squad">
+      <generalization xmi:id="_Violations.Squad.generalization0" general="_Violations.Organization"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_Violations.Crowd" name="Crowd"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_Violations.QuantityOfAbstracts" name="QuantityOfAbstracts"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_Violations.RelatorOfAbstracts" name="RelatorOfAbstracts"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_Violations.IntrinsicModeOfAbstracts" name="IntrinsicModeOfAbstracts"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_Violations.ExtrinsicModeOfAbstracts" name="ExtrinsicModeOfAbstracts"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_Violations.QualityOfAbstracts" name="QualityOfAbstracts"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_Violations.EventOfAbstracts" name="EventOfAbstracts"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_Violations.SituationOfAbstracts" name="SituationOfAbstracts"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_Violations.Insured" name="Insured" isAbstract="true"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_Violations.Insurable" name="Insurable" isAbstract="true">
+      <generalization xmi:id="_Violations.Insurable.generalization0" general="_Violations.Insured"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_Violations.Coverable" name="Coverable" isAbstract="true">
+      <generalization xmi:id="_Violations.Coverable.generalization0" general="_Violations.Insured"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_Violations.Occurrent" name="Occurrent" isAbstract="true"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_Violations.Veteran" name="Veteran">
+      <generalization xmi:id="_Violations.Veteran.generalization0" general="_Violations.Person"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_Violations.Vessel" name="Vessel">
+      <ownedAttribute xmi:id="_Violations.Vessel.vesselType" name="vesselType" type="_Violations.VesselType" association="_Violations.VesselClassification">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.Vessel.vesselType.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.Vessel.vesselType.upperValue" value="1"/>
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_Violations.Ship" name="Ship">
+      <generalization xmi:id="_Violations.Ship.generalization0" general="_Violations.Vessel" generalizationSet="_Violations.VesselsByType _Violations.VesselsByFleet"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_Violations.Boat" name="Boat">
+      <generalization xmi:id="_Violations.Boat.generalization0" general="_Violations.Vessel" generalizationSet="_Violations.VesselsByType _Violations.VesselsByFleet"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_Violations.VesselType" name="VesselType" powertypeExtent="_Violations.VesselsByType"/>
+    <packagedElement xmi:type="uml:Association" xmi:id="_Violations.VesselClassification" name="VesselClassification" memberEnd="_Violations.Vessel.vesselType _Violations.VesselClassification.vessel">
+      <ownedEnd xmi:id="_Violations.VesselClassification.vessel" name="vessel" type="_Violations.Vessel" association="_Violations.VesselClassification">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.VesselClassification.vessel.lowerValue" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.VesselClassification.vessel.upperValue" value="1"/>
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:GeneralizationSet" xmi:id="_Violations.VesselsByType" name="VesselsByType" isCovering="true" powertype="_Violations.VesselType" generalization="_Violations.Ship.generalization0 _Violations.Boat.generalization0"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_Violations.Fleet" name="Fleet" powertypeExtent="_Violations.VesselsByFleet"/>
+    <packagedElement xmi:type="uml:GeneralizationSet" xmi:id="_Violations.VesselsByFleet" name="VesselsByFleet" isDisjoint="true" powertype="_Violations.Fleet" generalization="_Violations.Ship.generalization0 _Violations.Boat.generalization0"/>
+    <packagedElement xmi:type="uml:Association" xmi:id="_Violations.ThingClassification" name="ThingClassification" memberEnd="_Violations.Thing.vesselType _Violations.ThingClassification.thing">
+      <ownedEnd xmi:id="_Violations.ThingClassification.thing" name="thing" type="_Violations.Thing" association="_Violations.ThingClassification">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.ThingClassification.thing.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.ThingClassification.thing.upperValue" value="*"/>
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:DataType" xmi:id="_Violations.Instant" name="Instant"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_Violations.Amount" name="Amount">
+      <ownedAttribute xmi:id="_Violations.Amount.since" name="since" type="_Violations.Instant" isReadOnly="true"/>
+      <ownedAttribute xmi:id="_Violations.Amount.until" name="until" type="_Violations.Instant" isReadOnly="true"/>
+      <ownedAttribute xmi:id="_Violations.Amount.person" name="person" type="_Violations.Person" association="_Violations.ConstitutionOfAbstract">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.Amount.person.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.Amount.person.upperValue" value="*"/>
+      </ownedAttribute>
+    </packagedElement>
     <packagedElement xmi:type="uml:Association" xmi:id="_Violations.EndlessBringingAbout" name="EndlessBringingAbout"/>
     <packagedElement xmi:type="uml:Association" xmi:id="_Violations.BringingAboutWithoutSituation" name="BringingAboutWithoutSituation" memberEnd="_Violations.Meeting.person _Violations.BringingAboutWithoutSituation.meeting">
       <ownedEnd xmi:id="_Violations.BringingAboutWithoutSituation.meeting" name="meeting" type="_Violations.Meeting" association="_Violations.BringingAboutWithoutSituation">
@@ -203,6 +315,78 @@
         <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.MembershipWithoutWhole.team.upperValue" value="*"/>
       </ownedEnd>
     </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_Violations.MaterialWithEvent" name="MaterialWithEvent" memberEnd="_Violations.Meeting.person-4 _Violations.MaterialWithEvent.meeting">
+      <ownedEnd xmi:id="_Violations.MaterialWithEvent.meeting" name="meeting" type="_Violations.Meeting" association="_Violations.MaterialWithEvent">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.MaterialWithEvent.meeting.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.MaterialWithEvent.meeting.upperValue" value="*"/>
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_Violations.ComparativeWithAbstract" name="ComparativeWithAbstract" memberEnd="_Violations.Person.amount _Violations.ComparativeWithAbstract.person">
+      <ownedEnd xmi:id="_Violations.ComparativeWithAbstract.person" name="person" type="_Violations.Person" association="_Violations.ComparativeWithAbstract">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.ComparativeWithAbstract.person.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.ComparativeWithAbstract.person.upperValue" value="*"/>
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_Violations.ChangeWithoutEvent" name="ChangeWithoutEvent" memberEnd="_Violations.Person.animal-11 _Violations.ChangeWithoutEvent.person">
+      <ownedEnd xmi:id="_Violations.ChangeWithoutEvent.person" name="person" type="_Violations.Person" association="_Violations.ChangeWithoutEvent">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.ChangeWithoutEvent.person.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.ChangeWithoutEvent.person.upperValue" value="*"/>
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_Violations.StructuralOfPerson" name="StructuralOfPerson" memberEnd="_Violations.Meeting.person-5 _Violations.StructuralOfPerson.meeting">
+      <ownedEnd xmi:id="_Violations.StructuralOfPerson.meeting" name="meeting" type="_Violations.Meeting" association="_Violations.StructuralOfPerson">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.StructuralOfPerson.meeting.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.StructuralOfPerson.meeting.upperValue" value="*"/>
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_Violations.TemporalOfPerson" name="TemporalOfPerson" memberEnd="_Violations.Meeting.person-6 _Violations.TemporalOfPerson.meeting">
+      <ownedEnd xmi:id="_Violations.TemporalOfPerson.meeting" name="meeting" type="_Violations.Meeting" association="_Violations.TemporalOfPerson">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.TemporalOfPerson.meeting.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.TemporalOfPerson.meeting.upperValue" value="*"/>
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_Violations.PresenceWithoutSituation" name="PresenceWithoutSituation" memberEnd="_Violations.Person.animal-12 _Violations.PresenceWithoutSituation.person">
+      <ownedEnd xmi:id="_Violations.PresenceWithoutSituation.person" name="person" type="_Violations.Person" association="_Violations.PresenceWithoutSituation">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.PresenceWithoutSituation.person.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.PresenceWithoutSituation.person.upperValue" value="*"/>
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_Violations.ConstitutionOfAbstract" name="ConstitutionOfAbstract" memberEnd="_Violations.Amount.person _Violations.ConstitutionOfAbstract.amount">
+      <ownedEnd xmi:id="_Violations.ConstitutionOfAbstract.amount" name="amount" type="_Violations.Amount" association="_Violations.ConstitutionOfAbstract">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.ConstitutionOfAbstract.amount.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.ConstitutionOfAbstract.amount.upperValue" value="*"/>
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_Violations.ConstitutionOfEvent" name="ConstitutionOfEvent" memberEnd="_Violations.Meeting.person-7 _Violations.ConstitutionOfEvent.meeting">
+      <ownedEnd xmi:id="_Violations.ConstitutionOfEvent.meeting" name="meeting" type="_Violations.Meeting" association="_Violations.ConstitutionOfEvent">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.ConstitutionOfEvent.meeting.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.ConstitutionOfEvent.meeting.upperValue" value="*"/>
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_Violations.ConstitutionOfSameKind" name="ConstitutionOfSameKind" memberEnd="_Violations.Customer.person _Violations.ConstitutionOfSameKind.customer">
+      <ownedEnd xmi:id="_Violations.ConstitutionOfSameKind.customer" name="customer" type="_Violations.Customer" association="_Violations.ConstitutionOfSameKind">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.ConstitutionOfSameKind.customer.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.ConstitutionOfSameKind.customer.upperValue" value="*"/>
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_Violations.Crisis" name="Crisis">
+      <ownedAttribute xmi:id="_Violations.Crisis.person" name="person" type="_Violations.Person" association="_Violations.HistoricalDependenceOnSituation">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.Crisis.person.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.Crisis.person.upperValue" value="*"/>
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_Violations.HistoricalDependenceOnSituation" name="HistoricalDependenceOnSituation" memberEnd="_Violations.Crisis.person _Violations.HistoricalDependenceOnSituation.crisis">
+      <ownedEnd xmi:id="_Violations.HistoricalDependenceOnSituation.crisis" name="crisis" type="_Violations.Crisis" association="_Violations.HistoricalDependenceOnSituation">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.HistoricalDependenceOnSituation.crisis.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.HistoricalDependenceOnSituation.crisis.upperValue" value="*"/>
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_Violations.EventDependingOnPerson" name="EventDependingOnPerson" memberEnd="_Violations.Meeting.person-8 _Violations.EventDependingOnPerson.meeting">
+      <ownedEnd xmi:id="_Violations.EventDependingOnPerson.meeting" name="meeting" type="_Violations.Meeting" association="_Violations.EventDependingOnPerson">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Violations.EventDependingOnPerson.meeting.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Violations.EventDependingOnPerson.meeting.upperValue" value="*"/>
+      </ownedEnd>
+    </packagedElement>
     <profileApplication xmi:id="_Violations.profileApplication0">
       <eAnnotations xmi:id="_Violations.profileApplication0.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML">
         <references xmi:type="ecore:EPackage" href="OntoUML.profile.uml#_OntoUML.eAnnotations0.OntoUML"/>
@@ -263,6 +447,63 @@
     <restrictedTo>EVENT</restrictedTo>
   </OntoUML:kind>
   <OntoUML:mixin xmi:id="_Violations.Unspecified.mixin" base_Class="_Violations.Unspecified"/>
+  <OntoUML:subkind xmi:id="_Violations.Squad.subkind" base_Class="_Violations.Squad">
+    <restrictedTo>FUNCTIONAL_COMPLEX</restrictedTo>
+    <restrictedTo>COLLECTIVE</restrictedTo>
+  </OntoUML:subkind>
+  <OntoUML:collective xmi:id="_Violations.Crowd.collective" base_Class="_Violations.Crowd">
+    <restrictedTo>COLLECTIVE</restrictedTo>
+    <restrictedTo>FUNCTIONAL_COMPLEX</restrictedTo>
+  </OntoUML:collective>
+  <OntoUML:quantity xmi:id="_Violations.QuantityOfAbstracts.quantity" base_Class="_Violations.QuantityOfAbstracts">
+    <restrictedTo>ABSTRACT</restrictedTo>
+  </OntoUML:quantity>
+  <OntoUML:relator xmi:id="_Violations.RelatorOfAbstracts.relator" base_Class="_Violations.RelatorOfAbstracts">
+    <restrictedTo>ABSTRACT</restrictedTo>
+  </OntoUML:relator>
+  <OntoUML:intrinsicMode xmi:id="_Violations.IntrinsicModeOfAbstracts.intrinsicMode" base_Class="_Violations.IntrinsicModeOfAbstracts">
+    <restrictedTo>ABSTRACT</restrictedTo>
+  </OntoUML:intrinsicMode>
+  <OntoUML:extrinsicMode xmi:id="_Violations.ExtrinsicModeOfAbstracts.extrinsicMode" base_Class="_Violations.ExtrinsicModeOfAbstracts">
+    <restrictedTo>ABSTRACT</restrictedTo>
+  </OntoUML:extrinsicMode>
+  <OntoUML:quality xmi:id="_Violations.QualityOfAbstracts.quality" base_Class="_Violations.QualityOfAbstracts">
+    <restrictedTo>ABSTRACT</restrictedTo>
+  </OntoUML:quality>
+  <OntoUML:event xmi:id="_Violations.EventOfAbstracts.event" base_Class="_Violations.EventOfAbstracts">
+    <restrictedTo>ABSTRACT</restrictedTo>
+  </OntoUML:event>
+  <OntoUML:situation xmi:id="_Violations.SituationOfAbstracts.situation" base_Class="_Violations.SituationOfAbstracts">
+    <restrictedTo>ABSTRACT</restrictedTo>
+  </OntoUML:situation>
+  <OntoUML:roleMixin xmi:id="_Violations.Insured.roleMixin" base_Class="_Violations.Insured">
+    <restrictedTo>FUNCTIONAL_COMPLEX</restrictedTo>
+  </OntoUML:roleMixin>
+  <OntoUML:category xmi:id="_Violations.Insurable.category" base_Class="_Violations.Insurable">
+    <restrictedTo>FUNCTIONAL_COMPLEX</restrictedTo>
+  </OntoUML:category>
+  <OntoUML:mixin xmi:id="_Violations.Coverable.mixin" base_Class="_Violations.Coverable">
+    <restrictedTo>FUNCTIONAL_COMPLEX</restrictedTo>
+  </OntoUML:mixin>
+  <OntoUML:mixin xmi:id="_Violations.Occurrent.mixin" base_Class="_Violations.Occurrent">
+    <restrictedTo>EVENT</restrictedTo>
+  </OntoUML:mixin>
+  <OntoUML:historicalRole xmi:id="_Violations.Veteran.historicalRole" base_Class="_Violations.Veteran"/>
+  <OntoUML:kind xmi:id="_Violations.Vessel.kind" base_Class="_Violations.Vessel"/>
+  <OntoUML:subkind xmi:id="_Violations.Ship.subkind" base_Class="_Violations.Ship"/>
+  <OntoUML:subkind xmi:id="_Violations.Boat.subkind" base_Class="_Violations.Boat"/>
+  <OntoUML:type xmi:id="_Violations.VesselType.type" base_Class="_Violations.VesselType" order="2" isPowertype="true"/>
+  <OntoUML:instantiation xmi:id="_Violations.VesselClassification.instantiation" base_Association="_Violations.VesselClassification"/>
+  <OntoUML:collective xmi:id="_Violations.Fleet.collective" base_Class="_Violations.Fleet"/>
+  <OntoUML:instantiation xmi:id="_Violations.ThingClassification.instantiation" base_Association="_Violations.ThingClassification"/>
+  <OntoUML:abstract xmi:id="_Violations.Amount.abstract" base_Class="_Violations.Amount"/>
+  <OntoUML:begin xmi:id="_Violations.Amount.since.begin" base_Property="_Violations.Amount.since"/>
+  <OntoUML:end xmi:id="_Violations.Amount.until.end" base_Property="_Violations.Amount.until"/>
+  <OntoUML:begin xmi:id="_Violations.Meeting.startTime.begin" base_Property="_Violations.Meeting.startTime"/>
+  <OntoUML:begin xmi:id="_Violations.Meeting.startedBy.begin" base_Property="_Violations.Meeting.startedBy"/>
+  <OntoUML:end xmi:id="_Violations.Meeting.endedBy.end" base_Property="_Violations.Meeting.endedBy"/>
+  <OntoUML:addOnly xmi:id="_Violations.Person.nickname.addOnly" base_Property="_Violations.Person.nickname"/>
+  <OntoUML:addOnly xmi:id="_Violations.Person.aliases.addOnly" base_Property="_Violations.Person.aliases"/>
   <OntoUML:bringingAbout xmi:id="_Violations.EndlessBringingAbout.bringingAbout" base_Association="_Violations.EndlessBringingAbout"/>
   <OntoUML:bringingAbout xmi:id="_Violations.BringingAboutWithoutSituation.bringingAbout" base_Association="_Violations.BringingAboutWithoutSituation"/>
   <OntoUML:triggering xmi:id="_Violations.TriggeringWithoutSituation.triggering" base_Association="_Violations.TriggeringWithoutSituation"/>
@@ -280,4 +521,16 @@
   <OntoUML:participational xmi:id="_Violations.ParticipationalOfPerson.participational" base_Association="_Violations.ParticipationalOfPerson"/>
   <OntoUML:membership xmi:id="_Violations.MembershipInPerson.membership" base_Association="_Violations.MembershipInPerson"/>
   <OntoUML:membership xmi:id="_Violations.MembershipWithoutWhole.membership" base_Association="_Violations.MembershipWithoutWhole"/>
+  <OntoUML:material xmi:id="_Violations.MaterialWithEvent.material" base_Association="_Violations.MaterialWithEvent"/>
+  <OntoUML:comparative xmi:id="_Violations.ComparativeWithAbstract.comparative" base_Association="_Violations.ComparativeWithAbstract"/>
+  <OntoUML:change xmi:id="_Violations.ChangeWithoutEvent.change" base_Association="_Violations.ChangeWithoutEvent"/>
+  <OntoUML:structural xmi:id="_Violations.StructuralOfPerson.structural" base_Association="_Violations.StructuralOfPerson"/>
+  <OntoUML:temporal xmi:id="_Violations.TemporalOfPerson.temporal" base_Association="_Violations.TemporalOfPerson"/>
+  <OntoUML:presence xmi:id="_Violations.PresenceWithoutSituation.presence" base_Association="_Violations.PresenceWithoutSituation"/>
+  <OntoUML:constitution xmi:id="_Violations.ConstitutionOfAbstract.constitution" base_Association="_Violations.ConstitutionOfAbstract"/>
+  <OntoUML:constitution xmi:id="_Violations.ConstitutionOfEvent.constitution" base_Association="_Violations.ConstitutionOfEvent"/>
+  <OntoUML:constitution xmi:id="_Violations.ConstitutionOfSameKind.constitution" base_Association="_Violations.ConstitutionOfSameKind"/>
+  <OntoUML:situation xmi:id="_Violations.Crisis.situation" base_Class="_Violations.Crisis"/>
+  <OntoUML:historicalDependence xmi:id="_Violations.HistoricalDependenceOnSituation.historicalDependence" base_Association="_Violations.HistoricalDependenceOnSituation"/>
+  <OntoUML:historicalDependence xmi:id="_Violations.EventDependingOnPerson.historicalDependence" base_Association="_Violations.EventDependingOnPerson"/>
 </xmi:XMI>

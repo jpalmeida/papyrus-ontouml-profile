@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xmi:XMI xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:OntoUML="https://example.org/uml/profiles/ontouml/1" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xsi:schemaLocation="https://example.org/uml/profiles/ontouml/1 OntoUML.profile.uml#_OntoUML.eAnnotations0.OntoUML">
   <uml:Model xmi:id="_University" name="University">
-    <packagedElement xmi:type="uml:Class" xmi:id="_University.Agent" name="Agent"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_University.Agent" name="Agent" isAbstract="true"/>
     <packagedElement xmi:type="uml:Class" xmi:id="_University.Person" name="Person">
       <generalization xmi:id="_University.Person.generalization0" general="_University.Agent"/>
     </packagedElement>
@@ -13,11 +13,12 @@
       </ownedAttribute>
     </packagedElement>
     <packagedElement xmi:type="uml:Class" xmi:id="_University.Child" name="Child">
-      <generalization xmi:id="_University.Child.generalization0" general="_University.Person"/>
+      <generalization xmi:id="_University.Child.generalization0" general="_University.Person" generalizationSet="_University.LifePhase"/>
     </packagedElement>
     <packagedElement xmi:type="uml:Class" xmi:id="_University.Adult" name="Adult">
-      <generalization xmi:id="_University.Adult.generalization0" general="_University.Person"/>
+      <generalization xmi:id="_University.Adult.generalization0" general="_University.Person" generalizationSet="_University.LifePhase"/>
     </packagedElement>
+    <packagedElement xmi:type="uml:GeneralizationSet" xmi:id="_University.LifePhase" name="LifePhase" isCovering="true" isDisjoint="true" generalization="_University.Child.generalization0 _University.Adult.generalization0"/>
     <packagedElement xmi:type="uml:Class" xmi:id="_University.Student" name="Student">
       <generalization xmi:id="_University.Student.generalization0" general="_University.Person"/>
     </packagedElement>
@@ -44,23 +45,41 @@
       </ownedEnd>
     </packagedElement>
     <packagedElement xmi:type="uml:Class" xmi:id="_University.AcademicDegree" name="AcademicDegree"/>
-    <packagedElement xmi:type="uml:Class" xmi:id="_University.Department" name="Department"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_University.Department" name="Department">
+      <ownedAttribute xmi:id="_University.Department.departmentType" name="departmentType" type="_University.DepartmentType" association="_University.DepartmentClassification">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_University.Department.departmentType.lowerValue" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_University.Department.departmentType.upperValue" value="1"/>
+      </ownedAttribute>
+    </packagedElement>
     <packagedElement xmi:type="uml:Association" xmi:id="_University.UniversityDepartment" name="UniversityDepartment" memberEnd="_University.University.department _University.UniversityDepartment.university">
       <ownedEnd xmi:id="_University.UniversityDepartment.university" name="university" type="_University.University" association="_University.UniversityDepartment">
         <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_University.UniversityDepartment.university.lowerValue"/>
         <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_University.UniversityDepartment.university.upperValue" value="*"/>
       </ownedEnd>
     </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_University.DepartmentType" name="DepartmentType" powertypeExtent="_University.DepartmentsByType"/>
+    <packagedElement xmi:type="uml:Association" xmi:id="_University.DepartmentClassification" name="DepartmentClassification" memberEnd="_University.Department.departmentType _University.DepartmentClassification.department">
+      <ownedEnd xmi:id="_University.DepartmentClassification.department" name="department" type="_University.Department" association="_University.DepartmentClassification">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_University.DepartmentClassification.department.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_University.DepartmentClassification.department.upperValue" value="*"/>
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_University.AcademicDepartment" name="AcademicDepartment">
+      <generalization xmi:id="_University.AcademicDepartment.generalization0" general="_University.Department" generalizationSet="_University.DepartmentsByType"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_University.AdministrativeDepartment" name="AdministrativeDepartment">
+      <generalization xmi:id="_University.AdministrativeDepartment.generalization0" general="_University.Department" generalizationSet="_University.DepartmentsByType"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:GeneralizationSet" xmi:id="_University.DepartmentsByType" name="DepartmentsByType" isCovering="true" isDisjoint="true" powertype="_University.DepartmentType" generalization="_University.AcademicDepartment.generalization0 _University.AdministrativeDepartment.generalization0"/>
     <packagedElement xmi:type="uml:Class" xmi:id="_University.Graduation" name="Graduation">
+      <ownedAttribute xmi:id="_University.Graduation.startTime" name="startTime" type="_University.Instant" isReadOnly="true"/>
+      <ownedAttribute xmi:id="_University.Graduation.endTime" name="endTime" type="_University.Instant" isReadOnly="true"/>
       <ownedAttribute xmi:id="_University.Graduation.graduateStatus" name="graduateStatus" type="_University.GraduateStatus" association="_University.GraduationBringsAbout">
         <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_University.Graduation.graduateStatus.lowerValue"/>
         <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_University.Graduation.graduateStatus.upperValue" value="*"/>
       </ownedAttribute>
-      <ownedAttribute xmi:id="_University.Graduation.student" name="student" type="_University.Student" association="_University.GraduationParticipant">
-        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_University.Graduation.student.lowerValue"/>
-        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_University.Graduation.student.upperValue" value="*"/>
-      </ownedAttribute>
     </packagedElement>
+    <packagedElement xmi:type="uml:DataType" xmi:id="_University.Instant" name="Instant"/>
     <packagedElement xmi:type="uml:Class" xmi:id="_University.GraduateStatus" name="GraduateStatus"/>
     <packagedElement xmi:type="uml:Association" xmi:id="_University.GraduationBringsAbout" name="GraduationBringsAbout" memberEnd="_University.Graduation.graduateStatus _University.GraduationBringsAbout.graduation">
       <ownedEnd xmi:id="_University.GraduationBringsAbout.graduation" name="graduation" type="_University.Graduation" association="_University.GraduationBringsAbout">
@@ -68,10 +87,17 @@
         <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_University.GraduationBringsAbout.graduation.upperValue" value="*"/>
       </ownedEnd>
     </packagedElement>
-    <packagedElement xmi:type="uml:Association" xmi:id="_University.GraduationParticipant" name="GraduationParticipant" memberEnd="_University.Graduation.student _University.GraduationParticipant.graduation">
-      <ownedEnd xmi:id="_University.GraduationParticipant.graduation" name="graduation" type="_University.Graduation" association="_University.GraduationParticipant">
-        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_University.GraduationParticipant.graduation.lowerValue"/>
-        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_University.GraduationParticipant.graduation.upperValue" value="*"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_University.Graduate" name="Graduate">
+      <generalization xmi:id="_University.Graduate.generalization0" general="_University.Person"/>
+      <ownedAttribute xmi:id="_University.Graduate.graduation" name="graduation" type="_University.Graduation" association="_University.GraduateParticipation">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_University.Graduate.graduation.lowerValue" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_University.Graduate.graduation.upperValue" value="*"/>
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_University.GraduateParticipation" name="GraduateParticipation" memberEnd="_University.Graduate.graduation _University.GraduateParticipation.graduate">
+      <ownedEnd xmi:id="_University.GraduateParticipation.graduate" name="graduate" type="_University.Graduate" association="_University.GraduateParticipation">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_University.GraduateParticipation.graduate.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_University.GraduateParticipation.graduate.upperValue" value="*"/>
       </ownedEnd>
     </packagedElement>
     <profileApplication xmi:id="_University.profileApplication0">
@@ -97,8 +123,15 @@
   <OntoUML:type xmi:id="_University.AcademicDegree.type" base_Class="_University.AcademicDegree" order="2"/>
   <OntoUML:kind xmi:id="_University.Department.kind" base_Class="_University.Department"/>
   <OntoUML:componenthood xmi:id="_University.UniversityDepartment.componenthood" base_Association="_University.UniversityDepartment"/>
+  <OntoUML:type xmi:id="_University.DepartmentType.type" base_Class="_University.DepartmentType" order="2"/>
+  <OntoUML:instantiation xmi:id="_University.DepartmentClassification.instantiation" base_Association="_University.DepartmentClassification"/>
+  <OntoUML:subkind xmi:id="_University.AcademicDepartment.subkind" base_Class="_University.AcademicDepartment"/>
+  <OntoUML:subkind xmi:id="_University.AdministrativeDepartment.subkind" base_Class="_University.AdministrativeDepartment"/>
   <OntoUML:event xmi:id="_University.Graduation.event" base_Class="_University.Graduation"/>
+  <OntoUML:begin xmi:id="_University.Graduation.startTime.begin" base_Property="_University.Graduation.startTime"/>
+  <OntoUML:end xmi:id="_University.Graduation.endTime.end" base_Property="_University.Graduation.endTime"/>
   <OntoUML:situation xmi:id="_University.GraduateStatus.situation" base_Class="_University.GraduateStatus"/>
   <OntoUML:bringingAbout xmi:id="_University.GraduationBringsAbout.bringingAbout" base_Association="_University.GraduationBringsAbout"/>
-  <OntoUML:participation xmi:id="_University.GraduationParticipant.participation" base_Association="_University.GraduationParticipant"/>
+  <OntoUML:historicalRole xmi:id="_University.Graduate.historicalRole" base_Class="_University.Graduate"/>
+  <OntoUML:participation xmi:id="_University.GraduateParticipation.participation" base_Association="_University.GraduateParticipation"/>
 </xmi:XMI>

@@ -53,9 +53,12 @@ class ValidationTest {
         tag(fixture.person, "isPowertype", true);
         fixture.save();
         var findings = validate();
-        assertEquals(1, findings.size(), findings.toString());
+        // A first-order powertype breaks two rules of the specification.
+        assertEquals(2, findings.size(), findings.toString());
         assertTrue(findings.get(0).startsWith(
-                "OCL nonTypeClassesHaveOrderOneAndPowertypeFalse [Parent::Person]"));
+                "OCL nonTypeClassesHaveOrderOneAndPowertypeFalse [Parent::Person]"), findings.toString());
+        assertTrue(findings.get(1).startsWith(
+                "OCL powertypeOrderConstraint [Parent::Person]"), findings.toString());
     }
 
     @Test
