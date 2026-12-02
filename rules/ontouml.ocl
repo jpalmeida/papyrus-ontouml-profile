@@ -1,0 +1,46 @@
+-- OntoUML rules that read only the tags of one class's stereotype application, in
+-- Complete OCL over the Ecore definition of the OntoUML profile. Names and messages come from
+-- the validation rules of "2026-11-03 - OntoUML Profile.xml".
+--
+-- The tag order is an UnlimitedNatural, which Ecore stores as an integer with * as -1.
+-- A "-- message <invariant>: <text>" line gives the text reported for that invariant.
+
+package OntoUML
+
+context OntoUMLClass
+
+-- Not in the export: restrictedTo is declared [1..*], but nothing else enforces the lower bound.
+-- message restrictedToNotEmpty: Every OntoUML class must be restricted to at least one ontological nature (restrictedTo has multiplicity [1..*]).
+inv restrictedToNotEmpty:
+    self.restrictedTo->notEmpty()
+
+-- message nonTypeClassesHaveOrderOneAndPowertypeFalse: Every class that does not include types among their instances (i.e., restrictedTo does not include the value OntologicalNature::TYPE), must have order set to 1 and isPowertype set to false.
+inv nonTypeClassesHaveOrderOneAndPowertypeFalse:
+    not self.restrictedTo->includes(OntologicalNature::TYPE)
+    implies (self.order = 1 and self.isPowertype = false)
+
+-- An empty restrictedTo would satisfy the forAll vacuously; restrictedToNotEmpty reports it.
+-- message exclusiveTypeNatureImpliesHighOrderOrOrderless: An OntoUML class restricted solely to types must have an order greater than one (to represent an ordered type) or unbound (to represent an orderless type).
+inv exclusiveTypeNatureImpliesHighOrderOrOrderless:
+    (self.restrictedTo->notEmpty()
+        and self.restrictedTo->forAll(n | n = OntologicalNature::TYPE))
+    implies (self.order > 1 or self.order = -1)
+
+-- message mixedTypeNatureImpliesOrderless: An OntoUML class restricted solely to some combination of type and some other nature must have an unbound order value (to represent an orderless type).
+inv mixedTypeNatureImpliesOrderless:
+    (self.restrictedTo->size() > 1 and self.restrictedTo->includes(OntologicalNature::TYPE))
+    implies self.order = -1
+
+-- message mixedTypeNatureImpliesIsPowertypeFalse: An OntoUML class restricted solely to some combination of type and some other nature cannot be a Cardelli powertype.
+inv mixedTypeNatureImpliesIsPowertypeFalse:
+    (self.restrictedTo->size() > 1 and self.restrictedTo->includes(OntologicalNature::TYPE))
+    implies self.isPowertype = false
+
+context type
+
+-- message typeOrderedAndRestrictedToType: A class decorated as «type» must have its ontological nature restricted to types and a specific order (i.e., orderless sortals are not admitted).
+inv typeOrderedAndRestrictedToType:
+    self.order <> -1
+    and self.restrictedTo->forAll(n | n = OntologicalNature::TYPE)
+
+endpackage

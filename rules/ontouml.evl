@@ -1,0 +1,103 @@
+// OntoUML rules that relate classes through generalizations. Names and messages come from the
+// validation rules of "2026-11-03 - OntoUML Profile.xml". The model is registered as "OntoUML":
+// OntoUML!Class and OntoUML!Generalization are UML metaclasses; the other types are the
+// stereotypes, whose instances are stereotype applications reaching their class by base_Class.
+
+context OntoUML!Class {
+    constraint classesMustHaveExactlyOneStereotype {
+        check: self.ontoUMLApplications().size() == 1
+        message: "Every class in an OntoUML model must have exactly one stereotype defined in the OntoUML profile."
+    }
+}
+
+context OntoUML!Generalization {
+    guard: self.general.ontoUML().isDefined() and self.specific.ontoUML().isDefined()
+
+    constraint orderCompatibleSpecialization {
+        check: self.general.ontoUML().order == self.specific.ontoUML().order
+            or self.general.ontoUML().order == -1
+        message: "Generalizations can only connect classes with the same value of order or with a general class whose order is set to '*'."
+    }
+
+    constraint restrictionCompatibleSpecialization {
+        check: self.general.natures().includesAll(self.specific.natures())
+        message: "No OntoUML class can be restricted to a set of ontological natures not included in the set of natures restricted by one of its parents."
+    }
+}
+
+context OntoUML!Sortal {
+    // The export follows generalizations two levels up; this follows them all the way up.
+    constraint sortalMustSpecializeUltimateSortal {
+        guard: not self.isKindOf(OntoUML!UltimateSortal)
+        check: self.ultimateSortalAncestors().size() == 1
+        message: "Every class decorated with a subordinate sortal stereotype must specialize a unique class decorated with an ultimate sortal stereotype."
+    }
+
+    // The export gives this rule no message.
+    constraint cantSpecializeMoreThanOneUltimateSortal {
+        check: self.ultimateSortalAncestors().size() <= 1
+        message: "A class decorated with a sortal stereotype cannot specialize more than one class decorated with an ultimate sortal stereotype."
+    }
+}
+
+context OntoUML!RigidSortal {
+    constraint rigidSortalCantSpecializeAntiRigid {
+        check: not self.base_Class.general.exists(c |
+            c.hasStereotype(OntoUML!AntiRigidSortal) or c.hasStereotype(OntoUML!AntiRigidNonSortal))
+        message: "A class decorated with a RigidSortal stereotype cannot specialize a class decorated with an AntiRigidSortal or AntiRigidNonSortal stereotype."
+    }
+}
+
+context OntoUML!UltimateSortal {
+    constraint ultimateSortalCantSpecializeAnotherSortal {
+        check: not self.base_Class.general.exists(c | c.hasStereotype(OntoUML!Sortal))
+        message: "A class decorated with an UltimateSortal stereotype cannot specialize another class decorated with a Sortal stereotype."
+    }
+}
+
+context OntoUML!AntiRigidNonSortal {
+    constraint antiRigidNonSortalCannotSpecializeAbstractOrEvent {
+        check: not self.base_Class.general.exists(g | g.includesAbstractOrEvent())
+        message: "An anti-rigid non-sortal class cannot specialize a class whose extension can include events or abstract individuals."
+    }
+}
+
+context OntoUML!AntiRigidSortal {
+    constraint antiRigidSortalCannotSpecializeAbstractOrEvent {
+        check: not self.base_Class.general.exists(g | g.includesAbstractOrEvent())
+        message: "An anti-rigid sortal class cannot specialize a class whose extension can include events or abstract individuals."
+    }
+}
+
+// The OntoUML class stereotype applications of a UML classifier.
+operation Any ontoUMLApplications() : Collection {
+    return self.getStereotypeApplications().select(a | a.isKindOf(OntoUML!OntoUMLClass));
+}
+
+// The single OntoUML class stereotype application of a classifier, or null.
+operation Any ontoUML() : Any {
+    var applications = self.ontoUMLApplications();
+    if (applications.size() == 1) {
+        return applications.first();
+    }
+    return null;
+}
+
+operation Any hasStereotype(stereotype : Any) : Boolean {
+    return self.getStereotypeApplications().exists(a | a.isKindOf(stereotype));
+}
+
+// Names of the ontological natures a classifier is restricted to.
+operation Any natures() : Collection {
+    return self.ontoUMLApplications().collect(a | a.restrictedTo).flatten().collect(n | n.name).asSet();
+}
+
+operation Any includesAbstractOrEvent() : Boolean {
+    var natures = self.natures();
+    return natures.includes("ABSTRACT") or natures.includes("EVENT");
+}
+
+// Every ancestor (not only direct generals) decorated with an ultimate sortal stereotype.
+operation Any ultimateSortalAncestors() : Collection {
+    return self.base_Class.allParents().select(p | p.hasStereotype(OntoUML!UltimateSortal));
+}

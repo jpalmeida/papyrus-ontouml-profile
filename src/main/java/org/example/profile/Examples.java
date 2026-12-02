@@ -4,57 +4,143 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 
+import org.eclipse.emf.ecore.EEnum;
+import org.eclipse.emf.ecore.EObject;
+import org.eclipse.emf.ecore.EStructuralFeature;
 import org.eclipse.uml2.uml.AggregationKind;
 import org.eclipse.uml2.uml.Class;
 import org.eclipse.uml2.uml.Element;
-import org.eclipse.uml2.uml.Enumeration;
+import org.eclipse.uml2.uml.Model;
 import org.eclipse.uml2.uml.Profile;
-import org.eclipse.uml2.uml.Stereotype;
 import org.eclipse.uml2.uml.UMLFactory;
-import org.eclipse.uml2.uml.UMLPackage;
 
+/** Writes the sample models: a valid one, and one that breaks every OntoUML rule in a known way. */
 final class Examples {
+    private static final String FC = "FUNCTIONAL_COMPLEX";
+    private static final int ORDERLESS = -1; // order = * (UnlimitedNatural in Ecore)
+
     static void write(UmlFiles files, Profile profile, Path output, boolean valid) throws IOException {
-        var model = UMLFactory.eINSTANCE.createModel();
-        model.setName(valid ? "ValidStudy" : "InvalidStudy");
+        Model model = UMLFactory.eINSTANCE.createModel();
+        model.setName(valid ? "University" : "Violations");
         files.create(output).getContents().add(model);
         model.applyProfile(profile);
-
-        Class participant = model.createOwnedClass("Participant", true);
-        Class control = model.createOwnedClass("ControlParticipant", false);
-        Class treatment = model.createOwnedClass("TreatmentParticipant", false);
-        Class study = model.createOwnedClass("Study", false);
-
-        Stereotype subject = apply(control, profile, "Subject");
-        control.setValue(subject, "registryId", "CTRL");
-        control.setValue(subject, "priority", 1);
-
-        Stereotype reviewed = apply(treatment, profile, "ReviewedSubject");
-        treatment.setValue(reviewed, "registryId", valid ? "TRT" : " ");
-        treatment.setValue(reviewed, "priority", valid ? 2 : 0);
-        var evidence = (Enumeration) profile.getOwnedType("EvidenceLevel");
-        treatment.setValue(reviewed, "evidenceLevel", evidence.getOwnedLiteral("Reviewed"));
-
-        var partition = (org.eclipse.uml2.uml.GeneralizationSet)
-                model.createPackagedElement("StudyArms", UMLPackage.Literals.GENERALIZATION_SET);
-        partition.getGeneralizations().addAll(List.of(
-                control.createGeneralization(participant), treatment.createGeneralization(participant)));
-        partition.setIsDisjoint(valid);
-        partition.setIsCovering(valid);
-        Stereotype partitionType = apply(partition, profile, "Partition");
-        partition.setValue(partitionType, "rationale", "Each participant belongs to one study arm.");
-
-        var association = study.createAssociation(true, AggregationKind.NONE_LITERAL, "participant",
-                0, -1, participant, false, AggregationKind.NONE_LITERAL, "study", 1, 1);
-        association.setName("Enrollment");
-        Stereotype trace = apply(association, profile, "TraceLink");
-        association.setValue(trace, "verified", valid);
+        var builder = new Examples(model, profile);
+        if (valid) {
+            builder.university();
+        } else {
+            builder.violations();
+        }
         files.save(output, model);
     }
 
-    private static Stereotype apply(Element element, Profile profile, String name) {
-        Stereotype stereotype = profile.getOwnedStereotype(name);
-        element.applyStereotype(stereotype);
-        return stereotype;
+    private final Model model;
+    private final Profile profile;
+
+    private Examples(Model model, Profile profile) {
+        this.model = model;
+        this.profile = profile;
+    }
+
+    private void university() {
+        Class agent = ontoClass("Agent", "category", FC);
+        Class person = ontoClass("Person", "kind", FC);
+        Class university = ontoClass("University", "kind", FC);
+        person.createGeneralization(agent);
+        university.createGeneralization(agent);
+        ontoClass("Child", "phase", FC).createGeneralization(person);
+        ontoClass("Adult", "phase", FC).createGeneralization(person);
+        Class student = ontoClass("Student", "role", FC);
+        student.createGeneralization(person);
+
+        Class enrollment = ontoClass("Enrollment", "relator", "RELATOR");
+        mediation(enrollment, "EnrollmentStudent", student, "student");
+        mediation(enrollment, "EnrollmentUniversity", university, "university");
+
+        var degree = ontoClass("AcademicDegree", "type", "TYPE");
+        tag(degree, "order", 2);
+    }
+
+    /** Each block breaks the rule it is named after, and no other. */
+    private void violations() {
+        // classesMustHaveExactlyOneStereotype
+        model.createOwnedClass("Thing", false);
+
+        // orderCompatibleSpecialization
+        Class typeCategory = ontoClass("TypeCategory", "category", "TYPE");
+        tag(typeCategory, "order", 2);
+        Class higherOrderType = ontoClass("HigherOrderType", "type", "TYPE");
+        tag(higherOrderType, "order", 3);
+        higherOrderType.createGeneralization(typeCategory);
+
+        // sortalMustSpecializeUltimateSortal
+        ontoClass("Orphan", "role", FC);
+
+        // restrictionCompatibleSpecialization
+        Class organization = ontoClass("Organization", "kind", FC);
+        ontoClass("Team", "subkind", "COLLECTIVE").createGeneralization(organization);
+
+        // nonTypeClassesHaveOrderOneAndPowertypeFalse
+        tag(ontoClass("Vehicle", "kind", FC), "order", 2);
+
+        // rigidSortalCantSpecializeAntiRigid
+        Class person = ontoClass("Person", "kind", FC);
+        Class customer = ontoClass("Customer", "role", FC);
+        customer.createGeneralization(person);
+        ontoClass("VipCustomer", "subkind", FC).createGeneralization(customer);
+
+        // ultimateSortalCantSpecializeAnotherSortal
+        Class animal = ontoClass("Animal", "kind", FC);
+        ontoClass("Dog", "kind", FC).createGeneralization(animal);
+
+        // exclusiveTypeNatureImpliesHighOrderOrOrderless
+        ontoClass("FlatType", "category", "TYPE");
+
+        // mixedTypeNatureImpliesOrderless and mixedTypeNatureImpliesIsPowertypeFalse
+        tag(ontoClass("MixedBag", "mixin", FC, "TYPE"), "isPowertype", true);
+
+        // typeOrderedAndRestrictedToType
+        tag(ontoClass("OrderlessType", "type", "TYPE"), "order", ORDERLESS);
+
+        // antiRigidNonSortalCannotSpecializeAbstractOrEvent
+        Class meeting = ontoClass("Meeting", "event", "EVENT");
+        ontoClass("ScheduledThing", "roleMixin", "EVENT").createGeneralization(meeting);
+
+        // antiRigidSortalCannotSpecializeAbstractOrEvent
+        ontoClass("OngoingMeeting", "phase", "EVENT").createGeneralization(meeting);
+
+        // cantSpecializeMoreThanOneUltimateSortal (and so sortalMustSpecializeUltimateSortal)
+        Class hybrid = ontoClass("Hybrid", "role", FC);
+        hybrid.createGeneralization(person);
+        hybrid.createGeneralization(organization);
+
+        // restrictedToNotEmpty
+        ontoClass("Unspecified", "kind");
+    }
+
+    private Class ontoClass(String name, String stereotype, String... natures) {
+        Class type = model.createOwnedClass(name, false);
+        EObject application = type.applyStereotype(profile.getOwnedStereotype(stereotype));
+        EStructuralFeature restrictedTo = application.eClass().getEStructuralFeature("restrictedTo");
+        @SuppressWarnings("unchecked")
+        var values = (List<Object>) application.eGet(restrictedTo);
+        for (String nature : natures) {
+            values.add(((EEnum) restrictedTo.getEType()).getEEnumLiteral(nature).getInstance());
+        }
+        return type;
+    }
+
+    private static void tag(Element element, String name, Object value) {
+        EObject application = element.getStereotypeApplications().get(0);
+        application.eSet(application.eClass().getEStructuralFeature(name), value);
+    }
+
+    private void mediation(Class relator, String name, Class mediated, String role) {
+        // Each enrollment mediates exactly one student and one university; each of those can
+        // take part in many enrollments.
+        String relatorEnd = relator.getName().substring(0, 1).toLowerCase() + relator.getName().substring(1);
+        var association = relator.createAssociation(true, AggregationKind.NONE_LITERAL, role, 1, 1,
+                mediated, false, AggregationKind.NONE_LITERAL, relatorEnd, 1, -1);
+        association.setName(name);
+        association.applyStereotype(profile.getOwnedStereotype("mediation"));
     }
 }

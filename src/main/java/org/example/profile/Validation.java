@@ -4,48 +4,72 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.regex.Pattern;
 
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EObject;
+import org.eclipse.emf.ecore.EPackage;
+import org.eclipse.emf.ecore.impl.EPackageRegistryImpl;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.epsilon.emc.emf.InMemoryEmfModel;
 import org.eclipse.epsilon.evl.EvlModule;
+import org.eclipse.ocl.OCLInput;
+import org.eclipse.ocl.ecore.Constraint;
+import org.eclipse.ocl.ecore.EcoreEnvironmentFactory;
 import org.eclipse.ocl.ecore.OCL;
+import org.eclipse.uml2.uml.Generalization;
 import org.eclipse.uml2.uml.NamedElement;
 import org.eclipse.uml2.uml.Package;
 import org.eclipse.uml2.uml.Profile;
 import org.eclipse.uml2.uml.UMLPackage;
 
 final class Validation {
+    static final String PROFILE = "OntoUML";
+
+    /** "-- message <invariant>: <text>" lines of a Complete OCL document. */
+    private static final Pattern MESSAGE = Pattern.compile("(?m)^\\s*--\\s*message\\s+(\\w+)\\s*:\\s*(.+?)\\s*$");
+
     static List<String> run(Resource resource, Path rules) throws Exception {
         Package model = resource.getContents().stream()
                 .filter(Package.class::isInstance).map(Package.class::cast)
                 .filter(pkg -> !(pkg instanceof Profile))
                 .findFirst().orElseThrow(() -> new IOException("Expected a root UML model or package"));
-        Profile profile = model.getAppliedProfile("Research");
+        Profile profile = model.getAppliedProfile(PROFILE);
         if (profile == null || profile.getDefinition() == null) {
-            throw new IOException("The root package must apply the defined Research profile");
+            throw new IOException("The root package must apply the defined " + PROFILE + " profile");
         }
+        String base = PROFILE.toLowerCase();
         var findings = new ArrayList<String>();
-        checkOcl(resource, profile, rules.resolve("subject-priority.ocl"), findings);
-        checkEvl(resource, profile, rules.resolve("research.evl"), findings);
+        checkOcl(resource, profile, rules.resolve(base + ".ocl"), findings);
+        checkEvl(resource, profile, rules.resolve(base + ".evl"), findings);
         return findings;
     }
 
+    /** Evaluates every invariant of a Complete OCL document against the stereotype applications. */
     private static void checkOcl(Resource resource, Profile profile, Path rule,
             List<String> findings) throws Exception {
-        EClass subject = (EClass) profile.getDefinition().getEClassifier("Subject");
-        OCL ocl = OCL.newInstance();
+        String document = Files.readString(rule);
+        Map<String, String> messages = new HashMap<>();
+        MESSAGE.matcher(document).results().forEach(match -> messages.put(match.group(1), match.group(2)));
+
+        EPackage definition = profile.getDefinition();
+        var registry = new EPackageRegistryImpl();
+        registry.put(definition.getNsURI(), definition);
+        OCL ocl = OCL.newInstance(new EcoreEnvironmentFactory(registry));
         try {
-            OCL.Helper helper = ocl.createOCLHelper();
-            helper.setContext(subject);
-            var query = ocl.createQuery(helper.createInvariant(Files.readString(rule).trim()));
-            for (var contents = resource.getAllContents(); contents.hasNext();) {
-                EObject candidate = contents.next();
-                if (subject.isInstance(candidate) && !query.check(candidate)) {
-                    findings.add("OCL PositivePriority [" + label(candidate)
-                            + "] A subject's priority must be greater than zero");
+            List<Constraint> invariants = ocl.parse(new OCLInput(document));
+            for (Constraint invariant : invariants) {
+                var context = (EClass) invariant.getConstrainedElements().get(0);
+                var query = ocl.createQuery(invariant);
+                String message = messages.getOrDefault(invariant.getName(), "violated");
+                for (var contents = resource.getAllContents(); contents.hasNext();) {
+                    EObject candidate = contents.next();
+                    if (context.isInstance(candidate) && !query.check(candidate)) {
+                        findings.add("OCL " + invariant.getName() + " [" + label(candidate) + "] " + message);
+                    }
                 }
             }
         } finally {
@@ -59,8 +83,9 @@ final class Validation {
         if (!module.parse(rule.toFile()) || !module.getParseProblems().isEmpty()) {
             throw new IOException("Invalid EVL in " + rule + ": " + module.getParseProblems());
         }
-        var model = new InMemoryEmfModel("Research", resource,
+        var model = new InMemoryEmfModel(PROFILE, resource,
                 profile.getDefinition(), UMLPackage.eINSTANCE);
+        model.setExpand(false); // only the model file, not the UML metamodel in the same ResourceSet
         model.setStoredOnDisposal(false);
         model.load();
         var repository = module.getContext().getModelRepository();
@@ -76,14 +101,23 @@ final class Validation {
         }
     }
 
-    private static String label(EObject application) {
-        for (var reference : application.eClass().getEAllReferences()) {
+    /** A readable name for a finding: the element itself, or the element a stereotype decorates. */
+    private static String label(EObject object) {
+        if (object instanceof Generalization generalization
+                && generalization.getSpecific() != null && generalization.getGeneral() != null) {
+            return generalization.getSpecific().getQualifiedName()
+                    + " -> " + generalization.getGeneral().getQualifiedName();
+        }
+        if (object instanceof NamedElement element && element.getQualifiedName() != null) {
+            return element.getQualifiedName();
+        }
+        for (var reference : object.eClass().getEAllReferences()) {
             if (reference.getName().startsWith("base_")
-                    && application.eGet(reference) instanceof NamedElement element
+                    && object.eGet(reference) instanceof NamedElement element
                     && element.getQualifiedName() != null) {
                 return element.getQualifiedName();
             }
         }
-        return application.eResource().getURIFragment(application);
+        return object.eResource().getURIFragment(object);
     }
 }

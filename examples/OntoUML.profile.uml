@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<uml:Profile xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmi:id="_OntoUML" name="OntoUML" URI="https://example.org/uml/profiles/ontouml/1" metaclassReference="_OntoUML.elementImport0 _OntoUML.elementImport1 _OntoUML.elementImport2">
+  <eAnnotations xmi:id="_OntoUML.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML">
+    <contents xmi:type="ecore:EPackage" xmi:id="_OntoUML.eAnnotations0.OntoUML" name="OntoUML" nsURI="https://example.org/uml/profiles/ontouml/1" nsPrefix="OntoUML">
+      <eClassifiers xmi:type="ecore:EEnum" xmi:id="_OntoUML.eAnnotations0.OntoUML.OntologicalNature" name="OntologicalNature">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.OntologicalNature.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.OntologicalNature"/>
+        <eLiterals xmi:id="_OntoUML.eAnnotations0.OntoUML.OntologicalNature.FUNCTIONAL_COMPLEX" name="FUNCTIONAL_COMPLEX"/>
+        <eLiterals xmi:id="_OntoUML.eAnnotations0.OntoUML.OntologicalNature.COLLECTIVE" name="COLLECTIVE" value="1"/>
+        <eLiterals xmi:id="_OntoUML.eAnnotations0.OntoUML.OntologicalNature.QUANTITY" name="QUANTITY" value="2"/>
+        <eLiterals xmi:id="_OntoUML.eAnnotations0.OntoUML.OntologicalNature.RELATOR" name="RELATOR" value="3"/>
+        <eLiterals xmi:id="_OntoUML.eAnnotations0.OntoUML.OntologicalNature.INTRINSIC_MODE" name="INTRINSIC_MODE" value="4"/>
+        <eLiterals xmi:id="_OntoUML.eAnnotations0.OntoUML.OntologicalNature.EXTRINSIC_MODE" name="EXTRINSIC_MODE" value="5"/>
+        <eLiterals xmi:id="_OntoUML.eAnnotations0.OntoUML.OntologicalNature.QUALITY" name="QUALITY" value="6"/>
+        <eLiterals xmi:id="_OntoUML.eAnnotations0.OntoUML.OntologicalNature.EVENT" name="EVENT" value="7"/>
+        <eLiterals xmi:id="_OntoUML.eAnnotations0.OntoUML.OntologicalNature.SITUATION" name="SITUATION" value="8"/>
+        <eLiterals xmi:id="_OntoUML.eAnnotations0.OntoUML.OntologicalNature.TYPE" name="TYPE" value="9"/>
+        <eLiterals xmi:id="_OntoUML.eAnnotations0.OntoUML.OntologicalNature.ABSTRACT" name="ABSTRACT" value="10"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.OntoUMLClass" name="OntoUMLClass" abstract="true">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.OntoUMLClass.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.OntoUMLClass"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_OntoUML.eAnnotations0.OntoUML.OntoUMLClass.base_Class" name="base_Class" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/5.0.0/UML#//Class"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EAttribute" xmi:id="_OntoUML.eAnnotations0.OntoUML.OntoUMLClass.restrictedTo" name="restrictedTo" ordered="false" lowerBound="1" upperBound="-1" eType="_OntoUML.eAnnotations0.OntoUML.OntologicalNature"/>
+        <eStructuralFeatures xmi:type="ecore:EAttribute" xmi:id="_OntoUML.eAnnotations0.OntoUML.OntoUMLClass.order" name="order" ordered="false" lowerBound="1" defaultValueLiteral="1">
+          <eType xmi:type="ecore:EDataType" href="http://www.eclipse.org/uml2/5.0.0/Types#//UnlimitedNatural"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EAttribute" xmi:id="_OntoUML.eAnnotations0.OntoUML.OntoUMLClass.isPowertype" name="isPowertype" ordered="false" lowerBound="1" defaultValueLiteral="false">
+          <eType xmi:type="ecore:EDataType" href="http://www.eclipse.org/uml2/5.0.0/Types#//Boolean"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.Sortal" name="Sortal" abstract="true" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.OntoUMLClass">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.Sortal.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.Sortal"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.NonSortal" name="NonSortal" abstract="true" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.OntoUMLClass">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.NonSortal.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.NonSortal"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.RigidSortal" name="RigidSortal" abstract="true" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.Sortal">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.RigidSortal.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.RigidSortal"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.AntiRigidSortal" name="AntiRigidSortal" abstract="true" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.Sortal">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.AntiRigidSortal.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.AntiRigidSortal"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.AntiRigidNonSortal" name="AntiRigidNonSortal" abstract="true" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.NonSortal">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.AntiRigidNonSortal.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.AntiRigidNonSortal"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.UltimateSortal" name="UltimateSortal" abstract="true" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.RigidSortal">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.UltimateSortal.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.UltimateSortal"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.FirstOrderUltimateSortal" name="FirstOrderUltimateSortal" abstract="true" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.UltimateSortal">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.FirstOrderUltimateSortal.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.FirstOrderUltimateSortal"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.kind" name="kind" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.FirstOrderUltimateSortal">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.kind.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.kind"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.collective" name="collective" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.FirstOrderUltimateSortal">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.collective.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.collective"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.quantity" name="quantity" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.FirstOrderUltimateSortal">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.quantity.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.quantity"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.relator" name="relator" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.FirstOrderUltimateSortal">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.relator.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.relator"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.intrinsicMode" name="intrinsicMode" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.FirstOrderUltimateSortal">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.intrinsicMode.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.intrinsicMode"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.extrinsicMode" name="extrinsicMode" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.FirstOrderUltimateSortal">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.extrinsicMode.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.extrinsicMode"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.quality" name="quality" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.FirstOrderUltimateSortal">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.quality.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.quality"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.event" name="event" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.FirstOrderUltimateSortal">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.event.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.event"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.situation" name="situation" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.FirstOrderUltimateSortal">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.situation.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.situation"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.abstract" name="abstract" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.FirstOrderUltimateSortal">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.abstract.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.abstract"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.type" name="type" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.UltimateSortal">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.type.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.type"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.subkind" name="subkind" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.RigidSortal">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.subkind.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.subkind"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.role" name="role" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.AntiRigidSortal">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.role.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.role"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.phase" name="phase" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.AntiRigidSortal">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.phase.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.phase"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.historicalRole" name="historicalRole" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.AntiRigidSortal">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.historicalRole.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.historicalRole"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.category" name="category" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.NonSortal">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.category.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.category"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.mixin" name="mixin" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.NonSortal">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.mixin.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.mixin"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.roleMixin" name="roleMixin" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.AntiRigidNonSortal">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.roleMixin.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.roleMixin"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.phaseMixin" name="phaseMixin" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.AntiRigidNonSortal">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.phaseMixin.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.phaseMixin"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.historicalRoleMixin" name="historicalRoleMixin" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.AntiRigidNonSortal">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.historicalRoleMixin.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.historicalRoleMixin"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.OntoUMLAssociation" name="OntoUMLAssociation" abstract="true">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.OntoUMLAssociation.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.OntoUMLAssociation"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_OntoUML.eAnnotations0.OntoUML.OntoUMLAssociation.base_Association" name="base_Association" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/5.0.0/UML#//Association"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.OntoUMLBinaryAssociation" name="OntoUMLBinaryAssociation" abstract="true" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.OntoUMLAssociation">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.OntoUMLBinaryAssociation.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.OntoUMLBinaryAssociation"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.ExistentialDependence" name="ExistentialDependence" abstract="true" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.OntoUMLBinaryAssociation">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.ExistentialDependence.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.ExistentialDependence"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.Parthood" name="Parthood" abstract="true" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.OntoUMLBinaryAssociation">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.Parthood.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.Parthood"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.material" name="material" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.OntoUMLAssociation">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.material.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.material"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.comparative" name="comparative" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.OntoUMLAssociation">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.comparative.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.comparative"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.characterization" name="characterization" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.ExistentialDependence">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.characterization.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.characterization"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.externalDependence" name="externalDependence" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.ExistentialDependence">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.externalDependence.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.externalDependence"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.mediation" name="mediation" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.ExistentialDependence">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.mediation.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.mediation"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.componenthood" name="componenthood" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.Parthood">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.componenthood.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.componenthood"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.membership" name="membership" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.Parthood">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.membership.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.membership"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.subCollection" name="subCollection" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.Parthood">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.subCollection.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.subCollection"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.subQuantity" name="subQuantity" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.Parthood">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.subQuantity.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.subQuantity"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.participational" name="participational" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.Parthood">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.participational.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.participational"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.temporal" name="temporal" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.Parthood">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.temporal.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.temporal"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.structural" name="structural" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.Parthood">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.structural.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.structural"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.bringingAbout" name="bringingAbout" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.OntoUMLBinaryAssociation">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.bringingAbout.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.bringingAbout"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.creation" name="creation" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.OntoUMLBinaryAssociation">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.creation.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.creation"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.termination" name="termination" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.OntoUMLBinaryAssociation">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.termination.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.termination"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.participation" name="participation" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.OntoUMLBinaryAssociation">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.participation.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.participation"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.manifestation" name="manifestation" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.OntoUMLBinaryAssociation">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.manifestation.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.manifestation"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.triggering" name="triggering" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.OntoUMLBinaryAssociation">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.triggering.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.triggering"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.instantiation" name="instantiation" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.OntoUMLBinaryAssociation">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.instantiation.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.instantiation"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.historicalDependence" name="historicalDependence" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.OntoUMLBinaryAssociation">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.historicalDependence.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.historicalDependence"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.presence" name="presence" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.OntoUMLBinaryAssociation">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.presence.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.presence"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.constitution" name="constitution" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.OntoUMLBinaryAssociation">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.constitution.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.constitution"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.change" name="change" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.OntoUMLBinaryAssociation">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.change.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.change"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.OntoUMLProperty" name="OntoUMLProperty" abstract="true">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.OntoUMLProperty.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.OntoUMLProperty"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_OntoUML.eAnnotations0.OntoUML.OntoUMLProperty.base_Property" name="base_Property" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/5.0.0/UML#//Property"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.begin" name="begin" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.OntoUMLProperty">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.begin.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.begin"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.end" name="end" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.OntoUMLProperty">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.end.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.end"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_OntoUML.eAnnotations0.OntoUML.addOnly" name="addOnly" eSuperTypes="_OntoUML.eAnnotations0.OntoUML.OntoUMLProperty">
+        <eAnnotations xmi:id="_OntoUML.eAnnotations0.OntoUML.addOnly.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_OntoUML.addOnly"/>
+      </eClassifiers>
+    </contents>
+  </eAnnotations>
+  <elementImport xmi:id="_OntoUML.elementImport0">
+    <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Class"/>
+  </elementImport>
+  <elementImport xmi:id="_OntoUML.elementImport1">
+    <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Association"/>
+  </elementImport>
+  <elementImport xmi:id="_OntoUML.elementImport2">
+    <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Property"/>
+  </elementImport>
+  <packageImport xmi:id="_OntoUML.packageImport0">
+    <importedPackage xmi:type="uml:Model" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#_0"/>
+  </packageImport>
+  <packagedElement xmi:type="uml:Enumeration" xmi:id="_OntoUML.OntologicalNature" name="OntologicalNature">
+    <ownedLiteral xmi:id="_OntoUML.OntologicalNature.FUNCTIONAL_COMPLEX" name="FUNCTIONAL_COMPLEX"/>
+    <ownedLiteral xmi:id="_OntoUML.OntologicalNature.COLLECTIVE" name="COLLECTIVE"/>
+    <ownedLiteral xmi:id="_OntoUML.OntologicalNature.QUANTITY" name="QUANTITY"/>
+    <ownedLiteral xmi:id="_OntoUML.OntologicalNature.RELATOR" name="RELATOR"/>
+    <ownedLiteral xmi:id="_OntoUML.OntologicalNature.INTRINSIC_MODE" name="INTRINSIC_MODE"/>
+    <ownedLiteral xmi:id="_OntoUML.OntologicalNature.EXTRINSIC_MODE" name="EXTRINSIC_MODE"/>
+    <ownedLiteral xmi:id="_OntoUML.OntologicalNature.QUALITY" name="QUALITY"/>
+    <ownedLiteral xmi:id="_OntoUML.OntologicalNature.EVENT" name="EVENT"/>
+    <ownedLiteral xmi:id="_OntoUML.OntologicalNature.SITUATION" name="SITUATION"/>
+    <ownedLiteral xmi:id="_OntoUML.OntologicalNature.TYPE" name="TYPE"/>
+    <ownedLiteral xmi:id="_OntoUML.OntologicalNature.ABSTRACT" name="ABSTRACT"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.OntoUMLClass" name="OntoUMLClass" isAbstract="true">
+    <ownedAttribute xmi:id="_OntoUML.OntoUMLClass.base_Class" name="base_Class" association="_OntoUML.Class_OntoUMLClass">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Class"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_OntoUML.OntoUMLClass.restrictedTo" name="restrictedTo" type="_OntoUML.OntologicalNature">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_OntoUML.OntoUMLClass.restrictedTo.lowerValue" value="1"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_OntoUML.OntoUMLClass.restrictedTo.upperValue" value="*"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_OntoUML.OntoUMLClass.order" name="order">
+      <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#UnlimitedNatural"/>
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_OntoUML.OntoUMLClass.order.lowerValue" value="1"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_OntoUML.OntoUMLClass.order.upperValue" value="1"/>
+      <defaultValue xmi:type="uml:LiteralString" xmi:id="_OntoUML.OntoUMLClass.order.defaultValue" value="1"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_OntoUML.OntoUMLClass.isPowertype" name="isPowertype">
+      <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_OntoUML.OntoUMLClass.isPowertype.lowerValue" value="1"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_OntoUML.OntoUMLClass.isPowertype.upperValue" value="1"/>
+      <defaultValue xmi:type="uml:LiteralString" xmi:id="_OntoUML.OntoUMLClass.isPowertype.defaultValue" value="false"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.Sortal" name="Sortal" isAbstract="true">
+    <generalization xmi:id="_OntoUML.Sortal.generalization0" general="_OntoUML.OntoUMLClass"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.NonSortal" name="NonSortal" isAbstract="true">
+    <generalization xmi:id="_OntoUML.NonSortal.generalization0" general="_OntoUML.OntoUMLClass"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.RigidSortal" name="RigidSortal" isAbstract="true">
+    <generalization xmi:id="_OntoUML.RigidSortal.generalization0" general="_OntoUML.Sortal"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.AntiRigidSortal" name="AntiRigidSortal" isAbstract="true">
+    <generalization xmi:id="_OntoUML.AntiRigidSortal.generalization0" general="_OntoUML.Sortal"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.AntiRigidNonSortal" name="AntiRigidNonSortal" isAbstract="true">
+    <generalization xmi:id="_OntoUML.AntiRigidNonSortal.generalization0" general="_OntoUML.NonSortal"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.UltimateSortal" name="UltimateSortal" isAbstract="true">
+    <generalization xmi:id="_OntoUML.UltimateSortal.generalization0" general="_OntoUML.RigidSortal"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.FirstOrderUltimateSortal" name="FirstOrderUltimateSortal" isAbstract="true">
+    <generalization xmi:id="_OntoUML.FirstOrderUltimateSortal.generalization0" general="_OntoUML.UltimateSortal"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.kind" name="kind">
+    <generalization xmi:id="_OntoUML.kind.generalization0" general="_OntoUML.FirstOrderUltimateSortal"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.collective" name="collective">
+    <generalization xmi:id="_OntoUML.collective.generalization0" general="_OntoUML.FirstOrderUltimateSortal"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.quantity" name="quantity">
+    <generalization xmi:id="_OntoUML.quantity.generalization0" general="_OntoUML.FirstOrderUltimateSortal"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.relator" name="relator">
+    <generalization xmi:id="_OntoUML.relator.generalization0" general="_OntoUML.FirstOrderUltimateSortal"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.intrinsicMode" name="intrinsicMode">
+    <generalization xmi:id="_OntoUML.intrinsicMode.generalization0" general="_OntoUML.FirstOrderUltimateSortal"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.extrinsicMode" name="extrinsicMode">
+    <generalization xmi:id="_OntoUML.extrinsicMode.generalization0" general="_OntoUML.FirstOrderUltimateSortal"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.quality" name="quality">
+    <generalization xmi:id="_OntoUML.quality.generalization0" general="_OntoUML.FirstOrderUltimateSortal"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.event" name="event">
+    <generalization xmi:id="_OntoUML.event.generalization0" general="_OntoUML.FirstOrderUltimateSortal"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.situation" name="situation">
+    <generalization xmi:id="_OntoUML.situation.generalization0" general="_OntoUML.FirstOrderUltimateSortal"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.abstract" name="abstract">
+    <generalization xmi:id="_OntoUML.abstract.generalization0" general="_OntoUML.FirstOrderUltimateSortal"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.type" name="type">
+    <generalization xmi:id="_OntoUML.type.generalization0" general="_OntoUML.UltimateSortal"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.subkind" name="subkind">
+    <generalization xmi:id="_OntoUML.subkind.generalization0" general="_OntoUML.RigidSortal"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.role" name="role">
+    <generalization xmi:id="_OntoUML.role.generalization0" general="_OntoUML.AntiRigidSortal"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.phase" name="phase">
+    <generalization xmi:id="_OntoUML.phase.generalization0" general="_OntoUML.AntiRigidSortal"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.historicalRole" name="historicalRole">
+    <generalization xmi:id="_OntoUML.historicalRole.generalization0" general="_OntoUML.AntiRigidSortal"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.category" name="category">
+    <generalization xmi:id="_OntoUML.category.generalization0" general="_OntoUML.NonSortal"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.mixin" name="mixin">
+    <generalization xmi:id="_OntoUML.mixin.generalization0" general="_OntoUML.NonSortal"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.roleMixin" name="roleMixin">
+    <generalization xmi:id="_OntoUML.roleMixin.generalization0" general="_OntoUML.AntiRigidNonSortal"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.phaseMixin" name="phaseMixin">
+    <generalization xmi:id="_OntoUML.phaseMixin.generalization0" general="_OntoUML.AntiRigidNonSortal"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.historicalRoleMixin" name="historicalRoleMixin">
+    <generalization xmi:id="_OntoUML.historicalRoleMixin.generalization0" general="_OntoUML.AntiRigidNonSortal"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.OntoUMLAssociation" name="OntoUMLAssociation" isAbstract="true">
+    <ownedAttribute xmi:id="_OntoUML.OntoUMLAssociation.base_Association" name="base_Association" association="_OntoUML.Association_OntoUMLAssociation">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Association"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.OntoUMLBinaryAssociation" name="OntoUMLBinaryAssociation" isAbstract="true">
+    <generalization xmi:id="_OntoUML.OntoUMLBinaryAssociation.generalization0" general="_OntoUML.OntoUMLAssociation"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.ExistentialDependence" name="ExistentialDependence" isAbstract="true">
+    <generalization xmi:id="_OntoUML.ExistentialDependence.generalization0" general="_OntoUML.OntoUMLBinaryAssociation"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.Parthood" name="Parthood" isAbstract="true">
+    <generalization xmi:id="_OntoUML.Parthood.generalization0" general="_OntoUML.OntoUMLBinaryAssociation"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.material" name="material">
+    <generalization xmi:id="_OntoUML.material.generalization0" general="_OntoUML.OntoUMLAssociation"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.comparative" name="comparative">
+    <generalization xmi:id="_OntoUML.comparative.generalization0" general="_OntoUML.OntoUMLAssociation"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.characterization" name="characterization">
+    <generalization xmi:id="_OntoUML.characterization.generalization0" general="_OntoUML.ExistentialDependence"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.externalDependence" name="externalDependence">
+    <generalization xmi:id="_OntoUML.externalDependence.generalization0" general="_OntoUML.ExistentialDependence"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.mediation" name="mediation">
+    <generalization xmi:id="_OntoUML.mediation.generalization0" general="_OntoUML.ExistentialDependence"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.componenthood" name="componenthood">
+    <generalization xmi:id="_OntoUML.componenthood.generalization0" general="_OntoUML.Parthood"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.membership" name="membership">
+    <generalization xmi:id="_OntoUML.membership.generalization0" general="_OntoUML.Parthood"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.subCollection" name="subCollection">
+    <generalization xmi:id="_OntoUML.subCollection.generalization0" general="_OntoUML.Parthood"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.subQuantity" name="subQuantity">
+    <generalization xmi:id="_OntoUML.subQuantity.generalization0" general="_OntoUML.Parthood"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.participational" name="participational">
+    <generalization xmi:id="_OntoUML.participational.generalization0" general="_OntoUML.Parthood"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.temporal" name="temporal">
+    <generalization xmi:id="_OntoUML.temporal.generalization0" general="_OntoUML.Parthood"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.structural" name="structural">
+    <generalization xmi:id="_OntoUML.structural.generalization0" general="_OntoUML.Parthood"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.bringingAbout" name="bringingAbout">
+    <generalization xmi:id="_OntoUML.bringingAbout.generalization0" general="_OntoUML.OntoUMLBinaryAssociation"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.creation" name="creation">
+    <generalization xmi:id="_OntoUML.creation.generalization0" general="_OntoUML.OntoUMLBinaryAssociation"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.termination" name="termination">
+    <generalization xmi:id="_OntoUML.termination.generalization0" general="_OntoUML.OntoUMLBinaryAssociation"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.participation" name="participation">
+    <generalization xmi:id="_OntoUML.participation.generalization0" general="_OntoUML.OntoUMLBinaryAssociation"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.manifestation" name="manifestation">
+    <generalization xmi:id="_OntoUML.manifestation.generalization0" general="_OntoUML.OntoUMLBinaryAssociation"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.triggering" name="triggering">
+    <generalization xmi:id="_OntoUML.triggering.generalization0" general="_OntoUML.OntoUMLBinaryAssociation"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.instantiation" name="instantiation">
+    <generalization xmi:id="_OntoUML.instantiation.generalization0" general="_OntoUML.OntoUMLBinaryAssociation"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.historicalDependence" name="historicalDependence">
+    <generalization xmi:id="_OntoUML.historicalDependence.generalization0" general="_OntoUML.OntoUMLBinaryAssociation"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.presence" name="presence">
+    <generalization xmi:id="_OntoUML.presence.generalization0" general="_OntoUML.OntoUMLBinaryAssociation"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.constitution" name="constitution">
+    <generalization xmi:id="_OntoUML.constitution.generalization0" general="_OntoUML.OntoUMLBinaryAssociation"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.change" name="change">
+    <generalization xmi:id="_OntoUML.change.generalization0" general="_OntoUML.OntoUMLBinaryAssociation"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.OntoUMLProperty" name="OntoUMLProperty" isAbstract="true">
+    <ownedAttribute xmi:id="_OntoUML.OntoUMLProperty.base_Property" name="base_Property" association="_OntoUML.Property_OntoUMLProperty">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Property"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.begin" name="begin">
+    <generalization xmi:id="_OntoUML.begin.generalization0" general="_OntoUML.OntoUMLProperty"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.end" name="end">
+    <generalization xmi:id="_OntoUML.end.generalization0" general="_OntoUML.OntoUMLProperty"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.addOnly" name="addOnly">
+    <generalization xmi:id="_OntoUML.addOnly.generalization0" general="_OntoUML.OntoUMLProperty"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_OntoUML.Class_OntoUMLClass" name="Class_OntoUMLClass" memberEnd="_OntoUML.Class_OntoUMLClass.extension_OntoUMLClass _OntoUML.OntoUMLClass.base_Class">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_OntoUML.Class_OntoUMLClass.extension_OntoUMLClass" name="extension_OntoUMLClass" type="_OntoUML.OntoUMLClass" aggregation="composite" association="_OntoUML.Class_OntoUMLClass"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_OntoUML.Association_OntoUMLAssociation" name="Association_OntoUMLAssociation" memberEnd="_OntoUML.Association_OntoUMLAssociation.extension_OntoUMLAssociation _OntoUML.OntoUMLAssociation.base_Association">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_OntoUML.Association_OntoUMLAssociation.extension_OntoUMLAssociation" name="extension_OntoUMLAssociation" type="_OntoUML.OntoUMLAssociation" aggregation="composite" association="_OntoUML.Association_OntoUMLAssociation"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_OntoUML.Property_OntoUMLProperty" name="Property_OntoUMLProperty" memberEnd="_OntoUML.Property_OntoUMLProperty.extension_OntoUMLProperty _OntoUML.OntoUMLProperty.base_Property">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_OntoUML.Property_OntoUMLProperty.extension_OntoUMLProperty" name="extension_OntoUMLProperty" type="_OntoUML.OntoUMLProperty" aggregation="composite" association="_OntoUML.Property_OntoUMLProperty"/>
+  </packagedElement>
+</uml:Profile>

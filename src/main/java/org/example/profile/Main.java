@@ -12,7 +12,7 @@ public final class Main {
         } else if (args.length == 3 && args[0].equals("generate")) {
             Path directory = Path.of(args[2]);
             var profile = ProfileBuilder.build(files, Path.of(args[1]),
-                    directory.resolve("Research.profile.uml"));
+                    directory.resolve(Validation.PROFILE + ".profile.uml"));
             Examples.write(files, profile, directory.resolve("valid.uml"), true);
             Examples.write(files, profile, directory.resolve("invalid.uml"), false);
             System.out.println("Wrote profile and example models to " + directory);

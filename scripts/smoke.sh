@@ -4,7 +4,21 @@ cd "$(dirname "$0")/.."
 maven=(mvn -B -q "$@")
 demo=target/smoke
 
-"${maven[@]}" compile exec:java "-Dexec.args=generate profile/research.properties $demo"
+# Every rule of the specification, plus restrictedToNotEmpty, fails once in invalid.uml, except
+# sortalMustSpecializeUltimateSortal, which fails for Orphan and for Hybrid.
+rules=(
+    classesMustHaveExactlyOneStereotype orderCompatibleSpecialization
+    sortalMustSpecializeUltimateSortal restrictionCompatibleSpecialization
+    nonTypeClassesHaveOrderOneAndPowertypeFalse rigidSortalCantSpecializeAntiRigid
+    ultimateSortalCantSpecializeAnotherSortal exclusiveTypeNatureImpliesHighOrderOrOrderless
+    mixedTypeNatureImpliesOrderless mixedTypeNatureImpliesIsPowertypeFalse
+    typeOrderedAndRestrictedToType antiRigidNonSortalCannotSpecializeAbstractOrEvent
+    antiRigidSortalCannotSpecializeAbstractOrEvent cantSpecializeMoreThanOneUltimateSortal
+    restrictedToNotEmpty
+)
+expected=16
+
+"${maven[@]}" compile exec:java "-Dexec.args=generate profile/ontouml.properties $demo"
 
 for directory in "$demo" examples; do
     "${maven[@]}" exec:java "-Dexec.args=validate $directory/valid.uml rules"
@@ -13,13 +27,15 @@ for directory in "$demo" examples; do
         echo "Expected $directory/invalid.uml to fail validation" >&2
         exit 1
     fi
-    for rule in PositivePriority RegistryIdRequired VerifiedTrace ExhaustiveDisjointPartition; do
+    for rule in "${rules[@]}"; do
         if ! grep -Eq "^(OCL|EVL) $rule " "$report"; then
+            echo "Missing finding for $rule in $directory/invalid.uml" >&2
             cat "$report" >&2
             exit 1
         fi
     done
-    if [[ "$(grep -Ec '^(OCL|EVL) ' "$report")" != 4 ]]; then
+    if [[ "$(grep -Ec '^(OCL|EVL) ' "$report")" != "$expected" ]]; then
+        echo "Expected $expected findings in $directory/invalid.uml" >&2
         cat "$report" >&2
         exit 1
     fi
