@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<uml:Profile xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmi:id="_ai19ce5wEfGThN1GBIW8nA" name="Research" URI="https://example.org/uml/profiles/research/1" metaclassReference="_am-2kO5wEfGThN1GBIW8nA _anbigO5wEfGThN1GBIW8nA _ancJke5wEfGThN1GBIW8nA">
+  <eAnnotations xmi:id="_aniQMO5wEfGThN1GBIW8nA" source="http://www.eclipse.org/uml2/2.0.0/UML">
+    <contents xmi:type="ecore:EPackage" xmi:id="_aniQMe5wEfGThN1GBIW8nA" name="Research" nsURI="https://example.org/uml/profiles/research/1" nsPrefix="Research">
+      <eClassifiers xmi:type="ecore:EEnum" xmi:id="_aniQMu5wEfGThN1GBIW8nA" name="EvidenceLevel">
+        <eAnnotations xmi:id="_aniQM-5wEfGThN1GBIW8nA" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_am8aUO5wEfGThN1GBIW8nA"/>
+        <eLiterals xmi:id="_aniQNO5wEfGThN1GBIW8nA" name="Preliminary"/>
+        <eLiterals xmi:id="_aniQNe5wEfGThN1GBIW8nA" name="Reviewed" value="1"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_aniQNu5wEfGThN1GBIW8nA" name="Subject">
+        <eAnnotations xmi:id="_aniQN-5wEfGThN1GBIW8nA" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_am9BYu5wEfGThN1GBIW8nA"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_aniQOO5wEfGThN1GBIW8nA" name="base_Class" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/5.0.0/UML#//Class"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EAttribute" xmi:id="_aniQOu5wEfGThN1GBIW8nA" name="registryId" ordered="false">
+          <eType xmi:type="ecore:EDataType" href="http://www.eclipse.org/uml2/5.0.0/Types#//String"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EAttribute" xmi:id="_aniQPO5wEfGThN1GBIW8nA" name="priority" ordered="false">
+          <eType xmi:type="ecore:EDataType" href="http://www.eclipse.org/uml2/5.0.0/Types#//Integer"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_aniQPu5wEfGThN1GBIW8nA" name="ReviewedSubject" eSuperTypes="_aniQNu5wEfGThN1GBIW8nA">
+        <eAnnotations xmi:id="_aniQP-5wEfGThN1GBIW8nA" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_am9BY-5wEfGThN1GBIW8nA"/>
+        <eStructuralFeatures xmi:type="ecore:EAttribute" xmi:id="_aniQQO5wEfGThN1GBIW8nA" name="evidenceLevel" ordered="false" eType="_aniQMu5wEfGThN1GBIW8nA"/>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_aniQQ-5wEfGThN1GBIW8nA" name="TraceLink">
+        <eAnnotations xmi:id="_aniQRO5wEfGThN1GBIW8nA" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_am9BZO5wEfGThN1GBIW8nA"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_aniQRe5wEfGThN1GBIW8nA" name="base_Association" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/5.0.0/UML#//Association"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EAttribute" xmi:id="_aniQR-5wEfGThN1GBIW8nA" name="verified" ordered="false">
+          <eType xmi:type="ecore:EDataType" href="http://www.eclipse.org/uml2/5.0.0/Types#//Boolean"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_aniQSe5wEfGThN1GBIW8nA" name="Partition">
+        <eAnnotations xmi:id="_aniQSu5wEfGThN1GBIW8nA" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_am9BZe5wEfGThN1GBIW8nA"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_aniQS-5wEfGThN1GBIW8nA" name="base_GeneralizationSet" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/5.0.0/UML#//GeneralizationSet"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EAttribute" xmi:id="_aniQTe5wEfGThN1GBIW8nA" name="rationale" ordered="false">
+          <eType xmi:type="ecore:EDataType" href="http://www.eclipse.org/uml2/5.0.0/Types#//String"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+    </contents>
+  </eAnnotations>
+  <elementImport xmi:id="_am-2kO5wEfGThN1GBIW8nA">
+    <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Class"/>
+  </elementImport>
+  <elementImport xmi:id="_anbigO5wEfGThN1GBIW8nA">
+    <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Association"/>
+  </elementImport>
+  <elementImport xmi:id="_ancJke5wEfGThN1GBIW8nA">
+    <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#GeneralizationSet"/>
+  </elementImport>
+  <packageImport xmi:id="_am2TsO5wEfGThN1GBIW8nA">
+    <importedPackage xmi:type="uml:Model" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#_0"/>
+  </packageImport>
+  <packagedElement xmi:type="uml:Enumeration" xmi:id="_am8aUO5wEfGThN1GBIW8nA" name="EvidenceLevel">
+    <ownedLiteral xmi:id="_am9BYO5wEfGThN1GBIW8nA" name="Preliminary"/>
+    <ownedLiteral xmi:id="_am9BYe5wEfGThN1GBIW8nA" name="Reviewed"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_am9BYu5wEfGThN1GBIW8nA" name="Subject">
+    <ownedAttribute xmi:id="_anaUYO5wEfGThN1GBIW8nA" name="base_Class" association="_anZtUO5wEfGThN1GBIW8nA">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Class"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_ana7cO5wEfGThN1GBIW8nA" name="registryId">
+      <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_ana7ce5wEfGThN1GBIW8nA"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_ana7cu5wEfGThN1GBIW8nA" value="1"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_ana7c-5wEfGThN1GBIW8nA" name="priority">
+      <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer"/>
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_ana7dO5wEfGThN1GBIW8nA"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_ana7de5wEfGThN1GBIW8nA" value="1"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_am9BY-5wEfGThN1GBIW8nA" name="ReviewedSubject">
+    <generalization xmi:id="_ana7du5wEfGThN1GBIW8nA" general="_am9BYu5wEfGThN1GBIW8nA"/>
+    <ownedAttribute xmi:id="_ana7d-5wEfGThN1GBIW8nA" name="evidenceLevel" type="_am8aUO5wEfGThN1GBIW8nA">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_ana7eO5wEfGThN1GBIW8nA"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_ana7ee5wEfGThN1GBIW8nA" value="1"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_am9BZO5wEfGThN1GBIW8nA" name="TraceLink">
+    <ownedAttribute xmi:id="_anbig-5wEfGThN1GBIW8nA" name="base_Association" association="_anbige5wEfGThN1GBIW8nA">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Association"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_anbihO5wEfGThN1GBIW8nA" name="verified">
+      <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_anbihe5wEfGThN1GBIW8nA"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_ancJkO5wEfGThN1GBIW8nA" value="1"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_am9BZe5wEfGThN1GBIW8nA" name="Partition">
+    <ownedAttribute xmi:id="_ancJlO5wEfGThN1GBIW8nA" name="base_GeneralizationSet" association="_ancJku5wEfGThN1GBIW8nA">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#GeneralizationSet"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_ancJle5wEfGThN1GBIW8nA" name="rationale">
+      <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_ancJlu5wEfGThN1GBIW8nA"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_ancJl-5wEfGThN1GBIW8nA" value="1"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_anZtUO5wEfGThN1GBIW8nA" name="Class_Subject" memberEnd="_anZtUe5wEfGThN1GBIW8nA _anaUYO5wEfGThN1GBIW8nA">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_anZtUe5wEfGThN1GBIW8nA" name="extension_Subject" type="_am9BYu5wEfGThN1GBIW8nA" aggregation="composite" association="_anZtUO5wEfGThN1GBIW8nA"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_anbige5wEfGThN1GBIW8nA" name="Association_TraceLink" memberEnd="_anbigu5wEfGThN1GBIW8nA _anbig-5wEfGThN1GBIW8nA">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_anbigu5wEfGThN1GBIW8nA" name="extension_TraceLink" type="_am9BZO5wEfGThN1GBIW8nA" aggregation="composite" association="_anbige5wEfGThN1GBIW8nA"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_ancJku5wEfGThN1GBIW8nA" name="GeneralizationSet_Partition" memberEnd="_ancJk-5wEfGThN1GBIW8nA _ancJlO5wEfGThN1GBIW8nA">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_ancJk-5wEfGThN1GBIW8nA" name="extension_Partition" type="_am9BZe5wEfGThN1GBIW8nA" aggregation="composite" association="_ancJku5wEfGThN1GBIW8nA"/>
+  </packagedElement>
+</uml:Profile>

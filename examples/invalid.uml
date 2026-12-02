@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Research="https://example.org/uml/profiles/research/1" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xsi:schemaLocation="https://example.org/uml/profiles/research/1 Research.profile.uml#_aniQMe5wEfGThN1GBIW8nA">
+  <uml:Model xmi:id="_anwSoO5wEfGThN1GBIW8nA" name="InvalidStudy">
+    <packagedElement xmi:type="uml:Class" xmi:id="_anw5su5wEfGThN1GBIW8nA" name="Participant" isAbstract="true"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_anw5s-5wEfGThN1GBIW8nA" name="ControlParticipant">
+      <generalization xmi:id="_anxgwO5wEfGThN1GBIW8nA" general="_anw5su5wEfGThN1GBIW8nA" generalizationSet="_anw5uO5wEfGThN1GBIW8nA"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_anw5tO5wEfGThN1GBIW8nA" name="TreatmentParticipant">
+      <generalization xmi:id="_anxgwe5wEfGThN1GBIW8nA" general="_anw5su5wEfGThN1GBIW8nA" generalizationSet="_anw5uO5wEfGThN1GBIW8nA"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_anw5te5wEfGThN1GBIW8nA" name="Study">
+      <ownedAttribute xmi:id="_anxgxO5wEfGThN1GBIW8nA" name="participant" type="_anw5su5wEfGThN1GBIW8nA" association="_anxgw-5wEfGThN1GBIW8nA">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_anxgxe5wEfGThN1GBIW8nA"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_anxgxu5wEfGThN1GBIW8nA" value="*"/>
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement xmi:type="uml:GeneralizationSet" xmi:id="_anw5uO5wEfGThN1GBIW8nA" name="StudyArms" generalization="_anxgwO5wEfGThN1GBIW8nA _anxgwe5wEfGThN1GBIW8nA"/>
+    <packagedElement xmi:type="uml:Association" xmi:id="_anxgw-5wEfGThN1GBIW8nA" name="Enrollment" memberEnd="_anxgxO5wEfGThN1GBIW8nA _anxgx-5wEfGThN1GBIW8nA">
+      <ownedEnd xmi:id="_anxgx-5wEfGThN1GBIW8nA" name="study" type="_anw5te5wEfGThN1GBIW8nA" association="_anxgw-5wEfGThN1GBIW8nA">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_anxgyO5wEfGThN1GBIW8nA" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_anxgye5wEfGThN1GBIW8nA" value="1"/>
+      </ownedEnd>
+    </packagedElement>
+    <profileApplication xmi:id="_anw5sO5wEfGThN1GBIW8nA">
+      <eAnnotations xmi:id="_anw5se5wEfGThN1GBIW8nA" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="Research.profile.uml#_aniQMe5wEfGThN1GBIW8nA"/>
+      </eAnnotations>
+      <appliedProfile href="Research.profile.uml#_ai19ce5wEfGThN1GBIW8nA"/>
+    </profileApplication>
+  </uml:Model>
+  <Research:Subject xmi:id="_anw5tu5wEfGThN1GBIW8nA" base_Class="_anw5s-5wEfGThN1GBIW8nA" registryId="CTRL" priority="1"/>
+  <Research:ReviewedSubject xmi:id="_anw5t-5wEfGThN1GBIW8nA" base_Class="_anw5tO5wEfGThN1GBIW8nA" registryId=" " evidenceLevel="Reviewed"/>
+  <Research:Partition xmi:id="_anxgwu5wEfGThN1GBIW8nA" base_GeneralizationSet="_anw5uO5wEfGThN1GBIW8nA" rationale="Each participant belongs to one study arm."/>
+  <Research:TraceLink xmi:id="_anxgyu5wEfGThN1GBIW8nA" base_Association="_anxgw-5wEfGThN1GBIW8nA"/>
+</xmi:XMI>

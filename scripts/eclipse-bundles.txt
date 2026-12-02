@@ -1,0 +1,9 @@
+org.eclipse.uml2.uml 5.5.0.v20221116-1811
+org.eclipse.uml2.common 2.5.0.v20221116-1811
+org.eclipse.uml2.types 2.5.0.v20221116-1811
+org.eclipse.uml2.uml.resources 5.5.0.v20221116-1811
+org.eclipse.uml2.uml.profile.standard 1.5.0.v20221116-1811
+org.eclipse.ocl 3.22.0.v20240902-1518
+org.eclipse.ocl.ecore 3.22.0.v20240902-1518
+org.eclipse.ocl.common 1.22.0.v20240902-1518
+lpg.runtime.java 2.0.17.v201004271640

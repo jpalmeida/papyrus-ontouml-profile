@@ -1,0 +1,34 @@
+package org.example.profile;
+
+import java.nio.file.Path;
+
+public final class Main {
+    public static void main(String[] args) throws Exception {
+        var files = new UmlFiles();
+        if (args.length == 3 && args[0].equals("build-profile")) {
+            Path output = Path.of(args[2]);
+            ProfileBuilder.build(files, Path.of(args[1]), output);
+            System.out.println("Wrote profile to " + output);
+        } else if (args.length == 3 && args[0].equals("generate")) {
+            Path directory = Path.of(args[2]);
+            var profile = ProfileBuilder.build(files, Path.of(args[1]),
+                    directory.resolve("Research.profile.uml"));
+            Examples.write(files, profile, directory.resolve("valid.uml"), true);
+            Examples.write(files, profile, directory.resolve("invalid.uml"), false);
+            System.out.println("Wrote profile and example models to " + directory);
+        } else if (args.length == 3 && args[0].equals("validate")) {
+            var resource = files.load(Path.of(args[1]));
+            var findings = Validation.run(resource, Path.of(args[2]));
+            findings.stream().sorted().forEach(System.out::println);
+            if (!findings.isEmpty()) {
+                throw new IllegalStateException(findings.size() + " semantic constraint violation(s)");
+            }
+            System.out.println("Validation passed");
+        } else {
+            throw new IllegalArgumentException(
+                    "Usage: build-profile <profile.properties> <output.profile.uml>"
+                    + " | generate <profile.properties> <output-directory>"
+                    + " | validate <model.uml> <rules-directory>");
+        }
+    }
+}

@@ -1,0 +1,22 @@
+context Research!Subject {
+    constraint RegistryIdRequired {
+        check : self.registryId.isDefined() and self.registryId.trim().length() > 0
+        message : "A subject requires a registry ID"
+    }
+}
+
+context Research!TraceLink {
+    constraint VerifiedTrace {
+        check : self.verified == true
+        message : "A trace link must be verified"
+    }
+}
+
+context Research!Partition {
+    constraint ExhaustiveDisjointPartition {
+        check : self.base_GeneralizationSet.isDisjoint
+            and self.base_GeneralizationSet.isCovering
+            and self.base_GeneralizationSet.generalization.size() >= 2
+        message : "A partition must be disjoint and covering with at least two generalizations"
+    }
+}
