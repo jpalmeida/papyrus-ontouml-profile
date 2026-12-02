@@ -1,6 +1,6 @@
 # OntoUML profile for Papyrus
 
-The OntoUML stereotypes, with their validation rules, as a UML profile for Papyrus. The profile follows the MagicDraw 2026x export "2026-11-03 - OntoUML Profile.xml". Papyrus Desktop edits the diagrams and stereotype values. Eclipse UML2 and EMF save the semantic model as UML XMI. A standalone Maven command runs the Eclipse OCL and Epsilon EVL rules against the same file. The project can be edited in VS Code or Codex and is licensed under Apache 2.0. Eclipse dependencies retain their own licenses.
+The OntoUML stereotypes, with their validation rules, as a UML profile for Papyrus. The profile follows the MagicDraw 2026x export "2026-11-03 - OntoUML Profile.xml". Papyrus Desktop edits the diagrams and stereotype values. Eclipse UML2 and EMF save the semantic model as UML XMI. A standalone Maven command runs the Eclipse OCL and Epsilon EVL rules against the same file. The project can be edited in VS Code or Codex and its original code is licensed under MIT. Third-party dependencies and the source OntoUML profile retain their own terms; see [Licenses and third-party notices](#licenses-and-third-party-notices).
 
 ## Model with OntoUML in Papyrus
 
@@ -193,6 +193,11 @@ The previous Research profile was checked by hand in Papyrus 7.1.0. That check c
 
 ## Licenses and third-party notices
 
-The project uses [Apache 2.0](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md)
+The project's original code uses the [MIT License](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md)
 for the dependency licenses, upstream attributions, source locations, redistribution
-requirements, and the unresolved license provenance of the source OntoUML export.
+requirements, and the pending license of the source OntoUML profile.
+
+The source OntoUML Profile XMI is being submitted to the Object Management Group
+(OMG). Its authors intend to make it broadly usable without restrictions; the
+final license and attribution terms will be recorded when available. This
+expected future license is separate from this repository's MIT license.

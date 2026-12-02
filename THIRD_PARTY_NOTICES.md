@@ -6,7 +6,7 @@ and the matching JARs' legal files. The inventory includes runtime transitive
 dependencies. Build tools and the separately installed Papyrus application are
 not shipped by this repository and are outside this inventory.
 
-The project's own license is [Apache 2.0](LICENSE). Third-party content retains
+The project's original code is licensed under [MIT](LICENSE). Third-party content retains
 its upstream terms; this file does not relicense it. No dependency JARs or
 third-party Java sources are tracked. Maven and the bootstrap script download
 libraries separately into the local Maven repository and ignored `target/`.
@@ -111,7 +111,7 @@ These requirements follow the applicable upstream license texts, including
 A notice inventory alone does not replace those distribution obligations.
 Regenerate the inventory and review embedded content when dependencies change.
 
-## OntoUML profile provenance: license not yet verified
+## OntoUML profile provenance and pending OMG submission
 
 `profile/ontouml.properties` identifies its source as the MagicDraw 2026x export
 "2026-11-03 - OntoUML Profile.xml". `rules/ontouml.ocl` and `rules/ontouml.evl`
@@ -120,11 +120,16 @@ reuse validation rule names and messages from that export; the generated
 The README documents the adaptations, including the flattened packages,
 renamed property stereotype, tag defaults and validation changes.
 
-The export itself, its author/copyright statement, a source URL and its license
-are not present in this repository. Consequently, this review cannot establish
-its redistribution terms or add an accurate upstream license statement.
-Record the rights holder and applicable license or permission here, and include
-any required notices, once confirmed. The project's Apache-2.0 license does not
-by itself establish permission for material transcribed from that export.
-The license of MagicDraw the application does not establish the license of a
-user-authored model exported from it.
+The repository maintainer reports that the source OntoUML Profile XMI is
+currently being submitted to the Object Management Group (OMG), with a license
+intended to allow broad use without restrictions. The final license text and
+attribution terms are not yet available in this repository. This records the
+submission status and licensing intent; it does not assert that OMG has already
+published or licensed the profile.
+
+Once the license is available, record its source URL, rights holder, final terms
+and required notices here. The repository's MIT license covers its original
+code and does not replace the source profile's eventual license or establish a
+present license grant for the material transcribed from it. The license of
+MagicDraw the application does not establish the license of a user-authored
+model exported from it.
