@@ -58,21 +58,22 @@ A class may never list a nature that one of its parents lacks. The validator rep
 ### 6. Add generalizations and relations
 
 - **Generalization**: pick **Generalization** in the palette and drag from the specific class to the general one. For example, drag from a «role» `Student` to the «kind» `Person`. Every subkind, role and phase needs a path up to exactly one kind (or another ultimate sortal).
-- **Association**: pick **Association** in the palette and drag between two classes. Then select the association and, in **Properties → Profile**, apply a relation stereotype, for example `mediation` between a «relator» `Enrollment` and the `Student` it mediates.
+- **Association**: pick **Association** in the palette and drag between two classes. Then select the association and, in **Properties → Profile**, apply a relation stereotype, for example `mediation` between a «relator» `Enrollment` and the `Student` it mediates. Always draw the association between two classes before stereotyping it. An association created in **Model Explorer** has no ends, and both UML and the OntoUML rules reject it.
+- **Parthood** (`componenthood`, `membership`, `subCollection`, `subQuantity`, `participational`, `temporal`, `structural`): mark the whole. Select the association end typed by the part, in **Model Explorer** or in the association's properties, and set its **Aggregation** to `composite` or `shared`. UML then draws the diamond at the whole. Exactly one end may carry an aggregation.
 - **Property stereotypes**: `begin`, `end` and `addOnly` apply to attributes and association ends. Select the attribute or end in **Model Explorer** and apply the stereotype in the same tab.
 
 ### 7. Save and check the model
 
 Save with **File → Save**. Then check the model in two ways:
 
-- **Papyrus's own UML checks**: right-click the root model in **Model Explorer** and choose **Validation → Validate model**. The results appear in the **Model Validation** view. These checks cover UML well-formedness, not OntoUML.
+- **Papyrus's own UML checks**: right-click the root model in **Model Explorer** and choose **Validation → Validate model**. The results appear in the **Model Validation** view. These checks cover UML well-formedness, not OntoUML. The validator below repeats their errors, so this step is optional.
 - **The OntoUML rules**: from this repository's folder, run the validator on your model's `.uml` file, which is in your project inside the workspace folder:
 
   ```bash
   mvn -q compile exec:java '-Dexec.args=validate "/path/to/workspace/university/university.uml" rules'
   ```
 
-  The validator prints `Validation passed`, or one line per problem followed by `Validation failed: N violations`. Each line names the rule, then the class or generalization in brackets, then what is wrong. For example: `EVL sortalMustSpecializeUltimateSortal [university::Student] Every class decorated with a subordinate sortal stereotype must specialize a unique class decorated with an ultimate sortal stereotype.` The rules are listed under [Validation rules](#validation-rules). Fix the model in Papyrus, save, and run the validator again.
+  The validator prints `Validation passed`, or one line per problem followed by `Validation failed: N violations`. Each line names the rule, then the class, generalization or association in brackets, then what is wrong. Lines starting with `UML` come from UML's own well-formedness checks. For example: `EVL sortalMustSpecializeUltimateSortal [university::Student] Every class decorated with a subordinate sortal stereotype must specialize a unique class decorated with an ultimate sortal stereotype.` The rules are listed under [Validation rules](#validation-rules). Fix the model in Papyrus, save, and run the validator again.
 
 ### Explore the examples
 
@@ -111,7 +112,7 @@ mvn -q compile exec:java "-Dexec.args=validate examples/invalid.uml rules"
 
 `.mvn/jvm.config` silences the `sun.misc.Unsafe` warnings that Maven 3.9 prints on JDK 24 and later. It sets `--sun-misc-unsafe-memory-access=allow`. It also sets `-XX:+IgnoreUnrecognizedVMOptions`, so that JDKs older than 23, which do not know that option, still start.
 
-The valid example exits zero. The invalid example exits nonzero and reports 18 named findings: every rule fails at least once, and each class in it is named for what it breaks. The smoke script checks both the distributed XMI and an independently generated set of files. For a model path containing spaces, quote the argument inside `exec.args`, for example `'-Dexec.args=validate "my models/model.uml" rules'`.
+The valid example exits zero. The invalid example exits nonzero and reports 38 named findings: every rule fails at least once, and each class and association in it is named for what it breaks. The smoke script checks both the distributed XMI and an independently generated set of files. For a model path containing spaces, quote the argument inside `exec.args`, for example `'-Dexec.args=validate "my models/model.uml" rules'`.
 
 ## The profile
 
@@ -121,7 +122,7 @@ The valid example exits zero. The invalid example exits nonzero and reports 18 n
 
 | Tag | Type | Default |
 | --- | --- | --- |
-| `restrictedTo` | `OntologicalNature [1..*]`: FUNCTIONAL_COMPLEX, COLLECTIVE, QUANTITY, RELATOR, INTRINSIC_MODE, EXTRINSIC_MODE, QUALITY, EVENT, SITUATION, TYPE, ABSTRACT | none in UML; each ultimate sortal has a default nature, see below |
+| `restrictedTo` | `OntologicalNature [0..*]`: FUNCTIONAL_COMPLEX, COLLECTIVE, QUANTITY, RELATOR, INTRINSIC_MODE, EXTRINSIC_MODE, QUALITY, EVENT, SITUATION, TYPE, ABSTRACT | none in UML; each ultimate sortal has a default nature, see below |
 | `order` | `UnlimitedNatural [1]`, where `*` means orderless | 1 |
 | `isPowertype` | `Boolean [1]` | false |
 
@@ -154,6 +155,7 @@ The valid example exits zero. The invalid example exits nonzero and reports 18 n
 - The export repeats the base Class extension on several sub-stereotypes, and gives `addOnly` its own extension. Here only the roots extend a metaclass, and the sub-stereotypes inherit it.
 - Each ultimate sortal has a default nature: `kind` has FUNCTIONAL_COMPLEX, `collective` has COLLECTIVE, …, `type` has TYPE. This is declared as `kind.defaults=restrictedTo:FUNCTIONAL_COMPLEX` in the properties file. The export has no such defaults. UML would need `restrictedTo` redefined in each sub-stereotype, and Ecore, which Papyrus turns stereotypes into, supports neither that nor defaults for multi-valued tags. The builder therefore records each default as an annotation on its stereotype in `OntoUML.profile.uml`. Papyrus ignores these annotations; the validator reads them.
 - Subordinate sortals inherit natures. This is declared as `Sortal.inherits=restrictedTo:UltimateSortal`: a sortal left without natures takes those of the single class above it that is decorated with an ultimate sortal. The export has no such rule. It is recorded as an annotation, like the defaults.
+- `restrictedTo` is `[0..*]`, where the export has `[1..*]`. An empty `restrictedTo` is meaningful here, through the defaults and inheritance above. A `[1..*]` tag would also make Papyrus's own validation report every class left empty. The rule `restrictedToNotEmpty` still requires at least one nature once defaults and inheritance have been applied.
 - Not carried over: the stereotype `Natural`, which extends Element and is not used by anything else; the generalization sets between stereotypes, such as `{disjoint, complete}`, which are noted as comments in the properties file; and MagicDraw's own profiles and diagrams.
 
 ## Build the profile and samples
@@ -178,10 +180,12 @@ The validator loads the saved model, resolves cross-references, and requires the
 
 Validation also follows references to other model files that apply the same OntoUML profile or contain its stereotype applications, including references through intermediate models. Both OCL and EVL check those files, so findings may name elements in a referenced model. Profile definitions, UML metamodels, and libraries without OntoUML applications stay outside this scope. Defaults are filled across all selected model files before natures are inherited. Validation never saves any of them. `mvn test` covers cross-file inheritance, incompatible natures, referenced-model findings, transitive and cyclic references, and unchanged input files.
 
-It runs two rule files, using the rule names and messages of the export:
+It first runs UML2's own well-formedness checks, the ones Papyrus runs under **Validation → Validate model**, on every model element and stereotype application. Each error becomes a `UML wellFormedness` finding. These catch broken UML that the OntoUML rules take for granted, such as an association without ends. Warnings are left to Papyrus.
+
+It then runs two rule files, using the rule names and messages of the export:
 
 - `rules/ontouml.ocl` is a Complete OCL document over the profile's Ecore definition. It holds the rules that read only one class's tags: `nonTypeClassesHaveOrderOneAndPowertypeFalse`, `exclusiveTypeNatureImpliesHighOrderOrOrderless`, `mixedTypeNatureImpliesOrderless`, `mixedTypeNatureImpliesIsPowertypeFalse` and `typeOrderedAndRestrictedToType`. A `-- message <rule>: <text>` comment gives each rule's message. In Ecore, `order` is an integer, so `*` is written `-1`.
-- `rules/ontouml.evl` holds the rules that need several elements: `classesMustHaveExactlyOneStereotype`, `orderCompatibleSpecialization`, `restrictionCompatibleSpecialization`, `sortalMustSpecializeUltimateSortal`, `cantSpecializeMoreThanOneUltimateSortal`, `rigidSortalCantSpecializeAntiRigid`, `ultimateSortalCantSpecializeAnotherSortal`, `antiRigidSortalCannotSpecializeAbstractOrEvent`, `antiRigidNonSortalCannotSpecializeAbstractOrEvent` and the added `ultimateSortalRestrictedToItsNature`. The model is registered as `OntoUML`, and the rules reach UML generalizations through each stereotype application's `base_Class`. [Epsilon Validation Language reference](https://eclipse.dev/epsilon/doc/evl/)
+- `rules/ontouml.evl` holds the rules that need several elements: `classesMustHaveExactlyOneStereotype`, `orderCompatibleSpecialization`, `restrictionCompatibleSpecialization`, `sortalMustSpecializeUltimateSortal`, `cantSpecializeMoreThanOneUltimateSortal`, `rigidSortalCantSpecializeAntiRigid`, `ultimateSortalCantSpecializeAnotherSortal`, `antiRigidSortalCannotSpecializeAbstractOrEvent`, `antiRigidNonSortalCannotSpecializeAbstractOrEvent` and the added `ultimateSortalRestrictedToItsNature`. It also holds the association rules described below. The model is registered as `OntoUML`, and the rules reach UML generalizations through each stereotype application's `base_Class`. [Epsilon Validation Language reference](https://eclipse.dev/epsilon/doc/evl/)
 
 Where the rules depart from the export:
 
@@ -189,8 +193,31 @@ Where the rules depart from the export:
 - Before any rule runs, the validator fills each empty `restrictedTo`. An ultimate sortal gets its default nature. A subordinate sortal then gets the natures of the single ultimate sortal above it. This happens in memory only; the model file is not changed. All rules, OCL and EVL alike, therefore see the same natures. For example, a «role» `Student` and its «kind» `Person`, both left empty, are both checked as FUNCTIONAL_COMPLEX.
 - `ultimateSortalRestrictedToItsNature` is added. It requires an ultimate sortal to be restricted to exactly its stereotype's nature, as recorded in the profile. The export checks this only for «type», in `typeOrderedAndRestrictedToType`, so a «type» set to another nature is reported by both rules.
 - `exclusiveTypeNatureImpliesHighOrderOrOrderless` ignores classes whose `restrictedTo` is still empty. In the export, an empty `restrictedTo` satisfies "all natures are TYPE", so every class left empty would fail it.
-- `restrictedToNotEmpty` is added. It enforces the `[1..*]` multiplicity of `restrictedTo`, which Papyrus does not enforce when a stereotype is applied. Ultimate sortals always pass it, and subordinate sortals pass it whenever there is a single ultimate sortal above them.
+- `restrictedToNotEmpty` is added. It requires at least one nature, as the export's `[1..*]` multiplicity of `restrictedTo` did, but only after defaults and inheritance are applied. Ultimate sortals always pass it, and subordinate sortals pass it whenever there is a single ultimate sortal above them.
 - `cantSpecializeMoreThanOneUltimateSortal` has no message in the export, so it has one written here.
+
+### Association rules
+
+The export constrains no association stereotype. The rules below are a draft from the OntoUML 2 rules, still to be reviewed. They read the natures of the classes at the ends, after defaults and inheritance. Except for parthood, they do not depend on which end is which, since a UML association has no fixed source and target.
+
+| Rule | Applies to | Requires |
+| --- | --- | --- |
+| `binaryAssociationHasTwoEnds` | every stereotype under *OntoUMLBinaryAssociation* | exactly two ends, both typed |
+| `bringingAboutConnectsEventAndSituation` | `bringingAbout` | an EVENT at one end and a SITUATION at the other |
+| `triggeringConnectsSituationAndEvent` | `triggering` | a SITUATION at one end and an EVENT at the other |
+| `mediationInvolvesRelator` | `mediation` | a RELATOR at one end |
+| `characterizationInvolvesIntrinsicMoment` | `characterization` | an INTRINSIC_MODE or QUALITY at one end |
+| `externalDependenceInvolvesMode` | `externalDependence` | an INTRINSIC_MODE or EXTRINSIC_MODE at one end |
+| `creationInvolvesEvent`, `terminationInvolvesEvent`, `participationInvolvesEvent`, `manifestationInvolvesEvent` | `creation`, `termination`, `participation`, `manifestation` | an EVENT at one end |
+| `instantiationInvolvesType` | `instantiation` | a TYPE at one end |
+| `parthoodHasOneWhole` | every stereotype under *Parthood* | exactly one end with shared or composite aggregation, which marks the other end's class as the whole |
+| `componenthoodConnectsFunctionalComplexes` | `componenthood` | FUNCTIONAL_COMPLEX at both ends |
+| `subCollectionConnectsCollectives` | `subCollection` | COLLECTIVE at both ends |
+| `subQuantityConnectsQuantities` | `subQuantity` | QUANTITY at both ends |
+| `participationalConnectsEvents` | `participational` | EVENT at both ends |
+| `membershipWholeIsCollective` | `membership` | a COLLECTIVE as the whole |
+
+"An EVENT at one end" means that the class at that end is restricted to EVENT only. A class that may also be something else does not qualify. No rule yet covers `material`, `comparative`, `historicalDependence`, `presence`, `constitution` or `change`. The parthoods `temporal` and `structural` are covered only by `parthoodHasOneWhole`.
 
 Commit the declarative inputs, released profile, semantic models, and any diagram companions together when changing them. The `target/` directory is ignored.
 

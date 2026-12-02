@@ -7,7 +7,8 @@ demo=target/smoke
 # Every rule of the specification, plus the added restrictedToNotEmpty and
 # ultimateSortalRestrictedToItsNature, fails in invalid.uml: once each, except
 # sortalMustSpecializeUltimateSortal (Orphan and Hybrid) and restrictedToNotEmpty (Unspecified and
-# Orphan, which has no ultimate sortal to inherit natures from).
+# Orphan, which has no ultimate sortal to inherit natures from). Each association rule fails once,
+# and UML's own checks report three problems with the association that has no ends.
 rules=(
     classesMustHaveExactlyOneStereotype orderCompatibleSpecialization
     sortalMustSpecializeUltimateSortal restrictionCompatibleSpecialization
@@ -17,8 +18,15 @@ rules=(
     typeOrderedAndRestrictedToType antiRigidNonSortalCannotSpecializeAbstractOrEvent
     antiRigidSortalCannotSpecializeAbstractOrEvent cantSpecializeMoreThanOneUltimateSortal
     restrictedToNotEmpty ultimateSortalRestrictedToItsNature
+    binaryAssociationHasTwoEnds bringingAboutConnectsEventAndSituation
+    triggeringConnectsSituationAndEvent mediationInvolvesRelator
+    characterizationInvolvesIntrinsicMoment externalDependenceInvolvesMode creationInvolvesEvent
+    terminationInvolvesEvent participationInvolvesEvent manifestationInvolvesEvent
+    instantiationInvolvesType parthoodHasOneWhole componenthoodConnectsFunctionalComplexes
+    subCollectionConnectsCollectives subQuantityConnectsQuantities participationalConnectsEvents
+    membershipWholeIsCollective wellFormedness
 )
-expected=18
+expected=38
 
 "${maven[@]}" compile exec:java "-Dexec.args=generate profile/ontouml.properties $demo"
 
@@ -30,13 +38,13 @@ for directory in "$demo" examples; do
         exit 1
     fi
     for rule in "${rules[@]}"; do
-        if ! grep -Eq "^(OCL|EVL) $rule " "$report"; then
+        if ! grep -Eq "^(OCL|EVL|UML) $rule " "$report"; then
             echo "Missing finding for $rule in $directory/invalid.uml" >&2
             cat "$report" >&2
             exit 1
         fi
     done
-    if [[ "$(grep -Ec '^(OCL|EVL) ' "$report")" != "$expected" ]]; then
+    if [[ "$(grep -Ec '^(OCL|EVL|UML) ' "$report")" != "$expected" ]]; then
         echo "Expected $expected findings in $directory/invalid.uml" >&2
         cat "$report" >&2
         exit 1

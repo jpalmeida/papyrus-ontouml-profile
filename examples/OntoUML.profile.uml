@@ -21,7 +21,7 @@
         <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_OntoUML.eAnnotations0.OntoUML.OntoUMLClass.base_Class" name="base_Class" ordered="false" lowerBound="1">
           <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/5.0.0/UML#//Class"/>
         </eStructuralFeatures>
-        <eStructuralFeatures xmi:type="ecore:EAttribute" xmi:id="_OntoUML.eAnnotations0.OntoUML.OntoUMLClass.restrictedTo" name="restrictedTo" ordered="false" lowerBound="1" upperBound="-1" eType="_OntoUML.eAnnotations0.OntoUML.OntologicalNature"/>
+        <eStructuralFeatures xmi:type="ecore:EAttribute" xmi:id="_OntoUML.eAnnotations0.OntoUML.OntoUMLClass.restrictedTo" name="restrictedTo" ordered="false" upperBound="-1" eType="_OntoUML.eAnnotations0.OntoUML.OntologicalNature"/>
         <eStructuralFeatures xmi:type="ecore:EAttribute" xmi:id="_OntoUML.eAnnotations0.OntoUML.OntoUMLClass.order" name="order" ordered="false" lowerBound="1" defaultValueLiteral="1">
           <eType xmi:type="ecore:EDataType" href="http://www.eclipse.org/uml2/5.0.0/Types#//UnlimitedNatural"/>
         </eStructuralFeatures>
@@ -241,7 +241,7 @@
       <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Class"/>
     </ownedAttribute>
     <ownedAttribute xmi:id="_OntoUML.OntoUMLClass.restrictedTo" name="restrictedTo" type="_OntoUML.OntologicalNature">
-      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_OntoUML.OntoUMLClass.restrictedTo.lowerValue" value="1"/>
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_OntoUML.OntoUMLClass.restrictedTo.lowerValue"/>
       <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_OntoUML.OntoUMLClass.restrictedTo.upperValue" value="*"/>
     </ownedAttribute>
     <ownedAttribute xmi:id="_OntoUML.OntoUMLClass.order" name="order">

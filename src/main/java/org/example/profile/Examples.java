@@ -8,11 +8,13 @@ import org.eclipse.emf.ecore.EEnum;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.EStructuralFeature;
 import org.eclipse.uml2.uml.AggregationKind;
+import org.eclipse.uml2.uml.Association;
 import org.eclipse.uml2.uml.Class;
 import org.eclipse.uml2.uml.Element;
 import org.eclipse.uml2.uml.Model;
 import org.eclipse.uml2.uml.Profile;
 import org.eclipse.uml2.uml.UMLFactory;
+import org.eclipse.uml2.uml.UMLPackage;
 
 /** Writes the sample models: a valid one, and one that breaks every OntoUML rule in a known way. */
 final class Examples {
@@ -62,6 +64,15 @@ final class Examples {
 
         var degree = ontoClass("AcademicDegree", "type");
         tag(degree, "order", 2);
+
+        // Departments are components of a university: the aggregation marks University as the whole.
+        Class department = ontoClass("Department", "kind");
+        relation("UniversityDepartment", "componenthood", university, department, true);
+
+        Class graduation = ontoClass("Graduation", "event");
+        Class graduated = ontoClass("GraduateStatus", "situation");
+        relation("GraduationBringsAbout", "bringingAbout", graduation, graduated, false);
+        relation("GraduationParticipant", "participation", graduation, student, false);
     }
 
     /** Each block breaks the rule it is named after, and no other. */
@@ -82,7 +93,8 @@ final class Examples {
 
         // restrictionCompatibleSpecialization
         Class organization = ontoClass("Organization", "kind", FC);
-        ontoClass("Team", "subkind", "COLLECTIVE").createGeneralization(organization);
+        Class team = ontoClass("Team", "subkind", "COLLECTIVE");
+        team.createGeneralization(organization);
 
         // nonTypeClassesHaveOrderOneAndPowertypeFalse
         tag(ontoClass("Vehicle", "kind", FC), "order", 2);
@@ -124,6 +136,29 @@ final class Examples {
 
         // restrictedToNotEmpty: a non-sortal has no default nature
         ontoClass("Unspecified", "mixin");
+
+        // Association rules, one broken association each (Person and Animal are kinds, so
+        // functional complexes; Team is a collective; Meeting is an event).
+        // binaryAssociationHasTwoEnds, plus UML's own checks, for an association without ends
+        var endless = (Association) model.createPackagedElement("EndlessBringingAbout",
+                UMLPackage.Literals.ASSOCIATION);
+        endless.applyStereotype(profile.getOwnedStereotype("bringingAbout"));
+        relation("BringingAboutWithoutSituation", "bringingAbout", meeting, person, false);
+        relation("TriggeringWithoutSituation", "triggering", meeting, person, false);
+        relation("MediationWithoutRelator", "mediation", person, animal, false);
+        relation("CharacterizationWithoutMoment", "characterization", person, animal, false);
+        relation("ExternalDependenceWithoutMode", "externalDependence", person, animal, false);
+        relation("CreationWithoutEvent", "creation", person, animal, false);
+        relation("TerminationWithoutEvent", "termination", person, animal, false);
+        relation("ParticipationWithoutEvent", "participation", person, animal, false);
+        relation("ManifestationWithoutEvent", "manifestation", person, animal, false);
+        relation("InstantiationWithoutType", "instantiation", person, animal, false);
+        relation("ComponenthoodOfCollective", "componenthood", organization, team, true);
+        relation("SubCollectionOfPerson", "subCollection", team, person, true);
+        relation("SubQuantityOfAnimal", "subQuantity", person, animal, true);
+        relation("ParticipationalOfPerson", "participational", meeting, person, true);
+        relation("MembershipInPerson", "membership", person, animal, true);
+        relation("MembershipWithoutWhole", "membership", team, person, false);
     }
 
     private Class ontoClass(String name, String stereotype, String... natures) {
@@ -141,6 +176,24 @@ final class Examples {
     private static void tag(Element element, String name, Object value) {
         EObject application = element.getStereotypeApplications().get(0);
         application.eSet(application.eClass().getEStructuralFeature(name), value);
+    }
+
+    /**
+     * A stereotyped binary association between two classes. For a parthood, {@code whole} is the
+     * whole: the end typed by the part gets composite aggregation, which UML draws as a diamond at
+     * the whole.
+     */
+    private void relation(String name, String stereotype, Class whole, Class part, boolean parthood) {
+        var association = whole.createAssociation(true,
+                parthood ? AggregationKind.COMPOSITE_LITERAL : AggregationKind.NONE_LITERAL,
+                lowerFirst(part.getName()), 0, -1, part,
+                false, AggregationKind.NONE_LITERAL, lowerFirst(whole.getName()), 0, -1);
+        association.setName(name);
+        association.applyStereotype(profile.getOwnedStereotype(stereotype));
+    }
+
+    private static String lowerFirst(String name) {
+        return name.substring(0, 1).toLowerCase() + name.substring(1);
     }
 
     private void mediation(Class relator, String name, Class mediated, String role) {

@@ -10,12 +10,17 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 
+import org.eclipse.emf.common.util.Diagnostic;
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.EDataType;
 import org.eclipse.emf.ecore.EEnum;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.EPackage;
+import org.eclipse.emf.ecore.EStructuralFeature;
+import org.eclipse.emf.ecore.EValidator;
 import org.eclipse.emf.ecore.impl.EPackageRegistryImpl;
 import org.eclipse.emf.ecore.resource.Resource;
+import org.eclipse.emf.ecore.util.Diagnostician;
 import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.eclipse.epsilon.emc.emf.InMemoryEmfModel;
 import org.eclipse.epsilon.evl.EvlModule;
@@ -23,6 +28,7 @@ import org.eclipse.ocl.OCLInput;
 import org.eclipse.ocl.ecore.Constraint;
 import org.eclipse.ocl.ecore.EcoreEnvironmentFactory;
 import org.eclipse.ocl.ecore.OCL;
+import org.eclipse.uml2.uml.Association;
 import org.eclipse.uml2.uml.Classifier;
 import org.eclipse.uml2.uml.Generalization;
 import org.eclipse.uml2.uml.Model;
@@ -53,6 +59,7 @@ final class Validation {
         models.forEach(Validation::applyTagInheritance);
         String base = PROFILE.toLowerCase();
         var findings = new ArrayList<String>();
+        checkUml(models, findings);
         for (Resource modelResource : models) {
             checkOcl(modelResource, profile, rules.resolve(base + ".ocl"), findings);
         }
@@ -184,6 +191,49 @@ final class Validation {
         return lineage;
     }
 
+    /**
+     * Runs UML2's own well-formedness checks, the ones Papyrus runs under Validation → Validate
+     * model, on every model element and stereotype application, and reports their errors. These
+     * catch broken UML that the OntoUML rules take for granted, such as an association without
+     * ends. Warnings are left to Papyrus.
+     */
+    private static void checkUml(List<Resource> resources, List<String> findings) {
+        Map<Object, Object> context = new HashMap<>();
+        context.put(EValidator.SubstitutionLabelProvider.class, new EValidator.SubstitutionLabelProvider() {
+            @Override
+            public String getObjectLabel(EObject object) {
+                return label(object);
+            }
+
+            @Override
+            public String getFeatureLabel(EStructuralFeature feature) {
+                return feature.getName();
+            }
+
+            @Override
+            public String getValueLabel(EDataType type, Object value) {
+                return EcoreUtil.convertToString(type, value);
+            }
+        });
+        for (Resource resource : resources) {
+            for (EObject root : resource.getContents()) {
+                collectErrors(Diagnostician.INSTANCE.validate(root, context), findings);
+            }
+        }
+    }
+
+    private static void collectErrors(Diagnostic diagnostic, List<String> findings) {
+        if (diagnostic.getChildren().isEmpty()) {
+            if (diagnostic.getSeverity() == Diagnostic.ERROR) {
+                Object subject = diagnostic.getData().isEmpty() ? null : diagnostic.getData().get(0);
+                String where = subject instanceof EObject element ? label(element) : "model";
+                findings.add("UML wellFormedness [" + where + "] " + diagnostic.getMessage());
+            }
+            return;
+        }
+        diagnostic.getChildren().forEach(child -> collectErrors(child, findings));
+    }
+
     /** Evaluates every invariant of a Complete OCL document against the stereotype applications. */
     private static void checkOcl(Resource resource, Profile profile, Path rule,
             List<String> findings) throws Exception {
@@ -255,16 +305,23 @@ final class Validation {
             return generalization.getSpecific().getQualifiedName()
                     + " -> " + generalization.getGeneral().getQualifiedName();
         }
-        if (object instanceof NamedElement element && element.getQualifiedName() != null) {
-            return element.getQualifiedName();
-        }
-        for (var reference : object.eClass().getEAllReferences()) {
-            if (reference.getName().startsWith("base_")
-                    && object.eGet(reference) instanceof NamedElement element
-                    && element.getQualifiedName() != null) {
+        if (object instanceof NamedElement element) {
+            if (element.getQualifiedName() != null) {
                 return element.getQualifiedName();
             }
+            // Unnamed, as associations often are: name it by its owner and what it connects.
+            String owner = element.getNamespace() != null && element.getNamespace().getQualifiedName() != null
+                    ? element.getNamespace().getQualifiedName() + "::" : "";
+            String kind = element.eClass().getName();
+            if (element instanceof Association association && !association.getEndTypes().isEmpty()) {
+                return owner + "(" + kind + " " + String.join(" - ", association.getEndTypes().stream()
+                        .map(type -> type.getName() == null ? "?" : type.getName()).toList()) + ")";
+            }
+            return owner + "(unnamed " + kind + ")";
         }
-        return object.eResource().getURIFragment(object);
+        if (UMLUtil.getBaseElement(object) != null) {
+            return label(UMLUtil.getBaseElement(object));
+        }
+        return object.eResource() == null ? String.valueOf(object) : object.eResource().getURIFragment(object);
     }
 }

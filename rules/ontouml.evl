@@ -134,3 +134,189 @@ operation Any defaultNatures() : Set {
 operation Any ultimateSortalAncestors() : Collection {
     return self.base_Class.allParents().select(p | p.hasStereotype(OntoUML!UltimateSortal));
 }
+
+// =============================================================================================
+// Association rules. Not in the export, which constrains no association stereotype: a draft from
+// the OntoUML 2 rules, to be reviewed. They read the natures of the classes at the ends (after
+// defaults and inheritance). Except for parthood, where the aggregation marks the whole, they do
+// not depend on the order of the ends, since a UML association has no fixed source and target.
+// Not constrained yet: material, comparative, historicalDependence, presence, constitution,
+// change, and the parthoods temporal and structural beyond parthoodHasOneWhole.
+// =============================================================================================
+
+context OntoUML!OntoUMLBinaryAssociation {
+    constraint binaryAssociationHasTwoEnds {
+        check: self.hasTwoEnds()
+        message: "An association decorated with «" + self.eClass().name
+            + "» must connect exactly two classes; it has "
+            + self.base_Association.memberEnd.select(e | e.type.isDefined()).size() + " typed end(s)."
+    }
+}
+
+context OntoUML!bringingAbout {
+    guard: self.hasTwoEnds()
+    constraint bringingAboutConnectsEventAndSituation {
+        check: self.connects(Set{"EVENT"}, Set{"SITUATION"})
+        message: "A «bringingAbout» association must connect an event to the situation it brings about."
+    }
+}
+
+context OntoUML!triggering {
+    guard: self.hasTwoEnds()
+    constraint triggeringConnectsSituationAndEvent {
+        check: self.connects(Set{"SITUATION"}, Set{"EVENT"})
+        message: "A «triggering» association must connect a situation to the event it triggers."
+    }
+}
+
+context OntoUML!mediation {
+    guard: self.hasTwoEnds()
+    constraint mediationInvolvesRelator {
+        check: self.involves(Set{"RELATOR"})
+        message: "A «mediation» association must connect a relator to what it mediates."
+    }
+}
+
+context OntoUML!characterization {
+    guard: self.hasTwoEnds()
+    constraint characterizationInvolvesIntrinsicMoment {
+        check: self.involves(Set{"INTRINSIC_MODE", "QUALITY"})
+        message: "A «characterization» association must connect an intrinsic mode or quality to its bearer."
+    }
+}
+
+context OntoUML!externalDependence {
+    guard: self.hasTwoEnds()
+    constraint externalDependenceInvolvesMode {
+        check: self.involves(Set{"INTRINSIC_MODE", "EXTRINSIC_MODE"})
+        message: "An «externalDependence» association must connect a mode to the individual it externally depends on."
+    }
+}
+
+context OntoUML!creation {
+    guard: self.hasTwoEnds()
+    constraint creationInvolvesEvent {
+        check: self.involves(Set{"EVENT"})
+        message: "A «creation» association must connect an event to what it creates."
+    }
+}
+
+context OntoUML!termination {
+    guard: self.hasTwoEnds()
+    constraint terminationInvolvesEvent {
+        check: self.involves(Set{"EVENT"})
+        message: "A «termination» association must connect an event to what it terminates."
+    }
+}
+
+context OntoUML!participation {
+    guard: self.hasTwoEnds()
+    constraint participationInvolvesEvent {
+        check: self.involves(Set{"EVENT"})
+        message: "A «participation» association must connect an event to a participant in it."
+    }
+}
+
+context OntoUML!manifestation {
+    guard: self.hasTwoEnds()
+    constraint manifestationInvolvesEvent {
+        check: self.involves(Set{"EVENT"})
+        message: "A «manifestation» association must connect an event to what it manifests."
+    }
+}
+
+context OntoUML!instantiation {
+    guard: self.hasTwoEnds()
+    constraint instantiationInvolvesType {
+        check: self.involves(Set{"TYPE"})
+        message: "An «instantiation» association must connect a type to its instances."
+    }
+}
+
+context OntoUML!Parthood {
+    guard: self.hasTwoEnds()
+    constraint parthoodHasOneWhole {
+        check: self.partEnds().size() == 1
+        message: "An association decorated with «" + self.eClass().name
+            + "» must show which class is the whole: exactly one end must have shared or composite aggregation."
+    }
+}
+
+context OntoUML!componenthood {
+    guard: self.hasTwoEnds()
+    constraint componenthoodConnectsFunctionalComplexes {
+        check: self.connects(Set{"FUNCTIONAL_COMPLEX"}, Set{"FUNCTIONAL_COMPLEX"})
+        message: "A «componenthood» association must connect two functional complexes."
+    }
+}
+
+context OntoUML!subCollection {
+    guard: self.hasTwoEnds()
+    constraint subCollectionConnectsCollectives {
+        check: self.connects(Set{"COLLECTIVE"}, Set{"COLLECTIVE"})
+        message: "A «subCollection» association must connect two collectives."
+    }
+}
+
+context OntoUML!subQuantity {
+    guard: self.hasTwoEnds()
+    constraint subQuantityConnectsQuantities {
+        check: self.connects(Set{"QUANTITY"}, Set{"QUANTITY"})
+        message: "A «subQuantity» association must connect two quantities."
+    }
+}
+
+context OntoUML!participational {
+    guard: self.hasTwoEnds()
+    constraint participationalConnectsEvents {
+        check: self.connects(Set{"EVENT"}, Set{"EVENT"})
+        message: "A «participational» association must connect two events."
+    }
+}
+
+context OntoUML!membership {
+    guard: self.hasTwoEnds() and self.partEnds().size() == 1
+    constraint membershipWholeIsCollective {
+        check: self.wholeNatures().within(Set{"COLLECTIVE"})
+        message: "In a «membership» association, the whole must be a collective."
+    }
+}
+
+// Both ends of a stereotyped association are typed, and there are exactly two of them.
+operation Any hasTwoEnds() : Boolean {
+    var ends = self.base_Association.memberEnd;
+    return ends.size() == 2 and ends.forAll(e | e.type.isDefined());
+}
+
+// The nature names of the class at each end, in end order.
+operation Any endNatures() : Collection {
+    return self.base_Association.memberEnd.collect(e | e.type.natures());
+}
+
+// A set of nature names is non-empty and contained in the allowed natures.
+operation Any within(allowed : Set) : Boolean {
+    return self.notEmpty() and allowed.includesAll(self);
+}
+
+// One end has only natures from a, the other only natures from b, in either order.
+operation Any connects(a : Set, b : Set) : Boolean {
+    var natures = self.endNatures();
+    return (natures.at(0).within(a) and natures.at(1).within(b))
+        or (natures.at(0).within(b) and natures.at(1).within(a));
+}
+
+// At least one end has only natures from the allowed set.
+operation Any involves(allowed : Set) : Boolean {
+    return self.endNatures().exists(n | n.within(allowed));
+}
+
+// The ends with shared or composite aggregation: in UML, such an end is typed by the part, and
+// the class at the other end is the whole.
+operation Any partEnds() : Collection {
+    return self.base_Association.memberEnd.select(e | e.aggregation.toString() <> "none");
+}
+
+operation Any wholeNatures() : Set {
+    var part = self.partEnds().first();
+    return self.base_Association.memberEnd.excluding(part).first().type.natures();
+}
