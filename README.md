@@ -5,6 +5,7 @@ Produce OntoUML models in [Eclipse Papyrus](https://eclipse.dev/papyrus/) and ch
 - **The OntoUML profile**, `examples/OntoUML.profile.uml`. It holds every class, relation and property stereotype of the specification with their tags (`restrictedTo`, `order`, `isPowertype`), ready to apply to a Papyrus model.
 - **A validator** that you run from a terminal on a saved model. It reports broken UML and every breach of the constraints in chapters 10 to 13 of the OntoUML specification (2026-12-02), one line per problem, naming the rule and the element.
 - **Two sample models**: a small university model that passes, and a model in which every rule fails at least once.
+- **The specification's examples, drawn in Papyrus**: each example figure of chapters 10 to 13 as a model with its class diagram, rendered by Papyrus itself; see [docs/EXAMPLES.md](docs/EXAMPLES.md).
 - **A record of how the specification is implemented**, item by item; see [How the profile implements the specification](#how-the-profile-implements-the-specification).
 
 It is meant for modelers who know OntoUML. No Papyrus experience is needed: the walkthrough below starts from installing it. The project's own code is under the MIT license; see [Licenses and third-party notices](#licenses-and-third-party-notices).
@@ -113,6 +114,8 @@ Save with **File → Save**. Then check the model in two ways:
 ### Explore the examples
 
 To look at the sample models, choose **File → Open Projects from File System** and select this repository's `examples` folder. It holds the profile and two models: `valid.uml`, a small university model, and `invalid.uml`, where every rule fails at least once and most elements are named after the rule they break. The samples have no diagrams. To draw one, select a `.uml` file in Project Explorer and choose **New → Papyrus Model**. In **Init Papyrus Diagram**, use the UML architecture context and keep the suggested filename. Then add a **Class Diagram** from the model root's **New Diagram** menu and drag classes from **Model Explorer** onto it. Work on a copy if you want to keep the samples unchanged.
+
+The `examples/spec` folder holds one model per example figure of the specification, each with its class diagram. Open its `.di` file in Papyrus to see the diagram. [docs/EXAMPLES.md](docs/EXAMPLES.md) shows all the diagrams, with the result of validating each model.
 
 ### Share a model
 

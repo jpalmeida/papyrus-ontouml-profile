@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<notation:Diagram xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:notation="http://www.eclipse.org/gmf/runtime/1.0.3/notation" xmlns:style="http://www.eclipse.org/papyrus/infra/gmfdiag/style" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmi:id="_ygqZ8O6bEfG7pYHvOOKXUQ" type="PapyrusUMLClassDiagram" name="mediation" measurementUnit="Pixel">
+  <children xmi:type="notation:Shape" xmi:id="_ygv5gO6bEfG7pYHvOOKXUQ" type="Class_Shape">
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygv5gu6bEfG7pYHvOOKXUQ" type="Class_NameLabel"/>
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygv5g-6bEfG7pYHvOOKXUQ" type="Class_FloatingNameLabel">
+      <layoutConstraint xmi:type="notation:Location" xmi:id="_ygv5hO6bEfG7pYHvOOKXUQ" y="15"/>
+    </children>
+    <children xmi:type="notation:BasicCompartment" xmi:id="_ygv5he6bEfG7pYHvOOKXUQ" visible="false" type="Class_AttributeCompartment">
+      <styles xmi:type="notation:TitleStyle" xmi:id="_ygv5hu6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:SortingStyle" xmi:id="_ygv5h-6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:FilteringStyle" xmi:id="_ygv5iO6bEfG7pYHvOOKXUQ"/>
+      <layoutConstraint xmi:type="notation:Bounds" xmi:id="_ygv5ie6bEfG7pYHvOOKXUQ"/>
+    </children>
+    <children xmi:type="notation:BasicCompartment" xmi:id="_ygv5iu6bEfG7pYHvOOKXUQ" visible="false" type="Class_OperationCompartment">
+      <styles xmi:type="notation:TitleStyle" xmi:id="_ygv5i-6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:SortingStyle" xmi:id="_ygv5jO6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:FilteringStyle" xmi:id="_ygv5je6bEfG7pYHvOOKXUQ"/>
+      <layoutConstraint xmi:type="notation:Bounds" xmi:id="_ygv5ju6bEfG7pYHvOOKXUQ"/>
+    </children>
+    <children xmi:type="notation:BasicCompartment" xmi:id="_ygv5j-6bEfG7pYHvOOKXUQ" visible="false" type="Class_NestedClassifierCompartment">
+      <styles xmi:type="notation:TitleStyle" xmi:id="_ygv5kO6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:SortingStyle" xmi:id="_ygv5ke6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:FilteringStyle" xmi:id="_ygv5ku6bEfG7pYHvOOKXUQ"/>
+      <layoutConstraint xmi:type="notation:Bounds" xmi:id="_ygv5k-6bEfG7pYHvOOKXUQ"/>
+    </children>
+    <element xmi:type="uml:Class" href="mediation.uml#_mediation.Person"/>
+    <layoutConstraint xmi:type="notation:Bounds" xmi:id="_ygwgkO6bEfG7pYHvOOKXUQ" x="158" y="32" width="90" height="44"/>
+  </children>
+  <children xmi:type="notation:Shape" xmi:id="_ygwgke6bEfG7pYHvOOKXUQ" type="Class_Shape">
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwgk-6bEfG7pYHvOOKXUQ" type="Class_NameLabel"/>
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwglO6bEfG7pYHvOOKXUQ" type="Class_FloatingNameLabel">
+      <layoutConstraint xmi:type="notation:Location" xmi:id="_ygwgle6bEfG7pYHvOOKXUQ" y="15"/>
+    </children>
+    <children xmi:type="notation:BasicCompartment" xmi:id="_ygwglu6bEfG7pYHvOOKXUQ" visible="false" type="Class_AttributeCompartment">
+      <styles xmi:type="notation:TitleStyle" xmi:id="_ygwgl-6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:SortingStyle" xmi:id="_ygwgmO6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:FilteringStyle" xmi:id="_ygwgme6bEfG7pYHvOOKXUQ"/>
+      <layoutConstraint xmi:type="notation:Bounds" xmi:id="_ygwgmu6bEfG7pYHvOOKXUQ"/>
+    </children>
+    <children xmi:type="notation:BasicCompartment" xmi:id="_ygwgm-6bEfG7pYHvOOKXUQ" visible="false" type="Class_OperationCompartment">
+      <styles xmi:type="notation:TitleStyle" xmi:id="_ygwgnO6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:SortingStyle" xmi:id="_ygwgne6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:FilteringStyle" xmi:id="_ygwgnu6bEfG7pYHvOOKXUQ"/>
+      <layoutConstraint xmi:type="notation:Bounds" xmi:id="_ygwgn-6bEfG7pYHvOOKXUQ"/>
+    </children>
+    <children xmi:type="notation:BasicCompartment" xmi:id="_ygwgoO6bEfG7pYHvOOKXUQ" visible="false" type="Class_NestedClassifierCompartment">
+      <styles xmi:type="notation:TitleStyle" xmi:id="_ygwgoe6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:SortingStyle" xmi:id="_ygwgou6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:FilteringStyle" xmi:id="_ygwgo-6bEfG7pYHvOOKXUQ"/>
+      <layoutConstraint xmi:type="notation:Bounds" xmi:id="_ygwgpO6bEfG7pYHvOOKXUQ"/>
+    </children>
+    <element xmi:type="uml:Class" href="mediation.uml#_mediation.Organization"/>
+    <layoutConstraint xmi:type="notation:Bounds" xmi:id="_ygwgpe6bEfG7pYHvOOKXUQ" x="485" y="32" width="130" height="44"/>
+  </children>
+  <children xmi:type="notation:Shape" xmi:id="_ygwgpu6bEfG7pYHvOOKXUQ" type="Class_Shape">
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwgqO6bEfG7pYHvOOKXUQ" type="Class_NameLabel"/>
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwgqe6bEfG7pYHvOOKXUQ" type="Class_FloatingNameLabel">
+      <layoutConstraint xmi:type="notation:Location" xmi:id="_ygwgqu6bEfG7pYHvOOKXUQ" y="15"/>
+    </children>
+    <children xmi:type="notation:BasicCompartment" xmi:id="_ygwgq-6bEfG7pYHvOOKXUQ" visible="false" type="Class_AttributeCompartment">
+      <styles xmi:type="notation:TitleStyle" xmi:id="_ygwgrO6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:SortingStyle" xmi:id="_ygwgre6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:FilteringStyle" xmi:id="_ygwgru6bEfG7pYHvOOKXUQ"/>
+      <layoutConstraint xmi:type="notation:Bounds" xmi:id="_ygwgr-6bEfG7pYHvOOKXUQ"/>
+    </children>
+    <children xmi:type="notation:BasicCompartment" xmi:id="_ygwgsO6bEfG7pYHvOOKXUQ" visible="false" type="Class_OperationCompartment">
+      <styles xmi:type="notation:TitleStyle" xmi:id="_ygwgse6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:SortingStyle" xmi:id="_ygwgsu6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:FilteringStyle" xmi:id="_ygwgs-6bEfG7pYHvOOKXUQ"/>
+      <layoutConstraint xmi:type="notation:Bounds" xmi:id="_ygwgtO6bEfG7pYHvOOKXUQ"/>
+    </children>
+    <children xmi:type="notation:BasicCompartment" xmi:id="_ygwgte6bEfG7pYHvOOKXUQ" visible="false" type="Class_NestedClassifierCompartment">
+      <styles xmi:type="notation:TitleStyle" xmi:id="_ygwgtu6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:SortingStyle" xmi:id="_ygwgt-6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:FilteringStyle" xmi:id="_ygwguO6bEfG7pYHvOOKXUQ"/>
+      <layoutConstraint xmi:type="notation:Bounds" xmi:id="_ygwgue6bEfG7pYHvOOKXUQ"/>
+    </children>
+    <element xmi:type="uml:Class" href="mediation.uml#_mediation.Spouse"/>
+    <layoutConstraint xmi:type="notation:Bounds" xmi:id="_ygwguu6bEfG7pYHvOOKXUQ" x="59" y="158" width="90" height="44"/>
+  </children>
+  <children xmi:type="notation:Shape" xmi:id="_ygwgu-6bEfG7pYHvOOKXUQ" type="Class_Shape">
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwgve6bEfG7pYHvOOKXUQ" type="Class_NameLabel"/>
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwgvu6bEfG7pYHvOOKXUQ" type="Class_FloatingNameLabel">
+      <layoutConstraint xmi:type="notation:Location" xmi:id="_ygwgv-6bEfG7pYHvOOKXUQ" y="15"/>
+    </children>
+    <children xmi:type="notation:BasicCompartment" xmi:id="_ygwgwO6bEfG7pYHvOOKXUQ" visible="false" type="Class_AttributeCompartment">
+      <styles xmi:type="notation:TitleStyle" xmi:id="_ygwgwe6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:SortingStyle" xmi:id="_ygwgwu6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:FilteringStyle" xmi:id="_ygwgw-6bEfG7pYHvOOKXUQ"/>
+      <layoutConstraint xmi:type="notation:Bounds" xmi:id="_ygwgxO6bEfG7pYHvOOKXUQ"/>
+    </children>
+    <children xmi:type="notation:BasicCompartment" xmi:id="_ygwgxe6bEfG7pYHvOOKXUQ" visible="false" type="Class_OperationCompartment">
+      <styles xmi:type="notation:TitleStyle" xmi:id="_ygwgxu6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:SortingStyle" xmi:id="_ygwgx-6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:FilteringStyle" xmi:id="_ygwgyO6bEfG7pYHvOOKXUQ"/>
+      <layoutConstraint xmi:type="notation:Bounds" xmi:id="_ygwgye6bEfG7pYHvOOKXUQ"/>
+    </children>
+    <children xmi:type="notation:BasicCompartment" xmi:id="_ygwgyu6bEfG7pYHvOOKXUQ" visible="false" type="Class_NestedClassifierCompartment">
+      <styles xmi:type="notation:TitleStyle" xmi:id="_ygwgy-6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:SortingStyle" xmi:id="_ygwgzO6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:FilteringStyle" xmi:id="_ygwgze6bEfG7pYHvOOKXUQ"/>
+      <layoutConstraint xmi:type="notation:Bounds" xmi:id="_ygwgzu6bEfG7pYHvOOKXUQ"/>
+    </children>
+    <element xmi:type="uml:Class" href="mediation.uml#_mediation.Employee"/>
+    <layoutConstraint xmi:type="notation:Bounds" xmi:id="_ygwgz-6bEfG7pYHvOOKXUQ" x="272" y="158" width="110" height="44"/>
+  </children>
+  <children xmi:type="notation:Shape" xmi:id="_ygwg0O6bEfG7pYHvOOKXUQ" type="Class_Shape">
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwg0u6bEfG7pYHvOOKXUQ" type="Class_NameLabel"/>
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwg0-6bEfG7pYHvOOKXUQ" type="Class_FloatingNameLabel">
+      <layoutConstraint xmi:type="notation:Location" xmi:id="_ygwg1O6bEfG7pYHvOOKXUQ" y="15"/>
+    </children>
+    <children xmi:type="notation:BasicCompartment" xmi:id="_ygwg1e6bEfG7pYHvOOKXUQ" visible="false" type="Class_AttributeCompartment">
+      <styles xmi:type="notation:TitleStyle" xmi:id="_ygwg1u6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:SortingStyle" xmi:id="_ygwg1-6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:FilteringStyle" xmi:id="_ygwg2O6bEfG7pYHvOOKXUQ"/>
+      <layoutConstraint xmi:type="notation:Bounds" xmi:id="_ygwg2e6bEfG7pYHvOOKXUQ"/>
+    </children>
+    <children xmi:type="notation:BasicCompartment" xmi:id="_ygwg2u6bEfG7pYHvOOKXUQ" visible="false" type="Class_OperationCompartment">
+      <styles xmi:type="notation:TitleStyle" xmi:id="_ygwg2-6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:SortingStyle" xmi:id="_ygwg3O6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:FilteringStyle" xmi:id="_ygwg3e6bEfG7pYHvOOKXUQ"/>
+      <layoutConstraint xmi:type="notation:Bounds" xmi:id="_ygwg3u6bEfG7pYHvOOKXUQ"/>
+    </children>
+    <children xmi:type="notation:BasicCompartment" xmi:id="_ygwg3-6bEfG7pYHvOOKXUQ" visible="false" type="Class_NestedClassifierCompartment">
+      <styles xmi:type="notation:TitleStyle" xmi:id="_ygwg4O6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:SortingStyle" xmi:id="_ygwg4e6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:FilteringStyle" xmi:id="_ygwg4u6bEfG7pYHvOOKXUQ"/>
+      <layoutConstraint xmi:type="notation:Bounds" xmi:id="_ygwg4-6bEfG7pYHvOOKXUQ"/>
+    </children>
+    <element xmi:type="uml:Class" href="mediation.uml#_mediation.Employer"/>
+    <layoutConstraint xmi:type="notation:Bounds" xmi:id="_ygwg5O6bEfG7pYHvOOKXUQ" x="495" y="158" width="110" height="44"/>
+  </children>
+  <children xmi:type="notation:Shape" xmi:id="_ygwg5e6bEfG7pYHvOOKXUQ" type="Class_Shape">
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwg5-6bEfG7pYHvOOKXUQ" type="Class_NameLabel"/>
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwg6O6bEfG7pYHvOOKXUQ" type="Class_FloatingNameLabel">
+      <layoutConstraint xmi:type="notation:Location" xmi:id="_ygwg6e6bEfG7pYHvOOKXUQ" y="15"/>
+    </children>
+    <children xmi:type="notation:BasicCompartment" xmi:id="_ygwg6u6bEfG7pYHvOOKXUQ" visible="false" type="Class_AttributeCompartment">
+      <styles xmi:type="notation:TitleStyle" xmi:id="_ygwg6-6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:SortingStyle" xmi:id="_ygwg7O6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:FilteringStyle" xmi:id="_ygwg7e6bEfG7pYHvOOKXUQ"/>
+      <layoutConstraint xmi:type="notation:Bounds" xmi:id="_ygwg7u6bEfG7pYHvOOKXUQ"/>
+    </children>
+    <children xmi:type="notation:BasicCompartment" xmi:id="_ygwg7-6bEfG7pYHvOOKXUQ" visible="false" type="Class_OperationCompartment">
+      <styles xmi:type="notation:TitleStyle" xmi:id="_ygwg8O6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:SortingStyle" xmi:id="_ygwg8e6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:FilteringStyle" xmi:id="_ygwg8u6bEfG7pYHvOOKXUQ"/>
+      <layoutConstraint xmi:type="notation:Bounds" xmi:id="_ygwg8-6bEfG7pYHvOOKXUQ"/>
+    </children>
+    <children xmi:type="notation:BasicCompartment" xmi:id="_ygwg9O6bEfG7pYHvOOKXUQ" visible="false" type="Class_NestedClassifierCompartment">
+      <styles xmi:type="notation:TitleStyle" xmi:id="_ygwg9e6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:SortingStyle" xmi:id="_ygwg9u6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:FilteringStyle" xmi:id="_ygwg9-6bEfG7pYHvOOKXUQ"/>
+      <layoutConstraint xmi:type="notation:Bounds" xmi:id="_ygwg-O6bEfG7pYHvOOKXUQ"/>
+    </children>
+    <element xmi:type="uml:Class" href="mediation.uml#_mediation.Marriage"/>
+    <layoutConstraint xmi:type="notation:Bounds" xmi:id="_ygwg-e6bEfG7pYHvOOKXUQ" x="49" y="284" width="110" height="44"/>
+  </children>
+  <children xmi:type="notation:Shape" xmi:id="_ygwg-u6bEfG7pYHvOOKXUQ" type="Class_Shape">
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwg_O6bEfG7pYHvOOKXUQ" type="Class_NameLabel"/>
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwg_e6bEfG7pYHvOOKXUQ" type="Class_FloatingNameLabel">
+      <layoutConstraint xmi:type="notation:Location" xmi:id="_ygwg_u6bEfG7pYHvOOKXUQ" y="15"/>
+    </children>
+    <children xmi:type="notation:BasicCompartment" xmi:id="_ygwg_-6bEfG7pYHvOOKXUQ" visible="false" type="Class_AttributeCompartment">
+      <styles xmi:type="notation:TitleStyle" xmi:id="_ygwhAO6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:SortingStyle" xmi:id="_ygwhAe6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:FilteringStyle" xmi:id="_ygwhAu6bEfG7pYHvOOKXUQ"/>
+      <layoutConstraint xmi:type="notation:Bounds" xmi:id="_ygwhA-6bEfG7pYHvOOKXUQ"/>
+    </children>
+    <children xmi:type="notation:BasicCompartment" xmi:id="_ygwhBO6bEfG7pYHvOOKXUQ" visible="false" type="Class_OperationCompartment">
+      <styles xmi:type="notation:TitleStyle" xmi:id="_ygwhBe6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:SortingStyle" xmi:id="_ygwhBu6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:FilteringStyle" xmi:id="_ygwhB-6bEfG7pYHvOOKXUQ"/>
+      <layoutConstraint xmi:type="notation:Bounds" xmi:id="_ygwhCO6bEfG7pYHvOOKXUQ"/>
+    </children>
+    <children xmi:type="notation:BasicCompartment" xmi:id="_ygwhCe6bEfG7pYHvOOKXUQ" visible="false" type="Class_NestedClassifierCompartment">
+      <styles xmi:type="notation:TitleStyle" xmi:id="_ygwhCu6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:SortingStyle" xmi:id="_ygwhC-6bEfG7pYHvOOKXUQ"/>
+      <styles xmi:type="notation:FilteringStyle" xmi:id="_ygwhDO6bEfG7pYHvOOKXUQ"/>
+      <layoutConstraint xmi:type="notation:Bounds" xmi:id="_ygwhDe6bEfG7pYHvOOKXUQ"/>
+    </children>
+    <element xmi:type="uml:Class" href="mediation.uml#_mediation.Employment"/>
+    <layoutConstraint xmi:type="notation:Bounds" xmi:id="_ygwhDu6bEfG7pYHvOOKXUQ" x="267" y="284" width="120" height="44"/>
+  </children>
+  <styles xmi:type="notation:StringValueStyle" xmi:id="_ygqZ8e6bEfG7pYHvOOKXUQ" name="diagram_compatibility_version" stringValue="1.4.0"/>
+  <styles xmi:type="notation:DiagramStyle" xmi:id="_ygqZ8u6bEfG7pYHvOOKXUQ"/>
+  <styles xmi:type="style:PapyrusDiagramStyle" xmi:id="_ygqZ8-6bEfG7pYHvOOKXUQ" diagramKindId="org.eclipse.papyrus.uml.diagram.class">
+    <owner xmi:type="uml:Model" href="mediation.uml#_mediation"/>
+  </styles>
+  <element xmi:type="uml:Model" href="mediation.uml#_mediation"/>
+  <edges xmi:type="notation:Connector" xmi:id="_ygwhD-6bEfG7pYHvOOKXUQ" type="Generalization_Edge" source="_ygwgpu6bEfG7pYHvOOKXUQ" target="_ygv5gO6bEfG7pYHvOOKXUQ" routing="Tree">
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwhEu6bEfG7pYHvOOKXUQ" type="Generalization_StereotypeLabel">
+      <layoutConstraint xmi:type="notation:Location" xmi:id="_ygwhE-6bEfG7pYHvOOKXUQ" y="40"/>
+    </children>
+    <styles xmi:type="notation:FontStyle" xmi:id="_ygwhEO6bEfG7pYHvOOKXUQ"/>
+    <element xmi:type="uml:Generalization" href="mediation.uml#_mediation.Spouse.generalization0"/>
+    <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_ygwhEe6bEfG7pYHvOOKXUQ" points="[0, 0, 0, 0]$[0, 0, 0, 0]"/>
+  </edges>
+  <edges xmi:type="notation:Connector" xmi:id="_ygwhFO6bEfG7pYHvOOKXUQ" type="Generalization_Edge" source="_ygwgu-6bEfG7pYHvOOKXUQ" target="_ygv5gO6bEfG7pYHvOOKXUQ" routing="Tree">
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwhF-6bEfG7pYHvOOKXUQ" type="Generalization_StereotypeLabel">
+      <layoutConstraint xmi:type="notation:Location" xmi:id="_ygwhGO6bEfG7pYHvOOKXUQ" y="40"/>
+    </children>
+    <styles xmi:type="notation:FontStyle" xmi:id="_ygwhFe6bEfG7pYHvOOKXUQ"/>
+    <element xmi:type="uml:Generalization" href="mediation.uml#_mediation.Employee.generalization0"/>
+    <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_ygwhFu6bEfG7pYHvOOKXUQ" points="[0, 0, 0, 0]$[0, 0, 0, 0]"/>
+  </edges>
+  <edges xmi:type="notation:Connector" xmi:id="_ygwhGe6bEfG7pYHvOOKXUQ" type="Generalization_Edge" source="_ygwg0O6bEfG7pYHvOOKXUQ" target="_ygwgke6bEfG7pYHvOOKXUQ" routing="Tree">
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwhHO6bEfG7pYHvOOKXUQ" type="Generalization_StereotypeLabel">
+      <layoutConstraint xmi:type="notation:Location" xmi:id="_ygwhHe6bEfG7pYHvOOKXUQ" y="40"/>
+    </children>
+    <styles xmi:type="notation:FontStyle" xmi:id="_ygwhGu6bEfG7pYHvOOKXUQ"/>
+    <element xmi:type="uml:Generalization" href="mediation.uml#_mediation.Employer.generalization0"/>
+    <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_ygwhG-6bEfG7pYHvOOKXUQ" points="[0, 0, 0, 0]$[0, 0, 0, 0]"/>
+  </edges>
+  <edges xmi:type="notation:Connector" xmi:id="_ygwhHu6bEfG7pYHvOOKXUQ" type="Association_Edge" source="_ygwgpu6bEfG7pYHvOOKXUQ" target="_ygwg5e6bEfG7pYHvOOKXUQ">
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwhIe6bEfG7pYHvOOKXUQ" type="Association_StereotypeLabel">
+      <layoutConstraint xmi:type="notation:Location" xmi:id="_ygwhIu6bEfG7pYHvOOKXUQ" y="-20"/>
+    </children>
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwhI-6bEfG7pYHvOOKXUQ" visible="false" type="Association_NameLabel">
+      <layoutConstraint xmi:type="notation:Location" xmi:id="_ygwhJO6bEfG7pYHvOOKXUQ" y="20"/>
+    </children>
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwhJe6bEfG7pYHvOOKXUQ" visible="false" type="Association_TargetRoleLabel">
+      <layoutConstraint xmi:type="notation:Location" xmi:id="_ygwhJu6bEfG7pYHvOOKXUQ" y="-20"/>
+    </children>
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwhJ-6bEfG7pYHvOOKXUQ" visible="false" type="Association_SourceRoleLabel">
+      <layoutConstraint xmi:type="notation:Location" xmi:id="_ygwhKO6bEfG7pYHvOOKXUQ" y="20"/>
+    </children>
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwhKe6bEfG7pYHvOOKXUQ" type="Association_SourceMultiplicityLabel">
+      <layoutConstraint xmi:type="notation:Location" xmi:id="_ygwhKu6bEfG7pYHvOOKXUQ" y="20"/>
+    </children>
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwhK-6bEfG7pYHvOOKXUQ" type="Association_TargetMultiplicityLabel">
+      <layoutConstraint xmi:type="notation:Location" xmi:id="_ygwhLO6bEfG7pYHvOOKXUQ" y="-20"/>
+    </children>
+    <styles xmi:type="notation:FontStyle" xmi:id="_ygwhH-6bEfG7pYHvOOKXUQ"/>
+    <element xmi:type="uml:Association" href="mediation.uml#_mediation.packagedElement7"/>
+    <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_ygwhIO6bEfG7pYHvOOKXUQ" points="[0, 0, 0, 0]$[0, 0, 0, 0]"/>
+  </edges>
+  <edges xmi:type="notation:Connector" xmi:id="_ygwhLe6bEfG7pYHvOOKXUQ" type="Association_Edge" source="_ygwgu-6bEfG7pYHvOOKXUQ" target="_ygwg-u6bEfG7pYHvOOKXUQ">
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwhMO6bEfG7pYHvOOKXUQ" type="Association_StereotypeLabel">
+      <layoutConstraint xmi:type="notation:Location" xmi:id="_ygwhMe6bEfG7pYHvOOKXUQ" y="-20"/>
+    </children>
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwhMu6bEfG7pYHvOOKXUQ" visible="false" type="Association_NameLabel">
+      <layoutConstraint xmi:type="notation:Location" xmi:id="_ygwhM-6bEfG7pYHvOOKXUQ" y="20"/>
+    </children>
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwhNO6bEfG7pYHvOOKXUQ" visible="false" type="Association_TargetRoleLabel">
+      <layoutConstraint xmi:type="notation:Location" xmi:id="_ygwhNe6bEfG7pYHvOOKXUQ" y="-20"/>
+    </children>
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwhNu6bEfG7pYHvOOKXUQ" visible="false" type="Association_SourceRoleLabel">
+      <layoutConstraint xmi:type="notation:Location" xmi:id="_ygwhN-6bEfG7pYHvOOKXUQ" y="20"/>
+    </children>
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwhOO6bEfG7pYHvOOKXUQ" type="Association_SourceMultiplicityLabel">
+      <layoutConstraint xmi:type="notation:Location" xmi:id="_ygwhOe6bEfG7pYHvOOKXUQ" y="20"/>
+    </children>
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwhOu6bEfG7pYHvOOKXUQ" type="Association_TargetMultiplicityLabel">
+      <layoutConstraint xmi:type="notation:Location" xmi:id="_ygwhO-6bEfG7pYHvOOKXUQ" y="-20"/>
+    </children>
+    <styles xmi:type="notation:FontStyle" xmi:id="_ygwhLu6bEfG7pYHvOOKXUQ"/>
+    <element xmi:type="uml:Association" href="mediation.uml#_mediation.packagedElement8"/>
+    <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_ygwhL-6bEfG7pYHvOOKXUQ" points="[0, 0, 0, 0]$[0, 0, 0, 0]"/>
+  </edges>
+  <edges xmi:type="notation:Connector" xmi:id="_ygwhPO6bEfG7pYHvOOKXUQ" type="Association_Edge" source="_ygwg0O6bEfG7pYHvOOKXUQ" target="_ygwg-u6bEfG7pYHvOOKXUQ">
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwhP-6bEfG7pYHvOOKXUQ" type="Association_StereotypeLabel">
+      <layoutConstraint xmi:type="notation:Location" xmi:id="_ygwhQO6bEfG7pYHvOOKXUQ" y="-20"/>
+    </children>
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwhQe6bEfG7pYHvOOKXUQ" visible="false" type="Association_NameLabel">
+      <layoutConstraint xmi:type="notation:Location" xmi:id="_ygwhQu6bEfG7pYHvOOKXUQ" y="20"/>
+    </children>
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwhQ-6bEfG7pYHvOOKXUQ" visible="false" type="Association_TargetRoleLabel">
+      <layoutConstraint xmi:type="notation:Location" xmi:id="_ygwhRO6bEfG7pYHvOOKXUQ" y="-20"/>
+    </children>
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwhRe6bEfG7pYHvOOKXUQ" visible="false" type="Association_SourceRoleLabel">
+      <layoutConstraint xmi:type="notation:Location" xmi:id="_ygwhRu6bEfG7pYHvOOKXUQ" y="20"/>
+    </children>
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwhR-6bEfG7pYHvOOKXUQ" type="Association_SourceMultiplicityLabel">
+      <layoutConstraint xmi:type="notation:Location" xmi:id="_ygwhSO6bEfG7pYHvOOKXUQ" y="20"/>
+    </children>
+    <children xmi:type="notation:DecorationNode" xmi:id="_ygwhSe6bEfG7pYHvOOKXUQ" type="Association_TargetMultiplicityLabel">
+      <layoutConstraint xmi:type="notation:Location" xmi:id="_ygwhSu6bEfG7pYHvOOKXUQ" y="-20"/>
+    </children>
+    <styles xmi:type="notation:FontStyle" xmi:id="_ygwhPe6bEfG7pYHvOOKXUQ"/>
+    <element xmi:type="uml:Association" href="mediation.uml#_mediation.packagedElement9"/>
+    <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_ygwhPu6bEfG7pYHvOOKXUQ" points="[0, 0, 0, 0]$[0, 0, 0, 0]"/>
+  </edges>
+</notation:Diagram>

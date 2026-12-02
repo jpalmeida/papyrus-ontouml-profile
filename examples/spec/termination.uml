@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:OntoUML="https://example.org/uml/profiles/ontouml/1" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xsi:schemaLocation="https://example.org/uml/profiles/ontouml/1 ../OntoUML.profile.uml#_OntoUML.eAnnotations0.OntoUML">
+  <uml:Model xmi:id="_termination" name="termination">
+    <packagedElement xmi:type="uml:Class" xmi:id="_termination.Legislation_Repeal" name="Legislation Repeal"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_termination.Piece_of_Legislation" name="Piece of Legislation"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_termination.Repealed_Piece_of_Legislation" name="Repealed Piece of Legislation">
+      <generalization xmi:id="_termination.Repealed_Piece_of_Legislation.generalization0" general="_termination.Piece_of_Legislation"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_termination.Divorce" name="Divorce"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_termination.Marriage" name="Marriage"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_termination.Death" name="Death"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_termination.Person" name="Person"/>
+    <packagedElement xmi:type="uml:Association" xmi:id="_termination.packagedElement7" memberEnd="_termination.packagedElement7.ownedEnd0 _termination.packagedElement7.ownedEnd1">
+      <name xsi:nil="true"/>
+      <ownedEnd xmi:id="_termination.packagedElement7.ownedEnd0" type="_termination.Piece_of_Legislation" association="_termination.packagedElement7">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_termination.packagedElement7.ownedEnd0.lowerValue" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_termination.packagedElement7.ownedEnd0.upperValue" value="1"/>
+      </ownedEnd>
+      <ownedEnd xmi:id="_termination.packagedElement7.ownedEnd1" type="_termination.Legislation_Repeal" association="_termination.packagedElement7">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_termination.packagedElement7.ownedEnd1.lowerValue" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_termination.packagedElement7.ownedEnd1.upperValue" value="1"/>
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_termination.packagedElement8" memberEnd="_termination.packagedElement8.ownedEnd0 _termination.packagedElement8.ownedEnd1">
+      <name xsi:nil="true"/>
+      <ownedEnd xmi:id="_termination.packagedElement8.ownedEnd0" type="_termination.Marriage" association="_termination.packagedElement8">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_termination.packagedElement8.ownedEnd0.lowerValue" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_termination.packagedElement8.ownedEnd0.upperValue" value="1"/>
+      </ownedEnd>
+      <ownedEnd xmi:id="_termination.packagedElement8.ownedEnd1" type="_termination.Divorce" association="_termination.packagedElement8">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_termination.packagedElement8.ownedEnd1.lowerValue" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_termination.packagedElement8.ownedEnd1.upperValue" value="1"/>
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_termination.packagedElement9" memberEnd="_termination.packagedElement9.ownedEnd0 _termination.packagedElement9.ownedEnd1">
+      <name xsi:nil="true"/>
+      <ownedEnd xmi:id="_termination.packagedElement9.ownedEnd0" type="_termination.Person" association="_termination.packagedElement9">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_termination.packagedElement9.ownedEnd0.lowerValue" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_termination.packagedElement9.ownedEnd0.upperValue" value="1"/>
+      </ownedEnd>
+      <ownedEnd xmi:id="_termination.packagedElement9.ownedEnd1" type="_termination.Death" association="_termination.packagedElement9">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_termination.packagedElement9.ownedEnd1.lowerValue" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_termination.packagedElement9.ownedEnd1.upperValue" value="1"/>
+      </ownedEnd>
+    </packagedElement>
+    <profileApplication xmi:id="_termination.profileApplication0">
+      <eAnnotations xmi:id="_termination.profileApplication0.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="../OntoUML.profile.uml#_OntoUML.eAnnotations0.OntoUML"/>
+      </eAnnotations>
+      <appliedProfile href="../OntoUML.profile.uml#_OntoUML"/>
+    </profileApplication>
+  </uml:Model>
+  <OntoUML:event xmi:id="_termination.Legislation_Repeal.event" base_Class="_termination.Legislation_Repeal"/>
+  <OntoUML:kind xmi:id="_termination.Piece_of_Legislation.kind" base_Class="_termination.Piece_of_Legislation"/>
+  <OntoUML:phase xmi:id="_termination.Repealed_Piece_of_Legislation.phase" base_Class="_termination.Repealed_Piece_of_Legislation"/>
+  <OntoUML:event xmi:id="_termination.Divorce.event" base_Class="_termination.Divorce"/>
+  <OntoUML:relator xmi:id="_termination.Marriage.relator" base_Class="_termination.Marriage"/>
+  <OntoUML:event xmi:id="_termination.Death.event" base_Class="_termination.Death"/>
+  <OntoUML:kind xmi:id="_termination.Person.kind" base_Class="_termination.Person"/>
+  <OntoUML:termination xmi:id="_termination.packagedElement7.termination" base_Association="_termination.packagedElement7"/>
+  <OntoUML:termination xmi:id="_termination.packagedElement8.termination" base_Association="_termination.packagedElement8"/>
+  <OntoUML:termination xmi:id="_termination.packagedElement9.termination" base_Association="_termination.packagedElement9"/>
+</xmi:XMI>

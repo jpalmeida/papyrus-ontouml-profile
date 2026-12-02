@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:OntoUML="https://example.org/uml/profiles/ontouml/1" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xsi:schemaLocation="https://example.org/uml/profiles/ontouml/1 ../OntoUML.profile.uml#_OntoUML.eAnnotations0.OntoUML">
+  <uml:Model xmi:id="_roleMixin" name="roleMixin">
+    <packagedElement xmi:type="uml:Class" xmi:id="_roleMixin.Insured_Item" name="Insured Item" isAbstract="true"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_roleMixin.Insurance_Contract" name="Insurance Contract"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_roleMixin.Car" name="Car"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_roleMixin.House" name="House"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_roleMixin.Insured_Car" name="Insured Car">
+      <generalization xmi:id="_roleMixin.Insured_Car.generalization0" general="_roleMixin.Insured_Item"/>
+      <generalization xmi:id="_roleMixin.Insured_Car.generalization1" general="_roleMixin.Car"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_roleMixin.Insured_House" name="Insured House">
+      <generalization xmi:id="_roleMixin.Insured_House.generalization0" general="_roleMixin.Insured_Item"/>
+      <generalization xmi:id="_roleMixin.Insured_House.generalization1" general="_roleMixin.House"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_roleMixin.packagedElement6" memberEnd="_roleMixin.packagedElement6.ownedEnd0 _roleMixin.packagedElement6.ownedEnd1">
+      <name xsi:nil="true"/>
+      <ownedEnd xmi:id="_roleMixin.packagedElement6.ownedEnd0" type="_roleMixin.Insurance_Contract" association="_roleMixin.packagedElement6">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_roleMixin.packagedElement6.ownedEnd0.lowerValue" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_roleMixin.packagedElement6.ownedEnd0.upperValue" value="1"/>
+      </ownedEnd>
+      <ownedEnd xmi:id="_roleMixin.packagedElement6.ownedEnd1" type="_roleMixin.Insured_Item" association="_roleMixin.packagedElement6">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_roleMixin.packagedElement6.ownedEnd1.lowerValue" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_roleMixin.packagedElement6.ownedEnd1.upperValue" value="*"/>
+      </ownedEnd>
+    </packagedElement>
+    <profileApplication xmi:id="_roleMixin.profileApplication0">
+      <eAnnotations xmi:id="_roleMixin.profileApplication0.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="../OntoUML.profile.uml#_OntoUML.eAnnotations0.OntoUML"/>
+      </eAnnotations>
+      <appliedProfile href="../OntoUML.profile.uml#_OntoUML"/>
+    </profileApplication>
+  </uml:Model>
+  <OntoUML:roleMixin xmi:id="_roleMixin.Insured_Item.roleMixin" base_Class="_roleMixin.Insured_Item">
+    <restrictedTo>FUNCTIONAL_COMPLEX</restrictedTo>
+  </OntoUML:roleMixin>
+  <OntoUML:relator xmi:id="_roleMixin.Insurance_Contract.relator" base_Class="_roleMixin.Insurance_Contract"/>
+  <OntoUML:kind xmi:id="_roleMixin.Car.kind" base_Class="_roleMixin.Car"/>
+  <OntoUML:kind xmi:id="_roleMixin.House.kind" base_Class="_roleMixin.House"/>
+  <OntoUML:role xmi:id="_roleMixin.Insured_Car.role" base_Class="_roleMixin.Insured_Car"/>
+  <OntoUML:role xmi:id="_roleMixin.Insured_House.role" base_Class="_roleMixin.Insured_House"/>
+  <OntoUML:mediation xmi:id="_roleMixin.packagedElement6.mediation" base_Association="_roleMixin.packagedElement6"/>
+</xmi:XMI>

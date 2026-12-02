@@ -1,0 +1,488 @@
+# The example diagrams of the OntoUML specification (2026-12-02), chapters 10 to 13, transcribed
+# from its figures. `SpecFigures` turns each figure into an OntoUML model, <id>.uml, and the
+# Papyrus renderer (tools/papyrus-render) draws its class diagram at the positions given here.
+#
+#   figure <id> <section> <title>
+#   class <name> <stereotype> [abstract] [order=N|*] [isPowertype=true] [restrictedTo=A,B] [tags] @ <x> <y>
+#   datatype <name> @ <x> <y>
+#   gen <specific> <general>
+#   set <name> <disjoint|overlapping> <complete|incomplete> [powertype=<class>] <general> : <specific>...
+#   assoc <stereotype|-> [name=<name>] <A> [multiplicity] [role=<role>] <link> [multiplicity] [role=<role>] <B>
+#   dependency <association name> <class>
+#
+# A multiplicity belongs to the end next to it, that is the end typed by the class beside it.
+# `tags` shows the class's tag values in the diagram. The figures omit the natures of non-sortals,
+# which the rules require; they are given here as the figures' examples imply.
+#
+# Links: -- plain; <>-- shared aggregation, <*>-- composite, with the whole on the side of the
+# diamond; a trailing > makes the end at B navigable. Quote names that contain spaces.
+
+figure kind 10 «kind»
+class Car kind @ 20 10
+class Organization kind @ 133 10
+class Person kind @ 246 10
+
+figure collective 10 «collective»
+class "Deck of Cards" collective @ 20 10
+class Card kind @ 216 10
+assoc - "Deck of Cards" 0..* <>--> 2..* Card
+
+figure quantity 10 «quantity»
+class "Amount of Water" quantity @ 20 10
+class "Lump of Clay" quantity @ 148 10
+class "Pile of Sand" quantity @ 260 10
+
+figure relator 10 «relator»
+class Employer role @ 20 10
+class Employment relator @ 219 10
+class Employee role @ 441 10
+assoc mediation Employer 1 -- 1..* Employment
+assoc mediation Employment 1..* -- 1 Employee
+
+figure intrinsicMode 10 «intrinsicMode»
+class Person kind @ 20 10
+class Courage intrinsicMode @ 268 10
+assoc characterization Person 1 -- 0..1 Courage
+
+figure extrinsicMode 10 «extrinsicMode»
+class Person kind @ 20 10
+class Love extrinsicMode @ 298 10
+assoc characterization Person 1 -- 0..* Love
+assoc externalDependence Person 1 -- 0..* Love
+
+figure quality 10 «quality»
+class "Physical Object" category restrictedTo=FUNCTIONAL_COMPLEX @ 20 10
+class Weight quality @ 276 10
+assoc characterization "Physical Object" 1 -- 1 Weight
+
+figure subkind 10 «subkind»
+class Organization kind @ 20 10
+class "Nonprofit Organization" subkind @ 20 115
+class Choir collective @ 183 10
+class "Chamber Choir" subkind @ 183 115
+class Wine quantity @ 346 10
+class "Teroldego Wine" subkind @ 346 115
+class Contract relator @ 509 10
+class "Insurance Contract" subkind @ 509 115
+class Ability intrinsicMode @ 690 10
+class "Cognitive Ability" subkind @ 690 115
+gen "Nonprofit Organization" Organization
+gen "Chamber Choir" Choir
+gen "Teroldego Wine" Wine
+gen "Insurance Contract" Contract
+gen "Cognitive Ability" Ability
+
+figure role 10 «role»
+class Person kind @ 20 10
+class Employee role @ 20 115
+class Employment relator @ 223 115
+gen Employee Person
+assoc mediation Employee 1 -- 1..* Employment
+
+figure phase 10 «phase»
+class Person kind @ 136 10
+class Child phase @ 20 130
+class Teenager phase @ 136 130
+class Adult phase @ 252 130
+set person-by-age disjoint complete Person : Child Teenager Adult
+class Contract relator @ 499 10
+class "Draft Contract" phase @ 368 130
+class "Active Contract" phase @ 499 130
+class "Expired Contract" phase @ 640 130
+set contract-by-status disjoint complete Contract : "Draft Contract" "Active Contract" "Expired Contract"
+
+figure category 10 «category»
+class "Physical Object" category abstract restrictedTo=FUNCTIONAL_COMPLEX @ 121 10
+class Person kind @ 20 115
+class Car kind @ 121 115
+class Building kind @ 223 115
+gen Person "Physical Object"
+gen Car "Physical Object"
+gen Building "Physical Object"
+class "Legal Relationship" category abstract restrictedTo=RELATOR @ 446 10
+class Marriage relator @ 343 115
+class Employment relator @ 446 115
+class Contract relator @ 549 115
+gen Marriage "Legal Relationship"
+gen Employment "Legal Relationship"
+gen Contract "Legal Relationship"
+
+figure roleMixin 10 «roleMixin»
+class "Insured Item" roleMixin abstract restrictedTo=FUNCTIONAL_COMPLEX @ 170 10
+class "Insurance Contract" relator @ 430 10
+class Car kind @ 20 90
+class House kind @ 340 90
+class "Insured Car" role @ 114 170
+class "Insured House" role @ 250 170
+gen "Insured Car" "Insured Item"
+gen "Insured House" "Insured Item"
+gen "Insured Car" Car
+gen "Insured House" House
+assoc mediation "Insured Item" 1..* -- 1 "Insurance Contract"
+
+figure phaseMixin 10 «phaseMixin»
+class Animal category abstract restrictedTo=FUNCTIONAL_COMPLEX @ 88 10
+class "Living Animal" phaseMixin abstract restrictedTo=FUNCTIONAL_COMPLEX @ 20 130
+class "Deceased Animal" phaseMixin abstract restrictedTo=FUNCTIONAL_COMPLEX @ 150 130
+set animal-by-life-status disjoint complete Animal : "Living Animal" "Deceased Animal"
+class Device category abstract restrictedTo=FUNCTIONAL_COMPLEX @ 380 10
+class "Functional Device" phaseMixin abstract restrictedTo=FUNCTIONAL_COMPLEX @ 300 130
+class "Broken Device" phaseMixin abstract restrictedTo=FUNCTIONAL_COMPLEX @ 450 130
+set device-by-operational-status disjoint complete Device : "Functional Device" "Broken Device"
+
+figure mixin 10 «mixin»
+class "Musical Artist" mixin abstract restrictedTo=FUNCTIONAL_COMPLEX,COLLECTIVE @ 88 10
+class Person kind @ 253 32
+class Band collective @ 20 115
+class Musician role @ 166 115
+gen Band "Musical Artist"
+gen Musician "Musical Artist"
+gen Musician Person
+
+figure material 10 «material»
+class Person kind @ 73 10
+class Lessor role @ 20 95
+class Tenant role @ 133 95
+class Property category restrictedTo=FUNCTIONAL_COMPLEX @ 382 95
+class "Rental Agreement" relator @ 246 185
+gen Lessor Person
+gen Tenant Person
+assoc material name=rents Tenant 0..* -- 1..* Property
+dependency rents "Rental Agreement"
+assoc mediation Lessor 1 -- 1..* "Rental Agreement"
+assoc mediation Tenant 1 -- 1..* "Rental Agreement"
+assoc mediation Property 1 -- 0..* "Rental Agreement"
+
+figure characterization 10 «characterization»
+class Agent category abstract restrictedTo=FUNCTIONAL_COMPLEX @ 238 10
+class Commitment extrinsicMode @ 495 10
+class Weight quality @ 20 127
+class Person kind @ 238 127
+class Headache intrinsicMode @ 501 127
+gen Person Agent
+assoc characterization Agent 1 -- 0..* Commitment
+assoc externalDependence Agent 1..* -- 0..* Commitment
+assoc characterization Weight 1 -- 1 Person
+assoc characterization Person 1 -- 0..* Headache
+
+figure mediation 10 «mediation»
+class Person kind @ 95 10
+class Organization kind @ 321 10
+class Spouse role @ 20 115
+class Employee role @ 170 115
+class Employer role @ 321 115
+class Marriage relator @ 20 220
+class Employment relator @ 170 220
+gen Spouse Person
+gen Employee Person
+gen Employer Organization
+assoc mediation Spouse 2 -- 1 Marriage
+assoc mediation Employee 1 -- 1 Employment
+assoc mediation Employer 1 -- 1 Employment
+
+figure externalDependence 10 «externalDependence»
+class Love extrinsicMode @ 20 10
+class Person kind @ 320 10
+assoc characterization name=inheresIn Love 0..* -- 1 Person
+assoc externalDependence name=isDirectedTo Love 0..* -- 1 Person
+
+figure comparative 10 «comparative»
+class Building kind @ 20 60
+class Height quality @ 300 60
+assoc comparative name=tallerThan Building 0..* -- 0..* Building
+dependency tallerThan Height
+assoc characterization Building 1 -- 1 Height
+
+figure componenthood 10 «componenthood»
+class Car kind @ 20 10
+class Engine kind @ 20 130
+class "Circulatory System" kind @ 166 10
+class Heart kind @ 166 130
+class Computer kind @ 343 10
+class Keyboard kind @ 343 130
+class Organization kind @ 489 10
+class Department kind @ 489 130
+assoc componenthood Car 1 <>-- 1 Engine
+assoc componenthood "Circulatory System" 1 <>-- 1 Heart
+assoc componenthood Computer 1 <>-- 1 Keyboard
+assoc componenthood Organization 1 <>-- 2..* Department
+
+figure membership 10 «membership»
+class Forest collective @ 20 10
+class Tree kind @ 20 130
+class "Deck of Cards" collective @ 167 10
+class Card kind @ 167 130
+class Pack collective @ 314 10
+class Lion kind @ 314 130
+assoc membership Forest 1 <>-- 2..* Tree
+assoc membership "Deck of Cards" 1 <>-- 2..* Card
+assoc membership Pack 1 <>-- 2..* Lion
+
+figure subCollection 10 «subCollection»
+class "Group of Visitors" collective @ 150 10
+class "English-Speaking Segment" collective @ 31 130
+class "Dutch-Speaking Segment" collective @ 222 130
+class "Black Forest" collective @ 489 10
+class "Northern Part of the Black Forest" collective @ 434 130
+class "Children of John" collective @ 718 10
+class "Underage Children of John" collective @ 690 130
+assoc subCollection "Group of Visitors" 1 <>-- 0..1 "English-Speaking Segment"
+assoc subCollection "Group of Visitors" 1 <>-- 0..1 "Dutch-Speaking Segment"
+assoc subCollection "Black Forest" 1 <>-- 0..1 "Northern Part of the Black Forest"
+assoc subCollection "Children of John" 1 <>-- 0..1 "Underage Children of John"
+
+figure subQuantity 10 «subQuantity»
+class "Wine Portion" quantity @ 20 10
+class "Water Portion" quantity @ 20 130
+class "Concrete Batch" quantity @ 224 10
+class "Cement Portion" quantity @ 166 130
+class "Sand Portion" quantity @ 292 130
+assoc subQuantity "Wine Portion" 0..1 <>-- 1 "Water Portion"
+assoc subQuantity "Concrete Batch" 0..1 <>-- 1 "Cement Portion"
+assoc subQuantity "Concrete Batch" 0..1 <>-- 1 "Sand Portion"
+
+figure constitution 10 «constitution»
+class Statue kind @ 20 10
+class "Lump of Clay" quantity @ 20 130
+class Band kind @ 166 10
+class "Group of Musicians" collective @ 166 130
+class Voting event @ 345 10
+class "Raising One's Hand" event @ 345 130
+assoc constitution Statue 1 -- 1..* "Lump of Clay"
+assoc constitution Band 1 -- 1..* "Group of Musicians"
+assoc constitution Voting 1 -- 1..* "Raising One's Hand"
+
+figure event 11 «event»
+class "Soccer Match" event @ 20 10
+class "Act of Composition" event @ 136 10
+class "Presidential Election" event @ 284 10
+class Birth event @ 440 10
+class Death event @ 556 10
+
+figure historicalRole 11 «historicalRole»
+class Person kind @ 20 10
+class Code kind @ 157 10
+class Composer historicalRole @ 20 115
+class "Tested Code" historicalRole @ 157 115
+class "Act of Composition" event @ 20 220
+class "Test Execution" event @ 157 220
+gen Composer Person
+gen "Tested Code" Code
+assoc participation Composer 1..* -- 1..* "Act of Composition"
+assoc participation "Tested Code" 1..* -- 1..* "Test Execution"
+
+figure historicalRoleMixin 11 «historicalRoleMixin»
+class "Natural Disaster" event @ 20 10
+class "Disaster Casualty" historicalRoleMixin abstract restrictedTo=FUNCTIONAL_COMPLEX @ 195 10
+class Person kind @ 330 115
+class Building kind @ 490 115
+class Vehicle kind @ 650 115
+class "Harmed Person" historicalRole @ 238 220
+class "Harmed Building" historicalRole @ 400 220
+class "Harmed Vehicle" historicalRole @ 560 220
+gen "Harmed Person" "Disaster Casualty"
+gen "Harmed Building" "Disaster Casualty"
+gen "Harmed Vehicle" "Disaster Casualty"
+gen "Harmed Person" Person
+gen "Harmed Building" Building
+gen "Harmed Vehicle" Vehicle
+assoc participation "Natural Disaster" 1..* -- 1..* "Disaster Casualty"
+
+figure historicalDependence 11 «historicalDependence»
+class Place kind @ 20 70
+class Person kind @ 267 70
+class Artifact kind @ 514 70
+class Kick event @ 20 210
+class Goal event @ 267 210
+class Conception event @ 514 210
+class Birth event @ 761 210
+assoc historicalDependence name=bornIn Place 1 -- 0..* Person
+assoc historicalDependence name=descendsFrom Person 0..* -- 0..* Person
+assoc historicalDependence name=createdBy Person 1..* -- 0..* Artifact
+assoc historicalDependence name=causedBy Kick 1 -- 0..1 Goal
+assoc historicalDependence name=causedBy Conception 1 -- 1 Birth
+
+figure participation 11 «participation»
+class Person kind @ 194 10
+class Assassination event @ 398 10
+class Composer historicalRole @ 20 115
+class "Soccer Player" historicalRole @ 190 115
+class Referee historicalRole @ 348 115
+class "Act of Composition" event @ 20 220
+class "Soccer Match" event @ 274 220
+gen Composer Person
+gen "Soccer Player" Person
+gen Referee Person
+assoc participation Person 1..* -- 0..* Assassination
+assoc participation Composer 1..* -- 1..* "Act of Composition"
+assoc participation "Soccer Player" 1..* -- 1..* "Soccer Match"
+assoc participation Referee 1 -- 1..* "Soccer Match"
+
+figure creation 11 «creation»
+class "Music Composition" event @ 20 10
+class Song kind @ 20 130
+class Birth event @ 198 10
+class Person kind @ 198 130
+class Writing event @ 345 10
+class Book kind @ 345 130
+assoc creation "Music Composition" 1 -- 1 Song
+assoc creation Birth 1 -- 1 Person
+assoc creation Writing 1 -- 1 Book
+
+figure termination 11 «termination»
+class "Legislation Repeal" event @ 20 10
+class "Piece of Legislation" kind @ 20 130
+class "Repealed Piece of Legislation" phase @ 20 250
+class Divorce event @ 228 10
+class Marriage relator @ 228 130
+class Death event @ 374 10
+class Person kind @ 374 130
+gen "Repealed Piece of Legislation" "Piece of Legislation"
+assoc termination "Legislation Repeal" 1 -- 1 "Piece of Legislation"
+assoc termination Divorce 1 -- 1 Marriage
+assoc termination Death 1 -- 1 Person
+
+figure manifestation 11 «manifestation»
+class "Electrical Conductivity" intrinsicMode @ 20 10
+class "Current Flow" event @ 20 130
+class Fragility intrinsicMode @ 217 10
+class Breaking event @ 217 130
+class Skill intrinsicMode @ 370 10
+class Performance event @ 370 130
+assoc manifestation "Electrical Conductivity" 1..* -- 0..* "Current Flow"
+assoc manifestation Fragility 1..* -- 0..* Breaking
+assoc manifestation Skill 1..* -- 0..* Performance
+
+figure change 11 «change»
+class Person kind @ 30 10
+class Employee role @ 30 115
+class "Senior Employee" phase @ 30 220
+class Promotion event @ 175 220
+class Car kind @ 297 115
+class Repainting event @ 297 220
+gen Employee Person
+gen "Senior Employee" Employee
+assoc change Employee 1 -- 0..* Promotion
+assoc change Car 1 -- 0..* Repainting
+
+figure structural 11 «structural»
+class "Soccer Championship" event @ 20 10
+class "Soccer Match" event @ 20 130
+class Goal event @ 20 250
+class "Testing Process" event @ 283 10
+class "Test Execution" event @ 283 130
+assoc structural "Soccer Championship" 1 <>-- 1..* "Soccer Match"
+assoc structural "Soccer Match" 1 <>-- 0..* Goal
+assoc structural "Testing Process" 1 <>-- 1..* "Test Execution"
+
+figure temporal 11 «temporal»
+class "Soccer Match" event @ 20 10
+class "First Half" event @ 20 130
+class Conference event @ 166 10
+class "Morning Session" event @ 166 130
+class Meeting event @ 330 10
+class "Afternoon Segment" event @ 330 130
+assoc temporal "Soccer Match" 1 <>-- 1 "First Half"
+assoc temporal Conference 1 <>-- 1 "Morning Session"
+assoc temporal Meeting 1 <>-- 1 "Afternoon Segment"
+
+figure participational 11 «participational»
+class "Soccer Match" event @ 20 10
+class "Player Participation" event @ 20 130
+class "Act of Composition" event @ 200 10
+class "Composer Participation" event @ 200 130
+class Meeting event @ 402 10
+class "John's Participation" event @ 402 130
+assoc participational "Soccer Match" 1 <>-- 1..* "Player Participation"
+assoc participational "Act of Composition" 1 <>-- 1..* "Composer Participation"
+assoc participational Meeting 1 <>-- 1..* "John's Participation"
+
+figure situation 12 «situation»
+class "Hazardous Gas Concentration" situation @ 15 10
+class Explosion event @ 15 130
+class "Loan Default" situation @ 255 10
+class "Contract Termination" event @ 175 130
+class "Collateral Seizure" event @ 340 130
+class "Quorum Met" situation @ 500 10
+class Voting event @ 500 130
+class Checkmate situation @ 640 10
+assoc triggering "Hazardous Gas Concentration" 1 -- 0..* Explosion
+assoc triggering "Loan Default" 1 -- 0..* "Contract Termination"
+assoc triggering "Loan Default" 1 -- 0..* "Collateral Seizure"
+assoc triggering "Quorum Met" 1 -- 0..* Voting
+
+figure triggering 12 «triggering»
+class "Hazardous Gas Concentration" situation @ 20 10
+class Explosion event @ 20 130
+class "Loan Default" situation @ 259 10
+class "Collateral Seizure" event @ 259 130
+class Checkmate situation @ 427 10
+class "Match Ending" event @ 427 130
+assoc triggering "Hazardous Gas Concentration" 1 -- 0..* Explosion
+assoc triggering "Loan Default" 1 -- 0..* "Collateral Seizure"
+assoc triggering Checkmate 1 -- 0..* "Match Ending"
+
+figure bringingAbout 12 «bringingAbout»
+class "Gas Leak" event @ 20 10
+class "Hazardous Gas Concentration" situation @ 20 130
+class Explosion event @ 20 250
+class "Final Loan Payment" event @ 258 10
+class "Settled Debt" situation @ 258 130
+class "Checkmating Move" event @ 438 10
+class Checkmate situation @ 438 130
+assoc bringingAbout "Gas Leak" 1 -- 1 "Hazardous Gas Concentration"
+assoc triggering "Hazardous Gas Concentration" 1 -- 0..* Explosion
+assoc bringingAbout "Final Loan Payment" 1 -- 1 "Settled Debt"
+assoc bringingAbout "Checkmating Move" 1 -- 1 Checkmate
+
+figure presence 12 «presence»
+class "Hazardous Gas Concentration" situation @ 20 10
+class "Flammable Gas" quantity @ 20 130
+class Checkmate situation @ 258 10
+class King kind @ 258 130
+class "Loan Default" situation @ 404 10
+class Loan relator @ 404 130
+assoc presence "Hazardous Gas Concentration" 0..* -- 1..* "Flammable Gas"
+assoc presence Checkmate 0..* -- 1..* King
+assoc presence "Loan Default" 0..* -- 1..* Loan
+
+figure instantiation 13 «instantiation»
+class "Tree Species" type order=2 restrictedTo=TYPE tags @ 20 10
+class Tree kind restrictedTo=FUNCTIONAL_COMPLEX tags @ 570 10
+class "Hazardous Situation Type" type order=2 isPowertype=true restrictedTo=TYPE tags @ 20 160
+class "Hazardous Situation" category restrictedTo=SITUATION tags @ 570 160
+assoc instantiation "Tree Species" 1 role="higher-order type" -- 0..* role="base type" Tree
+assoc instantiation "Hazardous Situation Type" 1..* role="higher-order type" -- 0..* role="base type" "Hazardous Situation"
+
+figure powertype 13 Generalization sets with a powertype
+datatype "Geographic Location" @ 275 10
+class "Tree Species" type order=2 restrictedTo=TYPE tags @ 20 100
+class Tree kind restrictedTo=FUNCTIONAL_COMPLEX tags @ 520 100
+class "Leaf Pattern" quality @ 35 250
+class "Sugar Maple" subkind @ 400 250
+class Apricot subkind @ 530 250
+class "American Elm" subkind @ 660 250
+class Saguaro subkind @ 790 250
+assoc - "Tree Species" -- 0..* role="general location" "Geographic Location"
+assoc - Tree -- 1 role="actual location" "Geographic Location"
+assoc instantiation "Tree Species" 1 role="higher-order type" -- 0..* role="base type" Tree
+assoc characterization "Tree Species" 1 -- 1 "Leaf Pattern"
+set tree-by-species disjoint incomplete powertype="Tree Species" Tree : "Sugar Maple" Apricot "American Elm" Saguaro
+
+figure rigidSortalCantSpecializeAntiRigid 10 Violation: a rigid sortal specializing an anti-rigid one
+class Student role @ 20 10
+class Person kind @ 20 115
+class LegalMarriage phase @ 160 10
+class Marriage relator @ 160 115
+gen Person Student
+gen Marriage LegalMarriage
+
+figure ultimateSortalCantSpecializeAnotherSortal 10 Violation: an ultimate sortal specializing another sortal
+class Organization kind @ 19 10
+class Person kind @ 19 115
+class Status quality @ 132 10
+class Agreement relator @ 270 10
+class Intention intrinsicMode @ 200 115
+gen Person Organization
+gen Intention Status
+gen Intention Agreement

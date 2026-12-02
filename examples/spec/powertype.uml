@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:OntoUML="https://example.org/uml/profiles/ontouml/1" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xsi:schemaLocation="https://example.org/uml/profiles/ontouml/1 ../OntoUML.profile.uml#_OntoUML.eAnnotations0.OntoUML">
+  <uml:Model xmi:id="_powertype" name="powertype">
+    <packagedElement xmi:type="uml:DataType" xmi:id="_powertype.Geographic_Location" name="Geographic Location"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_powertype.Tree_Species" name="Tree Species" powertypeExtent="_powertype.tree-by-species"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_powertype.Tree" name="Tree"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_powertype.Leaf_Pattern" name="Leaf Pattern"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_powertype.Sugar_Maple" name="Sugar Maple">
+      <generalization xmi:id="_powertype.Sugar_Maple.generalization0" general="_powertype.Tree" generalizationSet="_powertype.tree-by-species"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_powertype.Apricot" name="Apricot">
+      <generalization xmi:id="_powertype.Apricot.generalization0" general="_powertype.Tree" generalizationSet="_powertype.tree-by-species"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_powertype.American_Elm" name="American Elm">
+      <generalization xmi:id="_powertype.American_Elm.generalization0" general="_powertype.Tree" generalizationSet="_powertype.tree-by-species"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_powertype.Saguaro" name="Saguaro">
+      <generalization xmi:id="_powertype.Saguaro.generalization0" general="_powertype.Tree" generalizationSet="_powertype.tree-by-species"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_powertype.packagedElement8" memberEnd="_powertype.packagedElement8.general_location _powertype.packagedElement8.ownedEnd1">
+      <name xsi:nil="true"/>
+      <ownedEnd xmi:id="_powertype.packagedElement8.general_location" name="general location" type="_powertype.Geographic_Location" association="_powertype.packagedElement8">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_powertype.packagedElement8.general_location.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_powertype.packagedElement8.general_location.upperValue" value="*"/>
+      </ownedEnd>
+      <ownedEnd xmi:id="_powertype.packagedElement8.ownedEnd1" type="_powertype.Tree_Species" association="_powertype.packagedElement8"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_powertype.packagedElement9" memberEnd="_powertype.packagedElement9.actual_location _powertype.packagedElement9.ownedEnd1">
+      <name xsi:nil="true"/>
+      <ownedEnd xmi:id="_powertype.packagedElement9.actual_location" name="actual location" type="_powertype.Geographic_Location" association="_powertype.packagedElement9">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_powertype.packagedElement9.actual_location.lowerValue" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_powertype.packagedElement9.actual_location.upperValue" value="1"/>
+      </ownedEnd>
+      <ownedEnd xmi:id="_powertype.packagedElement9.ownedEnd1" type="_powertype.Tree" association="_powertype.packagedElement9"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_powertype.packagedElement10" memberEnd="_powertype.packagedElement10.base_type _powertype.packagedElement10.higher-order_type">
+      <name xsi:nil="true"/>
+      <ownedEnd xmi:id="_powertype.packagedElement10.base_type" name="base type" type="_powertype.Tree" association="_powertype.packagedElement10">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_powertype.packagedElement10.base_type.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_powertype.packagedElement10.base_type.upperValue" value="*"/>
+      </ownedEnd>
+      <ownedEnd xmi:id="_powertype.packagedElement10.higher-order_type" name="higher-order type" type="_powertype.Tree_Species" association="_powertype.packagedElement10">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_powertype.packagedElement10.higher-order_type.lowerValue" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_powertype.packagedElement10.higher-order_type.upperValue" value="1"/>
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_powertype.packagedElement11" memberEnd="_powertype.packagedElement11.ownedEnd0 _powertype.packagedElement11.ownedEnd1">
+      <name xsi:nil="true"/>
+      <ownedEnd xmi:id="_powertype.packagedElement11.ownedEnd0" type="_powertype.Leaf_Pattern" association="_powertype.packagedElement11">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_powertype.packagedElement11.ownedEnd0.lowerValue" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_powertype.packagedElement11.ownedEnd0.upperValue" value="1"/>
+      </ownedEnd>
+      <ownedEnd xmi:id="_powertype.packagedElement11.ownedEnd1" type="_powertype.Tree_Species" association="_powertype.packagedElement11">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_powertype.packagedElement11.ownedEnd1.lowerValue" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_powertype.packagedElement11.ownedEnd1.upperValue" value="1"/>
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:GeneralizationSet" xmi:id="_powertype.tree-by-species" name="tree-by-species" isDisjoint="true" powertype="_powertype.Tree_Species" generalization="_powertype.Sugar_Maple.generalization0 _powertype.Apricot.generalization0 _powertype.American_Elm.generalization0 _powertype.Saguaro.generalization0"/>
+    <profileApplication xmi:id="_powertype.profileApplication0">
+      <eAnnotations xmi:id="_powertype.profileApplication0.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="../OntoUML.profile.uml#_OntoUML.eAnnotations0.OntoUML"/>
+      </eAnnotations>
+      <appliedProfile href="../OntoUML.profile.uml#_OntoUML"/>
+    </profileApplication>
+  </uml:Model>
+  <OntoUML:type xmi:id="_powertype.Tree_Species.type" base_Class="_powertype.Tree_Species" order="2">
+    <restrictedTo>TYPE</restrictedTo>
+  </OntoUML:type>
+  <OntoUML:kind xmi:id="_powertype.Tree.kind" base_Class="_powertype.Tree">
+    <restrictedTo>FUNCTIONAL_COMPLEX</restrictedTo>
+  </OntoUML:kind>
+  <OntoUML:quality xmi:id="_powertype.Leaf_Pattern.quality" base_Class="_powertype.Leaf_Pattern"/>
+  <OntoUML:subkind xmi:id="_powertype.Sugar_Maple.subkind" base_Class="_powertype.Sugar_Maple"/>
+  <OntoUML:subkind xmi:id="_powertype.Apricot.subkind" base_Class="_powertype.Apricot"/>
+  <OntoUML:subkind xmi:id="_powertype.American_Elm.subkind" base_Class="_powertype.American_Elm"/>
+  <OntoUML:subkind xmi:id="_powertype.Saguaro.subkind" base_Class="_powertype.Saguaro"/>
+  <OntoUML:instantiation xmi:id="_powertype.packagedElement10.instantiation" base_Association="_powertype.packagedElement10"/>
+  <OntoUML:characterization xmi:id="_powertype.packagedElement11.characterization" base_Association="_powertype.packagedElement11"/>
+</xmi:XMI>

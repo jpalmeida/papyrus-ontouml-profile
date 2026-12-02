@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:OntoUML="https://example.org/uml/profiles/ontouml/1" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xsi:schemaLocation="https://example.org/uml/profiles/ontouml/1 ../OntoUML.profile.uml#_OntoUML.eAnnotations0.OntoUML">
+  <uml:Model xmi:id="_instantiation" name="instantiation">
+    <packagedElement xmi:type="uml:Class" xmi:id="_instantiation.Tree_Species" name="Tree Species"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_instantiation.Tree" name="Tree"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_instantiation.Hazardous_Situation_Type" name="Hazardous Situation Type"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_instantiation.Hazardous_Situation" name="Hazardous Situation"/>
+    <packagedElement xmi:type="uml:Association" xmi:id="_instantiation.packagedElement4" memberEnd="_instantiation.packagedElement4.base_type _instantiation.packagedElement4.higher-order_type">
+      <name xsi:nil="true"/>
+      <ownedEnd xmi:id="_instantiation.packagedElement4.base_type" name="base type" type="_instantiation.Tree" association="_instantiation.packagedElement4">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_instantiation.packagedElement4.base_type.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_instantiation.packagedElement4.base_type.upperValue" value="*"/>
+      </ownedEnd>
+      <ownedEnd xmi:id="_instantiation.packagedElement4.higher-order_type" name="higher-order type" type="_instantiation.Tree_Species" association="_instantiation.packagedElement4">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_instantiation.packagedElement4.higher-order_type.lowerValue" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_instantiation.packagedElement4.higher-order_type.upperValue" value="1"/>
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_instantiation.packagedElement5" memberEnd="_instantiation.packagedElement5.base_type _instantiation.packagedElement5.higher-order_type">
+      <name xsi:nil="true"/>
+      <ownedEnd xmi:id="_instantiation.packagedElement5.base_type" name="base type" type="_instantiation.Hazardous_Situation" association="_instantiation.packagedElement5">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_instantiation.packagedElement5.base_type.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_instantiation.packagedElement5.base_type.upperValue" value="*"/>
+      </ownedEnd>
+      <ownedEnd xmi:id="_instantiation.packagedElement5.higher-order_type" name="higher-order type" type="_instantiation.Hazardous_Situation_Type" association="_instantiation.packagedElement5">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_instantiation.packagedElement5.higher-order_type.lowerValue" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_instantiation.packagedElement5.higher-order_type.upperValue" value="*"/>
+      </ownedEnd>
+    </packagedElement>
+    <profileApplication xmi:id="_instantiation.profileApplication0">
+      <eAnnotations xmi:id="_instantiation.profileApplication0.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="../OntoUML.profile.uml#_OntoUML.eAnnotations0.OntoUML"/>
+      </eAnnotations>
+      <appliedProfile href="../OntoUML.profile.uml#_OntoUML"/>
+    </profileApplication>
+  </uml:Model>
+  <OntoUML:type xmi:id="_instantiation.Tree_Species.type" base_Class="_instantiation.Tree_Species" order="2">
+    <restrictedTo>TYPE</restrictedTo>
+  </OntoUML:type>
+  <OntoUML:kind xmi:id="_instantiation.Tree.kind" base_Class="_instantiation.Tree">
+    <restrictedTo>FUNCTIONAL_COMPLEX</restrictedTo>
+  </OntoUML:kind>
+  <OntoUML:type xmi:id="_instantiation.Hazardous_Situation_Type.type" base_Class="_instantiation.Hazardous_Situation_Type" order="2" isPowertype="true">
+    <restrictedTo>TYPE</restrictedTo>
+  </OntoUML:type>
+  <OntoUML:category xmi:id="_instantiation.Hazardous_Situation.category" base_Class="_instantiation.Hazardous_Situation">
+    <restrictedTo>SITUATION</restrictedTo>
+  </OntoUML:category>
+  <OntoUML:instantiation xmi:id="_instantiation.packagedElement4.instantiation" base_Association="_instantiation.packagedElement4"/>
+  <OntoUML:instantiation xmi:id="_instantiation.packagedElement5.instantiation" base_Association="_instantiation.packagedElement5"/>
+</xmi:XMI>

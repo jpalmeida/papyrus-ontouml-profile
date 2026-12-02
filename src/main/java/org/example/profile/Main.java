@@ -16,6 +16,10 @@ public final class Main {
             Examples.write(files, profile, directory.resolve("valid.uml"), true);
             Examples.write(files, profile, directory.resolve("invalid.uml"), false);
             System.out.println("Wrote profile and example models to " + directory);
+        } else if (args.length == 4 && args[0].equals("spec-figures")) {
+            var profile = (org.eclipse.uml2.uml.Profile) files.load(Path.of(args[2])).getContents().get(0);
+            SpecFigures.write(files, profile, Path.of(args[1]), Path.of(args[3]));
+            System.out.println("Wrote the specification's example models to " + args[3]);
         } else if (args.length == 3 && args[0].equals("validate")) {
             var resource = files.load(Path.of(args[1]));
             var findings = Validation.run(resource, Path.of(args[2]));
@@ -32,6 +36,7 @@ public final class Main {
             throw new IllegalArgumentException(
                     "Usage: build-profile <profile.properties> <output.profile.uml>"
                     + " | generate <profile.properties> <output-directory>"
+                    + " | spec-figures <figures.txt> <OntoUML.profile.uml> <output-directory>"
                     + " | validate <model.uml> <rules-directory>");
         }
     }

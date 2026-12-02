@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:OntoUML="https://example.org/uml/profiles/ontouml/1" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xsi:schemaLocation="https://example.org/uml/profiles/ontouml/1 ../OntoUML.profile.uml#_OntoUML.eAnnotations0.OntoUML">
+  <uml:Model xmi:id="_change" name="change">
+    <packagedElement xmi:type="uml:Class" xmi:id="_change.Person" name="Person"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_change.Employee" name="Employee">
+      <generalization xmi:id="_change.Employee.generalization0" general="_change.Person"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_change.Senior_Employee" name="Senior Employee">
+      <generalization xmi:id="_change.Senior_Employee.generalization0" general="_change.Employee"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="_change.Promotion" name="Promotion"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_change.Car" name="Car"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="_change.Repainting" name="Repainting"/>
+    <packagedElement xmi:type="uml:Association" xmi:id="_change.packagedElement6" memberEnd="_change.packagedElement6.ownedEnd0 _change.packagedElement6.ownedEnd1">
+      <name xsi:nil="true"/>
+      <ownedEnd xmi:id="_change.packagedElement6.ownedEnd0" type="_change.Promotion" association="_change.packagedElement6">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_change.packagedElement6.ownedEnd0.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_change.packagedElement6.ownedEnd0.upperValue" value="*"/>
+      </ownedEnd>
+      <ownedEnd xmi:id="_change.packagedElement6.ownedEnd1" type="_change.Employee" association="_change.packagedElement6">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_change.packagedElement6.ownedEnd1.lowerValue" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_change.packagedElement6.ownedEnd1.upperValue" value="1"/>
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="_change.packagedElement7" memberEnd="_change.packagedElement7.ownedEnd0 _change.packagedElement7.ownedEnd1">
+      <name xsi:nil="true"/>
+      <ownedEnd xmi:id="_change.packagedElement7.ownedEnd0" type="_change.Repainting" association="_change.packagedElement7">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_change.packagedElement7.ownedEnd0.lowerValue"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_change.packagedElement7.ownedEnd0.upperValue" value="*"/>
+      </ownedEnd>
+      <ownedEnd xmi:id="_change.packagedElement7.ownedEnd1" type="_change.Car" association="_change.packagedElement7">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_change.packagedElement7.ownedEnd1.lowerValue" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_change.packagedElement7.ownedEnd1.upperValue" value="1"/>
+      </ownedEnd>
+    </packagedElement>
+    <profileApplication xmi:id="_change.profileApplication0">
+      <eAnnotations xmi:id="_change.profileApplication0.eAnnotations0" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="../OntoUML.profile.uml#_OntoUML.eAnnotations0.OntoUML"/>
+      </eAnnotations>
+      <appliedProfile href="../OntoUML.profile.uml#_OntoUML"/>
+    </profileApplication>
+  </uml:Model>
+  <OntoUML:kind xmi:id="_change.Person.kind" base_Class="_change.Person"/>
+  <OntoUML:role xmi:id="_change.Employee.role" base_Class="_change.Employee"/>
+  <OntoUML:phase xmi:id="_change.Senior_Employee.phase" base_Class="_change.Senior_Employee"/>
+  <OntoUML:event xmi:id="_change.Promotion.event" base_Class="_change.Promotion"/>
+  <OntoUML:kind xmi:id="_change.Car.kind" base_Class="_change.Car"/>
+  <OntoUML:event xmi:id="_change.Repainting.event" base_Class="_change.Repainting"/>
+  <OntoUML:change xmi:id="_change.packagedElement6.change" base_Association="_change.packagedElement6"/>
+  <OntoUML:change xmi:id="_change.packagedElement7.change" base_Association="_change.packagedElement7"/>
+</xmi:XMI>
