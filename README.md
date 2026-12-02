@@ -1,10 +1,40 @@
 # OntoUML profile for Papyrus
 
-The OntoUML stereotypes, with their validation rules, as a UML profile for Papyrus. The profile follows the MagicDraw 2026x export "2026-11-03 - OntoUML Profile.xml". Papyrus Desktop edits the diagrams and stereotype values. Eclipse UML2 and EMF save the semantic model as UML XMI. A standalone Maven command runs the Eclipse OCL and Epsilon EVL rules against the same file. The project can be edited in VS Code or Codex and its original code is licensed under MIT. Third-party dependencies and the source OntoUML profile retain their own terms; see [Licenses and third-party notices](#licenses-and-third-party-notices).
+Produce OntoUML models in [Eclipse Papyrus](https://eclipse.dev/papyrus/) and check them against the rules of the OntoUML specification. This repository gives you:
+
+- **The OntoUML profile**, `examples/OntoUML.profile.uml`. It holds every class, relation and property stereotype of the specification with their tags (`restrictedTo`, `order`, `isPowertype`), ready to apply to a Papyrus model.
+- **A validator** that you run from a terminal on a saved model. It reports broken UML and every breach of the constraints in chapters 10 to 13 of the OntoUML specification (2026-12-02), one line per problem, naming the rule and the element.
+- **Two sample models**: a small university model that passes, and a model in which every rule fails at least once.
+
+It is meant for modelers who know OntoUML. No Papyrus experience is needed: the walkthrough below starts from installing it. The project's own code is under the MIT license; see [Licenses and third-party notices](#licenses-and-third-party-notices).
+
+## Quick start
+
+1. Install [Papyrus Desktop 7.1.0](https://download.eclipse.org/modeling/mdt/papyrus/papyrus-desktop/rcp/2025-06/7.1.0/).
+2. Copy `examples/OntoUML.profile.uml` into your Papyrus project and apply it to your model.
+3. Draw classes and associations, and give each an OntoUML stereotype.
+4. Save, then check the model from this repository's folder:
+
+   ```bash
+   ./scripts/bootstrap.sh    # once, see "Before you start"
+   mvn -q compile exec:java '-Dexec.args=validate "/path/to/workspace/project/model.uml" rules'
+   ```
+
+Each step is explained in [Model with OntoUML in Papyrus](#model-with-ontouml-in-papyrus).
+
+## Before you start
+
+Papyrus needs nothing beyond its download, which includes its own Java runtime. The validator needs JDK 21 or newer, Maven 3.9, Bash and curl. Clone or download this repository, and run this once from its folder:
+
+```bash
+./scripts/bootstrap.sh
+```
+
+It downloads the Eclipse UML2 and OCL bundles from the Eclipse 2025-06 release and installs them into your local Maven repository. Maven fetches the remaining dependencies the first time you run the validator.
 
 ## Model with OntoUML in Papyrus
 
-This walkthrough is for modelers who know OntoUML but are new to Papyrus. It takes you from an empty workspace to a validated OntoUML class diagram. Menu and button names follow Papyrus Desktop 7.1.0 and its documentation. The walkthrough has not yet been tried end to end with this profile; see [Status in Papyrus](#status-in-papyrus).
+This walkthrough is for modelers who know OntoUML but are new to Papyrus. It takes you from an empty workspace to a validated OntoUML class diagram. Menu and button names follow Papyrus Desktop 7.1.0 and its documentation.
 
 ### 1. Install Papyrus
 
@@ -71,7 +101,7 @@ Non-sortals (`category`, `mixin`, `roleMixin`, `phaseMixin`, `historicalRoleMixi
 Save with **File → Save**. Then check the model in two ways:
 
 - **Papyrus's own UML checks**: right-click the root model in **Model Explorer** and choose **Validation → Validate model**. The results appear in the **Model Validation** view. These checks cover UML well-formedness, not OntoUML. The validator below repeats their errors, so this step is optional.
-- **The OntoUML rules**: from this repository's folder, run the validator on your model's `.uml` file, which is in your project inside the workspace folder:
+- **The OntoUML rules**: from this repository's folder, after the one-time setup in [Before you start](#before-you-start), run the validator on your model's `.uml` file, which is in your project inside the workspace folder:
 
   ```bash
   mvn -q compile exec:java '-Dexec.args=validate "/path/to/workspace/university/university.uml" rules'
@@ -87,38 +117,13 @@ To look at the sample models, choose **File → Open Projects from File System**
 
 Share the `.uml`, `.notation` and `.di` files together with the profile, and keep their relative paths intact. The `.uml` file alone carries the full model, but not the diagram layout. It uses Eclipse UML2's UML namespace and dynamic stereotype applications, so whether another UML tool can import it depends on that tool's support for that format.
 
-## Toolchain
+---
 
-| Component | Version and role |
-| --- | --- |
-| Papyrus Desktop | 7.1.0 (2025‑06), the latest Desktop release listed on the official download page when checked on 2026‑12‑02. The standalone RCP includes a Java 21 runtime. |
-| UML standard | UML 2.5, as documented by Papyrus. |
-| Eclipse UML2 | Runtime bundle `org.eclipse.uml2.uml` **5.5.0.v20221116-1811**, verified in the Linux 7.1.0 archive. UML2 **5.6.0.v20260601-1345** is listed in the newer Eclipse 2026‑09 train and is outside this project's compatibility baseline. |
-| Eclipse OCL | Classic Ecore binding **3.22.0.v20240902-1518** from Eclipse 2025‑06. |
-| Epsilon EVL | **2.9.0** from Maven Central. |
-| Build | JDK 21 or newer, Maven 3.9, Bash, and curl. The bundled Papyrus runtime is sufficient for the editor. |
-
-Sources: [Papyrus releases](https://eclipse.dev/papyrus/download.html), [Papyrus 7.1.0 announcement](https://gitlab.eclipse.org/eclipse/papyrus/discussion/-/issues/17), [2025‑06 p2 repository](https://download.eclipse.org/releases/2025-06/202506111000/), [2026‑09 UML2 bundle](https://download.eclipse.org/releases/2026-09/202609091000/buildInfo/archive/download.eclipse.org/releases/2026-09/202609091000/index/org.eclipse.uml2.uml_5.6.0.v20260601-1345.html).
-
-The bootstrap installs the exact UML2 and OCL p2 bundles into the local Maven repository. The POM pins Maven Central dependencies separately. The Java code uses `UMLResourcesUtil.init`, UML2's profile construction and definition APIs, Classic OCL's Ecore invariant API, and Epsilon's `InMemoryEmfModel` and `EvlModule`. [UML2 profile development](https://wiki.eclipse.org/MDT/UML2/Introduction_to_UML2_Profiles), [Eclipse OCL standalone configuration](https://help.eclipse.org/latest/topic/org.eclipse.ocl.doc/help/Standalone.html), [Eclipse OCL Classic programmer's guide](https://help.eclipse.org/latest/topic/org.eclipse.ocl.doc/help/ProgrammersGuide.html), [Epsilon downloads](https://eclipse.dev/epsilon/download/), [Running Epsilon from Java](https://eclipse.dev/epsilon/doc/articles/run-epsilon-from-java/).
-
-## Run from a terminal
-
-From the project root:
-
-```bash
-./scripts/bootstrap.sh
-mvn test
-./scripts/smoke.sh
-mvn -q compile exec:java "-Dexec.args=validate examples/valid.uml rules"
-mvn -q compile exec:java "-Dexec.args=validate examples/invalid.uml rules"
-```
-
-`.mvn/jvm.config` silences the `sun.misc.Unsafe` warnings that Maven 3.9 prints on JDK 24 and later. It sets `--sun-misc-unsafe-memory-access=allow`. It also sets `-XX:+IgnoreUnrecognizedVMOptions`, so that JDKs older than 23, which do not know that option, still start.
-
-The valid example exits zero. The invalid example exits nonzero and reports 38 named findings: every rule fails at least once, and each class and association in it is named for what it breaks. The smoke script checks both the distributed XMI and an independently generated set of files. For a model path containing spaces, quote the argument inside `exec.args`, for example `'-Dexec.args=validate "my models/model.uml" rules'`.
+The rest of this file is reference material: the profile's stereotypes and tags, how each rule is checked, and how to build and test this project.
 
 ## The profile
+
+The profile follows the MagicDraw 2026x export "2026-11-03 - OntoUML Profile.xml", with the differences listed [below](#differences-from-the-magicdraw-export). Eclipse UML2 and EMF save models as UML XMI; the validator runs Eclipse OCL and Epsilon EVL rules on the same files.
 
 `profile/ontouml.properties` declares the profile: name and URI, the `OntologicalNature` enumeration, and the stereotypes with their parents, extensions and tags. Abstract stereotypes, shown in italics below, cannot be applied. They exist to organize the hierarchy and to give the rules their contexts. Only the three roots extend a UML metaclass; every other stereotype inherits its root's extension.
 
@@ -161,22 +166,6 @@ The valid example exits zero. The invalid example exits nonzero and reports 38 n
 - Subordinate sortals inherit natures. This is declared as `Sortal.inherits=restrictedTo:UltimateSortal`: a sortal left without natures takes those of the single class above it that is decorated with an ultimate sortal. The export has no such rule. It is recorded as an annotation, like the defaults.
 - `restrictedTo` is `[0..*]`, where the export has `[1..*]`. An empty `restrictedTo` is meaningful here, through the defaults and inheritance above. A `[1..*]` tag would also make Papyrus's own validation report every class left empty. The rule `restrictedToNotEmpty` still requires at least one nature once defaults and inheritance have been applied.
 - Not carried over: the stereotype `Natural`, which extends Element and is not used by anything else; the generalization sets between stereotypes, such as `{disjoint, complete}`, which are noted as comments in the properties file; and MagicDraw's own profiles and diagrams.
-
-## Build the profile and samples
-
-The Java generator loads the UML metamodel and primitive types, builds the profile, calls `Profile.define()`, and writes the profile and the two sample models to the output directory:
-
-```bash
-mvn -q compile exec:java "-Dexec.args=generate profile/ontouml.properties target/demo"
-```
-
-To build only the profile:
-
-```bash
-mvn -q compile exec:java "-Dexec.args=build-profile profile/ontouml.properties target/OntoUML.profile.uml"
-```
-
-Saved files get XMI ids derived from each element's place in the model, such as `_OntoUML.kind`, instead of random UUIDs. Regenerating the profile reproduces the same ids, so models that reference it keep resolving, provided no stereotype is renamed or removed. Treat the distributed profile as a versioned artifact anyway. For a breaking change, assign a new profile URI and migrate existing models deliberately. The sample generator expects the stereotypes and tags above. If you change them, update `Examples.java` and the rules as needed.
 
 ## Validation rules
 
@@ -236,11 +225,60 @@ The specification names each stereotype's ends, such as the relator end and the 
   - The two multiplicity rules on generalization sets apply to the «instantiation» from the set's general class to its powertype.
 - The export's `cantSpecializeMoreThanOneUltimateSortal` is dropped. `sortalMustSpecializeUltimateSortal` already requires a unique ultimate sortal.
 
+## Build and test
+
+### Toolchain
+
+| Component | Version and role |
+| --- | --- |
+| Papyrus Desktop | 7.1.0 (2025‑06), the latest Desktop release listed on the official download page when checked on 2026‑12‑02. The standalone RCP includes a Java 21 runtime. |
+| UML standard | UML 2.5, as documented by Papyrus. |
+| Eclipse UML2 | Runtime bundle `org.eclipse.uml2.uml` **5.5.0.v20221116-1811**, verified in the Linux 7.1.0 archive. UML2 **5.6.0.v20260601-1345** is listed in the newer Eclipse 2026‑09 train and is outside this project's compatibility baseline. |
+| Eclipse OCL | Classic Ecore binding **3.22.0.v20240902-1518** from Eclipse 2025‑06. |
+| Epsilon EVL | **2.9.0** from Maven Central. |
+| Build | JDK 21 or newer, Maven 3.9, Bash, and curl. The bundled Papyrus runtime is sufficient for the editor. |
+
+Sources: [Papyrus releases](https://eclipse.dev/papyrus/download.html), [Papyrus 7.1.0 announcement](https://gitlab.eclipse.org/eclipse/papyrus/discussion/-/issues/17), [2025‑06 p2 repository](https://download.eclipse.org/releases/2025-06/202506111000/), [2026‑09 UML2 bundle](https://download.eclipse.org/releases/2026-09/202609091000/buildInfo/archive/download.eclipse.org/releases/2026-09/202609091000/index/org.eclipse.uml2.uml_5.6.0.v20260601-1345.html).
+
+The bootstrap installs the exact UML2 and OCL p2 bundles into the local Maven repository. The POM pins Maven Central dependencies separately. The Java code uses `UMLResourcesUtil.init`, UML2's profile construction and definition APIs, Classic OCL's Ecore invariant API, and Epsilon's `InMemoryEmfModel` and `EvlModule`. [UML2 profile development](https://wiki.eclipse.org/MDT/UML2/Introduction_to_UML2_Profiles), [Eclipse OCL standalone configuration](https://help.eclipse.org/latest/topic/org.eclipse.ocl.doc/help/Standalone.html), [Eclipse OCL Classic programmer's guide](https://help.eclipse.org/latest/topic/org.eclipse.ocl.doc/help/ProgrammersGuide.html), [Epsilon downloads](https://eclipse.dev/epsilon/download/), [Running Epsilon from Java](https://eclipse.dev/epsilon/doc/articles/run-epsilon-from-java/).
+
+### Run the tests
+
+From the project root:
+
+```bash
+./scripts/bootstrap.sh
+mvn test
+./scripts/smoke.sh
+mvn -q compile exec:java "-Dexec.args=validate examples/valid.uml rules"
+mvn -q compile exec:java "-Dexec.args=validate examples/invalid.uml rules"
+```
+
+`.mvn/jvm.config` silences the `sun.misc.Unsafe` warnings that Maven 3.9 prints on JDK 24 and later. It sets `--sun-misc-unsafe-memory-access=allow`. It also sets `-XX:+IgnoreUnrecognizedVMOptions`, so that JDKs older than 23, which do not know that option, still start.
+
+The valid example exits zero. The invalid example exits nonzero and reports 105 findings: every rule fails at least once, and most of its elements are named for what they break. The smoke script checks both the distributed XMI and an independently generated set of files. For a model path containing spaces, quote the argument inside `exec.args`, for example `'-Dexec.args=validate "my models/model.uml" rules'`.
+
+### Build the profile and samples
+
+The Java generator loads the UML metamodel and primitive types, builds the profile, calls `Profile.define()`, and writes the profile and the two sample models to the output directory:
+
+```bash
+mvn -q compile exec:java "-Dexec.args=generate profile/ontouml.properties target/demo"
+```
+
+To build only the profile:
+
+```bash
+mvn -q compile exec:java "-Dexec.args=build-profile profile/ontouml.properties target/OntoUML.profile.uml"
+```
+
+Saved files get XMI ids derived from each element's place in the model, such as `_OntoUML.kind`, instead of random UUIDs. Regenerating the profile reproduces the same ids, so models that reference it keep resolving, provided no stereotype is renamed or removed. Treat the distributed profile as a versioned artifact anyway. For a breaking change, assign a new profile URI and migrate existing models deliberately. The sample generator expects the stereotypes and tags above. If you change them, update `Examples.java` and the rules as needed.
+
 Commit the declarative inputs, released profile, semantic models, and any diagram companions together when changing them. The `target/` directory is ignored.
 
-## Status in Papyrus
+### Status in Papyrus
 
-The previous Research profile was checked by hand in Papyrus 7.1.0. That check covered applying the profile, saving the model, running native validation and reloading the result in the validator. The OntoUML profile has not yet been opened in Papyrus. Its files are produced with the same UML2 version and APIs, but abstract stereotypes and multi-valued enumeration tags are new here. The standalone build, generation and validation are covered by `./scripts/smoke.sh`.
+The OntoUML profile has been applied in Papyrus 7.1.0 and used to stereotype classes and associations, and the validator checks models saved there. The previous Research profile was also checked by hand in Papyrus 7.1.0: applying the profile, saving the model, running native validation and reloading the result in the validator. The standalone build, generation and validation are covered by `mvn test` and `./scripts/smoke.sh`.
 
 ## Licenses and third-party notices
 
