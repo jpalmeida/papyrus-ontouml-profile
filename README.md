@@ -28,6 +28,8 @@ mvn -q compile exec:java "-Dexec.args=validate examples/valid.uml rules"
 mvn -q compile exec:java "-Dexec.args=validate examples/invalid.uml rules"
 ```
 
+`.mvn/jvm.config` silences the `sun.misc.Unsafe` warnings that Maven 3.9 prints on JDK 24 and later. It sets `--sun-misc-unsafe-memory-access=allow`. It also sets `-XX:+IgnoreUnrecognizedVMOptions`, so that JDKs older than 23, which do not know that option, still start.
+
 The valid example exits zero. The invalid example exits nonzero and reports 16 named findings: every rule fails at least once, and each class in it is named for what it breaks. The smoke script checks both the distributed XMI and an independently generated set of files. For a model path containing spaces, quote the argument inside `exec.args`, for example `'-Dexec.args=validate "my models/model.uml" rules'`.
 
 ## Model in Papyrus
