@@ -190,3 +190,9 @@ Commit the declarative inputs, released profile, semantic models, and any diagra
 ## Status in Papyrus
 
 The previous Research profile was checked by hand in Papyrus 7.1.0. That check covered applying the profile, saving the model, running native validation and reloading the result in the validator. The OntoUML profile has not yet been opened in Papyrus. Its files are produced with the same UML2 version and APIs, but abstract stereotypes and multi-valued enumeration tags are new here. The standalone build, generation and validation are covered by `./scripts/smoke.sh`.
+
+## Licenses and third-party notices
+
+The project uses [Apache 2.0](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md)
+for the dependency licenses, upstream attributions, source locations, redistribution
+requirements, and the unresolved license provenance of the source OntoUML export.
