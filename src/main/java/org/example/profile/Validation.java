@@ -5,6 +5,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
@@ -15,6 +16,7 @@ import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.impl.EPackageRegistryImpl;
 import org.eclipse.emf.ecore.resource.Resource;
+import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.eclipse.epsilon.emc.emf.InMemoryEmfModel;
 import org.eclipse.epsilon.evl.EvlModule;
 import org.eclipse.ocl.OCLInput;
@@ -23,6 +25,7 @@ import org.eclipse.ocl.ecore.EcoreEnvironmentFactory;
 import org.eclipse.ocl.ecore.OCL;
 import org.eclipse.uml2.uml.Classifier;
 import org.eclipse.uml2.uml.Generalization;
+import org.eclipse.uml2.uml.Model;
 import org.eclipse.uml2.uml.NamedElement;
 import org.eclipse.uml2.uml.Package;
 import org.eclipse.uml2.uml.Profile;
@@ -45,13 +48,56 @@ final class Validation {
         if (profile == null || profile.getDefinition() == null) {
             throw new IOException("The root package must apply the defined " + PROFILE + " profile");
         }
-        applyTagDefaults(resource);
-        applyTagInheritance(resource);
+        List<Resource> models = referencedModels(resource, profile);
+        models.forEach(Validation::applyTagDefaults);
+        models.forEach(Validation::applyTagInheritance);
         String base = PROFILE.toLowerCase();
         var findings = new ArrayList<String>();
-        checkOcl(resource, profile, rules.resolve(base + ".ocl"), findings);
-        checkEvl(resource, profile, rules.resolve(base + ".evl"), findings);
+        for (Resource modelResource : models) {
+            checkOcl(modelResource, profile, rules.resolve(base + ".ocl"), findings);
+        }
+        checkEvl(models, profile, rules.resolve(base + ".evl"), findings);
         return findings;
+    }
+
+    /** Follow model references without pulling profile definitions or UML libraries into rules. */
+    private static List<Resource> referencedModels(Resource input, Profile profile) throws IOException {
+        var models = new LinkedHashSet<Resource>();
+        var pending = new ArrayList<Resource>();
+        models.add(input);
+        pending.add(input);
+        for (int index = 0; index < pending.size(); index++) {
+            Resource resource = pending.get(index);
+            var unresolved = EcoreUtil.UnresolvedProxyCrossReferencer.find(resource);
+            if (!resource.getErrors().isEmpty()
+                    || !unresolved.isEmpty()) {
+                throw new IOException("Cannot resolve model " + resource.getURI()
+                        + ": " + resource.getErrors() + "; unresolved references: "
+                        + unresolved.keySet().stream().map(EcoreUtil::getURI).toList());
+            }
+            for (var contents = resource.getAllContents(); contents.hasNext();) {
+                for (EObject reference : contents.next().eCrossReferences()) {
+                    Resource target = reference.eResource();
+                    if (target != null && !models.contains(target) && isModelResource(target, profile)) {
+                        models.add(target);
+                        pending.add(target);
+                    }
+                }
+            }
+        }
+        return List.copyOf(models);
+    }
+
+    private static boolean isModelResource(Resource resource, Profile profile) {
+        // A defined profile contains both UML and Ecore roots; neither belongs in the model extent.
+        if (resource.getContents().stream().anyMatch(root -> root instanceof Profile
+                || root instanceof EPackage || root instanceof Model model && model.isMetamodel())) {
+            return false;
+        }
+        return resource.getContents().stream().anyMatch(root ->
+                root instanceof Package pkg && pkg.getAllAppliedProfiles().contains(profile)
+                || UMLUtil.getStereotype(root) != null
+                    && UMLUtil.getStereotype(root).getProfile() == profile);
     }
 
     /**
@@ -167,15 +213,26 @@ final class Validation {
         }
     }
 
-    private static void checkEvl(Resource resource, Profile profile, Path rule,
+    private static void checkEvl(List<Resource> resources, Profile profile, Path rule,
             List<String> findings) throws Exception {
         var module = new EvlModule();
         if (!module.parse(rule.toFile()) || !module.getParseProblems().isEmpty()) {
             throw new IOException("Invalid EVL in " + rule + ": " + module.getParseProblems());
         }
-        var model = new InMemoryEmfModel(PROFILE, resource,
-                profile.getDefinition(), UMLPackage.eINSTANCE);
-        model.setExpand(false); // only the model file, not the UML metamodel in the same ResourceSet
+        var model = new InMemoryEmfModel(PROFILE, resources.get(0),
+                profile.getDefinition(), UMLPackage.eINSTANCE) {
+            @Override
+            protected List<Resource> getResources() {
+                return resources;
+            }
+
+            @Override
+            public boolean owns(Object object) {
+                return object instanceof EObject element && resources.contains(element.eResource());
+            }
+        };
+        // Keep enumeration and property access on the same explicitly selected model resources.
+        model.setExpand(false);
         model.setStoredOnDisposal(false);
         model.load();
         var repository = module.getContext().getModelRepository();

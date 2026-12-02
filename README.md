@@ -103,6 +103,7 @@ From the project root:
 
 ```bash
 ./scripts/bootstrap.sh
+mvn test
 ./scripts/smoke.sh
 mvn -q compile exec:java "-Dexec.args=validate examples/valid.uml rules"
 mvn -q compile exec:java "-Dexec.args=validate examples/invalid.uml rules"
@@ -173,7 +174,11 @@ Saved files get XMI ids derived from each element's place in the model, such as 
 
 ## Validation rules
 
-The validator loads the saved model, resolves cross-references, and requires the defined OntoUML profile on its root package. It runs two rule files, using the rule names and messages of the export:
+The validator loads the saved model, resolves cross-references, and requires the defined OntoUML profile on its root package.
+
+Validation also follows references to other model files that apply the same OntoUML profile or contain its stereotype applications, including references through intermediate models. Both OCL and EVL check those files, so findings may name elements in a referenced model. Profile definitions, UML metamodels, and libraries without OntoUML applications stay outside this scope. Defaults are filled across all selected model files before natures are inherited. Validation never saves any of them. `mvn test` covers cross-file inheritance, incompatible natures, referenced-model findings, transitive and cyclic references, and unchanged input files.
+
+It runs two rule files, using the rule names and messages of the export:
 
 - `rules/ontouml.ocl` is a Complete OCL document over the profile's Ecore definition. It holds the rules that read only one class's tags: `nonTypeClassesHaveOrderOneAndPowertypeFalse`, `exclusiveTypeNatureImpliesHighOrderOrOrderless`, `mixedTypeNatureImpliesOrderless`, `mixedTypeNatureImpliesIsPowertypeFalse` and `typeOrderedAndRestrictedToType`. A `-- message <rule>: <text>` comment gives each rule's message. In Ecore, `order` is an integer, so `*` is written `-1`.
 - `rules/ontouml.evl` holds the rules that need several elements: `classesMustHaveExactlyOneStereotype`, `orderCompatibleSpecialization`, `restrictionCompatibleSpecialization`, `sortalMustSpecializeUltimateSortal`, `cantSpecializeMoreThanOneUltimateSortal`, `rigidSortalCantSpecializeAntiRigid`, `ultimateSortalCantSpecializeAnotherSortal`, `antiRigidSortalCannotSpecializeAbstractOrEvent`, `antiRigidNonSortalCannotSpecializeAbstractOrEvent` and the added `ultimateSortalRestrictedToItsNature`. The model is registered as `OntoUML`, and the rules reach UML generalizations through each stereotype application's `base_Class`. [Epsilon Validation Language reference](https://eclipse.dev/epsilon/doc/evl/)
