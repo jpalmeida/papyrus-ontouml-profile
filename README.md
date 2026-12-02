@@ -174,6 +174,10 @@ The profile follows the MagicDraw 2026x export "2026-11-03 - OntoUML Profile.xml
 
 ## Validation rules
 
+For the proposed integration with Papyrus's existing Validate action and Problems
+view, see the [validation plug-in specification](docs/PAPYRUS_VALIDATION_PLUGIN.md).
+That plug-in is not implemented yet; the instructions here use the CLI validator.
+
 The validator loads the saved model, resolves cross-references, and requires the defined OntoUML profile on its root package.
 
 Validation also follows references to other model files that apply the same OntoUML profile or contain its stereotype applications, including references through intermediate models. Both OCL and EVL check those files, so findings may name elements in a referenced model. Profile definitions, UML metamodels, and libraries without OntoUML applications stay outside this scope. Defaults are filled across all selected model files before natures are inherited. Validation never saves any of them. `mvn test` covers cross-file inheritance, incompatible natures, referenced-model findings, transitive and cyclic references, and unchanged input files.
