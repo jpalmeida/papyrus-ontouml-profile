@@ -21,7 +21,11 @@ public final class Main {
             var findings = Validation.run(resource, Path.of(args[2]));
             findings.stream().sorted().forEach(System.out::println);
             if (!findings.isEmpty()) {
-                throw new IllegalStateException(findings.size() + " semantic constraint violation(s)");
+                System.out.println("Validation failed: " + findings.size()
+                        + (findings.size() == 1 ? " violation" : " violations"));
+                // A findings report is an expected outcome, not a crash: exit without a stack trace.
+                // Under exec:java this ends Maven's JVM too, with this status.
+                System.exit(1);
             }
             System.out.println("Validation passed");
         } else {
