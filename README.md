@@ -277,6 +277,20 @@ Saved files get XMI ids derived from each element's place in the model, such as 
 
 Commit the declarative inputs, released profile, semantic models, and any diagram companions together when changing them. The `target/` directory is ignored.
 
+### Regenerate the conformance report
+
+`scripts/build_conformance.py` writes [docs/conformance.html](docs/conformance.html). It reads the constraints, allowed-type and allowed-end sections and stereotype sections from the specification's LaTeX sources, which are not part of this repository, and the rule files and profile from this one. It needs Python 3 and nothing else. Give it the LaTeX project's folder, and the validator's output on both samples:
+
+```bash
+mkdir -p target
+mvn -q compile exec:java "-Dexec.args=validate examples/invalid.uml rules" > target/invalid.log
+mvn -q compile exec:java "-Dexec.args=validate examples/valid.uml rules" > target/valid.log
+python3 scripts/build_conformance.py /path/to/OntoUML-Specification . docs/conformance.html \
+    target/invalid.log target/valid.log "$(git rev-parse --short HEAD)"
+```
+
+The script fails, and lists why, if an item of the specification is not traced to an implementation, if a traced rule is missing from the rule files, or if a traced rule never fires on `examples/invalid.uml`. When the rules or the specification change, update its tables to match.
+
 ### Status in Papyrus
 
 The OntoUML profile has been applied in Papyrus 7.1.0 and used to stereotype classes and associations, and the validator checks models saved there. The previous Research profile was also checked by hand in Papyrus 7.1.0: applying the profile, saving the model, running native validation and reloading the result in the validator. The standalone build, generation and validation are covered by `mvn test` and `./scripts/smoke.sh`.
