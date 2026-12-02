@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OntoUML profile for Papyrus — conformance to the OntoUML specification</title>
+<style>
+:root {
+  --fg: #1d2330; --muted: #6a7282; --line: #e3e6ec; --bg: #ffffff; --soft: #f6f7f9;
+  --as: #1f7a4d; --as-bg: #e5f4ec; --adj: #8a5a00; --adj-bg: #fdf1d8; --int: #1f5a99; --int-bg: #e3eefb;
+  --mech: #6b3fa0; --mech-bg: #efe7f8; --gap: #a32020; --gap-bg: #fbe4e4;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--fg); background: var(--bg); }
+header, main { max-width: 1440px; margin: 0 auto; padding: 0 28px; }
+header { padding-top: 36px; padding-bottom: 8px; }
+h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.01em; }
+h2 { font-size: 19px; margin: 44px 0 4px; padding-top: 8px; border-top: 1px solid var(--line); }
+h3 { font-size: 15px; margin: 24px 0 6px; }
+p { max-width: 860px; }
+.sub { color: var(--muted); margin: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 22px; color: var(--muted); font-size: 13px; margin: 14px 0 0; }
+.meta b { color: var(--fg); font-weight: 600; }
+.verdict { margin: 22px 0 6px; padding: 14px 18px; border-left: 4px solid var(--as); background: var(--as-bg); border-radius: 4px; max-width: 980px; }
+.cards { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0 4px; }
+.card { flex: 1 1 150px; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; font-size: 13px; color: var(--muted); }
+.card .n { font-size: 26px; font-weight: 650; color: var(--fg); line-height: 1.1; }
+.card.as-specified { border-top: 3px solid var(--as); } .card.adjusted { border-top: 3px solid var(--adj); }
+.card.interpreted { border-top: 3px solid var(--int); } .card.mechanism { border-top: 3px solid var(--mech); }
+.card.gap { border-top: 3px solid var(--gap); }
+nav.toc { margin: 18px 0 0; font-size: 13px; } nav.toc a { margin-right: 14px; }
+.filters { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,0.96); backdrop-filter: blur(4px); padding: 10px 0; margin-top: 16px; border-bottom: 1px solid var(--line); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.filters span { color: var(--muted); font-size: 13px; margin-right: 4px; }
+.filters button { font: inherit; font-size: 13px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; }
+.filters button.on { background: var(--fg); color: #fff; border-color: var(--fg); }
+.counts { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0 8px; font-size: 13px; }
+th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; padding: 8px 10px; border-bottom: 2px solid var(--line); background: var(--soft); }
+td { vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+td:first-child { width: 230px; min-width: 230px; }
+td:first-child .loc { white-space: nowrap; word-break: normal; }
+tr.hidden { display: none; }
+code { font: 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+code.name { font-weight: 600; word-break: break-word; }
+.loc { display: block; color: var(--muted); font: 11.5px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-word; }
+.warn { color: var(--adj); }
+.muted { color: var(--muted); }
+.prose { max-width: 380px; }
+.note { max-width: 340px; color: #3b4251; }
+.pill { display: inline-block; white-space: nowrap; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; }
+.pill.as-specified { color: var(--as); background: var(--as-bg); } .pill.adjusted { color: var(--adj); background: var(--adj-bg); }
+.pill.interpreted { color: var(--int); background: var(--int-bg); } .pill.mechanism { color: var(--mech); background: var(--mech-bg); }
+.pill.gap { color: var(--gap); background: var(--gap-bg); }
+.ev { font-weight: 600; }
+a { color: #1f5a99; text-decoration: none; } a:hover { text-decoration: underline; }
+.issue { font-size: 12px; white-space: nowrap; }
+details summary { cursor: pointer; color: #1f5a99; font-size: 12px; margin-top: 4px; }
+pre { background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; overflow-x: auto; font-size: 11.5px; }
+dl.legend { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; max-width: 900px; }
+dl.legend dd { margin: 0; }
+footer { max-width: 1280px; margin: 40px auto; padding: 16px 28px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); }
+@media print { .filters { display: none; } tr.hidden { display: table-row; } details { display: none; } }
+</style>
+</head>
+<body>
+<header>
+<h1>Conformance of the OntoUML profile for Papyrus to the OntoUML specification</h1>
+<p class="sub">Traceability from every stereotype, meta-property, constraint and allowed-type/allowed-end section of the specification to its implementation.</p>
+<div class="meta">
+<div>Specification: <b>OntoUML-Specification-2026-12-02</b> (LaTeX sources, chapters 10–13)</div>
+<div>Implementation: <b>commit 992a453</b></div>
+<div>Toolchain: Eclipse UML2 5.5, Eclipse OCL 3.22, Epsilon EVL 2.9</div>
+<div>Generated: 2026-12-02</div>
+</div>
+<div class="verdict"><b>Every element of the specification is implemented.</b> 216 items traced: 166 as specified,
+33 with a documented adjustment, 8 by interpreting a rule stated only in prose,
+9 by a mechanism other than a validation rule, and 0 not implemented.
+Each adjustment is forced by a gap or contradiction in the specification.</div>
+<div class="cards"><div class="card as-specified"><div class="n">166</div><div>As specified</div></div><div class="card adjusted"><div class="n">33</div><div>Adjusted</div></div><div class="card interpreted"><div class="n">8</div><div>Prose interpreted</div></div><div class="card mechanism"><div class="n">9</div><div>By mechanism</div></div><div class="card gap"><div class="n">0</div><div>Not implemented</div></div></div>
+<nav class="toc"><a href="#method">Method</a><a href="#stereotypes">Stereotypes</a><a href="#tags">Meta-properties</a><a href="#table">Stereotype table</a><a href="#constraints">Constraints</a><a href="#allowed">Allowed supertypes and subtypes</a><a href="#ends">Allowed ends</a><a href="#added">Added rules</a></nav>
+</header>
+<main>
+<div class="filters"><span>Show</span>
+<button class="on" data-filter="all">All</button>
+<button data-filter="as-specified">As specified</button><button data-filter="adjusted">Adjusted</button>
+<button data-filter="interpreted">Prose interpreted</button><button data-filter="mechanism">By mechanism</button>
+</div>
+
+<h2 id="method">Method</h2>
+<p>The specification items were extracted from the LaTeX sources: every active <code>constraint</code> block (57: 47 with OCL, 8 in prose only, 2 derivations), every “Allowed Supertypes” and “Allowed Subtypes” section (38), every “Allowed Ends” section (23), every stereotype section, the meta-properties of OntoUMLClass, and the stereotype table <code>tab:stereotype-properties</code>. The stereotype hierarchy was read from the profile diagrams (<code>img/*.svg</code>), since several abstract stereotypes have no section in the text. <code>profile.xml</code> was not used as a source.</p>
+<p>The implementation was read from the generated profile (<code>examples/OntoUML.profile.uml</code>), the rule files (<code>rules/ontouml.ocl</code>, <code>rules/ontouml.evl</code>) and the validator. The allowed-type lists were read by evaluating the rule file's own <code>supertypesAllowed</code> and <code>subtypesAllowed</code> operations and comparing them with the specification's lists. The report generator refuses to produce a report if any specification item is untraced, if a traced rule does not exist, or if a traced rule never fires on the test model.</p>
+<p><b>Evidence.</b> <code>examples/valid.uml</code> passes every rule. <code>examples/invalid.uml</code> breaks each rule at least once; the evidence column gives the number of findings and the elements reported. Both models are generated by <code>Examples.java</code> and checked by <code>scripts/smoke.sh</code>.</p>
+<dl class="legend">
+<dt><span class="pill as-specified">As specified</span></dt><dd>Same meaning as the specification. Navigation from a stereotype application to its base element may be corrected, since much of the specification's OCL confuses the two (§1.1).</dd>
+<dt><span class="pill adjusted">Adjusted</span></dt><dd>Implemented with a change forced by a gap or contradiction in the specification. The change and its reason are given.</dd>
+<dt><span class="pill interpreted">Prose interpreted</span></dt><dd>The specification states the rule only in prose; the reading implemented is given.</dd>
+<dt><span class="pill mechanism">By mechanism</span></dt><dd>Realized by something other than a validation rule, such as the profile's structure or a derivation applied before validation.</dd>
+</dl>
+
+<h2 id="stereotypes">Stereotypes</h2>
+<p class="counts">As specified 58 · Adjusted 1 · By mechanism 7</p>
+<table><thead><tr><th>Stereotype</th><th>Parent (diagram)</th><th>Abstract</th><th>Metaclass</th><th>Implementation</th><th>Status</th><th>Note</th></tr></thead>
+<tbody><tr data-status="as-specified">
+<td><code class="name">«OntoUMLClass»</code><span class="loc">10_Endurants.tex:174</span><div class="loc">Figure “Endurant Classes”</div></td>
+<td>—</td><td>yes</td>
+<td>Class</td>
+<td><code>OntoUMLClass</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent — · abstract</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«Sortal»</code><span class="loc">10_Endurants.tex:290</span><div class="loc">Figure “Endurant Classes”</div></td>
+<td>OntoUMLClass</td><td>yes</td>
+<td>Class</td>
+<td><code>Sortal</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent OntoUMLClass · abstract</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«NonSortal»</code><span class="loc">10_Endurants.tex:330</span><div class="loc">Figure “Endurant Classes”</div></td>
+<td>OntoUMLClass</td><td>yes</td>
+<td>Class</td>
+<td><code>NonSortal</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent OntoUMLClass · abstract</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«RigidSortal»</code><span class="loc">10_Endurants.tex:388</span><div class="loc">Figure “Endurant Classes”</div></td>
+<td>Sortal</td><td>yes</td>
+<td>Class</td>
+<td><code>RigidSortal</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent Sortal · abstract</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«AntiRigidSortal»</code><span class="loc">10_Endurants.tex:490</span><div class="loc">Figure “Endurant Classes”</div></td>
+<td>Sortal</td><td>yes</td>
+<td>Class</td>
+<td><code>AntiRigidSortal</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent Sortal · abstract</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«UltimateSortal»</code><span class="loc">10_Endurants.tex:425</span><div class="loc">Figure “Endurant Classes”</div></td>
+<td>RigidSortal</td><td>yes</td>
+<td>Class</td>
+<td><code>UltimateSortal</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent RigidSortal · abstract</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«FirstOrderUltimateSortal»</code><span class="loc">10_Endurants.tex:470</span><div class="loc">Figure “Endurant Classes”</div></td>
+<td>UltimateSortal</td><td>yes</td>
+<td>Class</td>
+<td><code>FirstOrderUltimateSortal</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent UltimateSortal · abstract</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«AntiRigidNonSortal»</code><span class="loc">10_Endurants.tex:534</span><div class="loc">Figure “Endurant Classes”</div></td>
+<td>NonSortal</td><td>yes</td>
+<td>Class</td>
+<td><code>AntiRigidNonSortal</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent NonSortal · abstract</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«kind»</code><span class="loc">10_Endurants.tex:558</span><div class="loc">Figure “Endurant Classes”</div></td>
+<td>FirstOrderUltimateSortal</td><td>no</td>
+<td>Class</td>
+<td><code>kind</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent FirstOrderUltimateSortal</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«collective»</code><span class="loc">10_Endurants.tex:598</span><div class="loc">Figure “Endurant Classes”</div></td>
+<td>FirstOrderUltimateSortal</td><td>no</td>
+<td>Class</td>
+<td><code>collective</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent FirstOrderUltimateSortal</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«quantity»</code><span class="loc">10_Endurants.tex:637</span><div class="loc">Figure “Endurant Classes”</div></td>
+<td>FirstOrderUltimateSortal</td><td>no</td>
+<td>Class</td>
+<td><code>quantity</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent FirstOrderUltimateSortal</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«relator»</code><span class="loc">10_Endurants.tex:677</span><div class="loc">Figure “Endurant Classes”</div></td>
+<td>FirstOrderUltimateSortal</td><td>no</td>
+<td>Class</td>
+<td><code>relator</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent FirstOrderUltimateSortal</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«intrinsicMode»</code><span class="loc">10_Endurants.tex:716</span><div class="loc">Figure “Endurant Classes”</div></td>
+<td>FirstOrderUltimateSortal</td><td>no</td>
+<td>Class</td>
+<td><code>intrinsicMode</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent FirstOrderUltimateSortal</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«extrinsicMode»</code><span class="loc">10_Endurants.tex:754</span><div class="loc">Figure “Endurant Classes”</div></td>
+<td>FirstOrderUltimateSortal</td><td>no</td>
+<td>Class</td>
+<td><code>extrinsicMode</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent FirstOrderUltimateSortal</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«quality»</code><span class="loc">10_Endurants.tex:839</span><div class="loc">Figure “Endurant Classes”</div></td>
+<td>FirstOrderUltimateSortal</td><td>no</td>
+<td>Class</td>
+<td><code>quality</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent FirstOrderUltimateSortal</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«event»</code><span class="loc">11_Events.tex:22</span><div class="loc">Figure “Event Classes”</div></td>
+<td>FirstOrderUltimateSortal</td><td>no</td>
+<td>Class</td>
+<td><code>event</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent FirstOrderUltimateSortal</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«situation»</code><span class="loc">12_Situations.tex:14</span><div class="loc">Figure “Situation Classes”</div></td>
+<td>FirstOrderUltimateSortal</td><td>no</td>
+<td>Class</td>
+<td><code>situation</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent FirstOrderUltimateSortal</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«abstract»</code><span class="loc">10_Endurants.tex:879</span> <span class="warn">commented out</span><div class="loc warn">in no figure</div></td>
+<td>FirstOrderUltimateSortal</td><td>no</td>
+<td>Class</td>
+<td><code>abstract</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent FirstOrderUltimateSortal</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note">Its section is commented out and it is in no diagram, but other sections refer to it; implemented under FirstOrderUltimateSortal, as in profile.xml. <span class="issue">§6.2</span></td></tr><tr data-status="as-specified">
+<td><code class="name">«type»</code><span class="loc">13_Multi.tex:158</span><div class="loc">Figure “Multilevel Classes”</div></td>
+<td>UltimateSortal</td><td>no</td>
+<td>Class</td>
+<td><code>type</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent UltimateSortal</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«subkind»</code><span class="loc">10_Endurants.tex:897</span><div class="loc">Figure “Endurant Classes”</div></td>
+<td>RigidSortal</td><td>no</td>
+<td>Class</td>
+<td><code>subkind</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent RigidSortal</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«role»</code><span class="loc">10_Endurants.tex:948</span><div class="loc">Figure “Endurant Classes”</div></td>
+<td>AntiRigidSortal</td><td>no</td>
+<td>Class</td>
+<td><code>role</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent AntiRigidSortal</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«phase»</code><span class="loc">10_Endurants.tex:973</span><div class="loc">Figure “Endurant Classes”</div></td>
+<td>AntiRigidSortal</td><td>no</td>
+<td>Class</td>
+<td><code>phase</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent AntiRigidSortal</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«historicalRole»</code><span class="loc">11_Events.tex:63</span><div class="loc">Figure “Event Classes”</div></td>
+<td>AntiRigidSortal</td><td>no</td>
+<td>Class</td>
+<td><code>historicalRole</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent AntiRigidSortal</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«category»</code><span class="loc">10_Endurants.tex:1034</span><div class="loc">Figure “Endurant Classes”</div></td>
+<td>NonSortal</td><td>no</td>
+<td>Class</td>
+<td><code>category</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent NonSortal</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«mixin»</code><span class="loc">10_Endurants.tex:1135</span><div class="loc">Figure “Endurant Classes”</div></td>
+<td>NonSortal</td><td>no</td>
+<td>Class</td>
+<td><code>mixin</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent NonSortal</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«roleMixin»</code><span class="loc">10_Endurants.tex:1083</span><div class="loc">Figure “Endurant Classes”</div></td>
+<td>AntiRigidNonSortal</td><td>no</td>
+<td>Class</td>
+<td><code>roleMixin</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent AntiRigidNonSortal</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«phaseMixin»</code><span class="loc">10_Endurants.tex:1109</span><div class="loc">Figure “Endurant Classes”</div></td>
+<td>AntiRigidNonSortal</td><td>no</td>
+<td>Class</td>
+<td><code>phaseMixin</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent AntiRigidNonSortal</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«historicalRoleMixin»</code><span class="loc">11_Events.tex:112</span><div class="loc">Figure “Event Classes”</div></td>
+<td>AntiRigidNonSortal</td><td>no</td>
+<td>Class</td>
+<td><code>historicalRoleMixin</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent AntiRigidNonSortal</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«OntoUMLAssociation»</code><span class="loc">no section</span><div class="loc">Figure “Endurant Associations”</div></td>
+<td>—</td><td>yes</td>
+<td>Association</td>
+<td><code>OntoUMLAssociation</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent — · abstract</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note">Defined only in the diagrams. <span class="issue">§6.3</span></td></tr><tr data-status="as-specified">
+<td><code class="name">«OntoUMLBinaryAssociation»</code><span class="loc">no section</span><div class="loc">Figure “Endurant Associations”</div></td>
+<td>OntoUMLAssociation</td><td>yes</td>
+<td>Association</td>
+<td><code>OntoUMLBinaryAssociation</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent OntoUMLAssociation · abstract</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note">Defined only in the diagrams. <span class="issue">§6.3</span></td></tr><tr data-status="as-specified">
+<td><code class="name">«material»</code><span class="loc">10_Endurants.tex:1222</span><div class="loc">Figure “Endurant Associations”</div></td>
+<td>OntoUMLAssociation</td><td>no</td>
+<td>Association</td>
+<td><code>material</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent OntoUMLAssociation</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«comparative»</code><span class="loc">10_Endurants.tex:1355</span><div class="loc">Figure “Endurant Associations”</div></td>
+<td>OntoUMLAssociation</td><td>no</td>
+<td>Association</td>
+<td><code>comparative</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent OntoUMLAssociation</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«ExistentialDependence»</code><span class="loc">10_Endurants.tex:1203</span><div class="loc">Figure “Endurant Associations”</div></td>
+<td>OntoUMLBinaryAssociation</td><td>yes</td>
+<td>Association</td>
+<td><code>ExistentialDependence</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent OntoUMLBinaryAssociation · abstract</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«Parthood»</code><span class="loc">10_Endurants.tex:1211</span><div class="loc">Figure “Endurant Associations”</div></td>
+<td>OntoUMLBinaryAssociation</td><td>yes</td>
+<td>Association</td>
+<td><code>Parthood</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent OntoUMLBinaryAssociation · abstract</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«constitution»</code><span class="loc">10_Endurants.tex:1522</span><div class="loc">Figure “Endurant Associations”</div></td>
+<td>OntoUMLBinaryAssociation</td><td>no</td>
+<td>Association</td>
+<td><code>constitution</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent OntoUMLBinaryAssociation</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«characterization»</code><span class="loc">10_Endurants.tex:1257</span><div class="loc">Figure “Endurant Associations”</div></td>
+<td>ExistentialDependence</td><td>no</td>
+<td>Association</td>
+<td><code>characterization</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent ExistentialDependence</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«mediation»</code><span class="loc">10_Endurants.tex:1289</span><div class="loc">Figure “Endurant Associations”</div></td>
+<td>ExistentialDependence</td><td>no</td>
+<td>Association</td>
+<td><code>mediation</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent ExistentialDependence</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«externalDependence»</code><span class="loc">10_Endurants.tex:1324</span><div class="loc">Figure “Endurant Associations”</div></td>
+<td>ExistentialDependence</td><td>no</td>
+<td>Association</td>
+<td><code>externalDependence</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent ExistentialDependence</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«componenthood»</code><span class="loc">10_Endurants.tex:1391</span><div class="loc">Figure “Endurant Associations”</div></td>
+<td>Parthood</td><td>no</td>
+<td>Association</td>
+<td><code>componenthood</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent Parthood</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«membership»</code><span class="loc">10_Endurants.tex:1421</span><div class="loc">Figure “Endurant Associations”</div></td>
+<td>Parthood</td><td>no</td>
+<td>Association</td>
+<td><code>membership</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent Parthood</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«subCollection»</code><span class="loc">10_Endurants.tex:1454</span><div class="loc">Figure “Endurant Associations”</div></td>
+<td>Parthood</td><td>no</td>
+<td>Association</td>
+<td><code>subCollection</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent Parthood</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«subQuantity»</code><span class="loc">10_Endurants.tex:1488</span><div class="loc">Figure “Endurant Associations”</div></td>
+<td>Parthood</td><td>no</td>
+<td>Association</td>
+<td><code>subQuantity</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent Parthood</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«structural»</code><span class="loc">11_Events.tex:382</span><div class="loc">Figure “Event Associations”</div></td>
+<td>Parthood</td><td>no</td>
+<td>Association</td>
+<td><code>structural</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent Parthood</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«temporal»</code><span class="loc">11_Events.tex:414</span><div class="loc">Figure “Event Associations”</div></td>
+<td>Parthood</td><td>no</td>
+<td>Association</td>
+<td><code>temporal</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent Parthood</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«participational»</code><span class="loc">11_Events.tex:446</span><div class="loc">Figure “Event Associations”</div></td>
+<td>Parthood</td><td>no</td>
+<td>Association</td>
+<td><code>participational</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent Parthood</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«creation»</code><span class="loc">11_Events.tex:241</span><div class="loc">Figure “Event Associations”</div></td>
+<td>OntoUMLBinaryAssociation</td><td>no</td>
+<td>Association</td>
+<td><code>creation</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent OntoUMLBinaryAssociation</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note">Follows the diagram. The prose calls it a «participation». <span class="issue">§5.6</span></td></tr><tr data-status="as-specified">
+<td><code class="name">«termination»</code><span class="loc">11_Events.tex:273</span><div class="loc">Figure “Event Associations”</div></td>
+<td>OntoUMLBinaryAssociation</td><td>no</td>
+<td>Association</td>
+<td><code>termination</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent OntoUMLBinaryAssociation</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note">Follows the diagram. The prose calls it a «participation». <span class="issue">§5.6</span></td></tr><tr data-status="as-specified">
+<td><code class="name">«change»</code><span class="loc">11_Events.tex:348</span><div class="loc">Figure “Event Associations”</div></td>
+<td>OntoUMLBinaryAssociation</td><td>no</td>
+<td>Association</td>
+<td><code>change</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent OntoUMLBinaryAssociation</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note">Follows the diagram. The prose calls it a «participation». <span class="issue">§5.6</span></td></tr><tr data-status="as-specified">
+<td><code class="name">«participation»</code><span class="loc">11_Events.tex:209</span><div class="loc">Figure “Event Associations”</div></td>
+<td>OntoUMLBinaryAssociation</td><td>no</td>
+<td>Association</td>
+<td><code>participation</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent OntoUMLBinaryAssociation</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note">Follows the diagram. The prose calls it an existential dependence. <span class="issue">§5.6</span></td></tr><tr data-status="as-specified">
+<td><code class="name">«manifestation»</code><span class="loc">11_Events.tex:314</span><div class="loc">Figure “Event Associations”</div></td>
+<td>OntoUMLBinaryAssociation</td><td>no</td>
+<td>Association</td>
+<td><code>manifestation</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent OntoUMLBinaryAssociation</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«historicalDependence»</code><span class="loc">11_Events.tex:162</span><div class="loc">Figure “Event Associations”</div></td>
+<td>OntoUMLBinaryAssociation</td><td>no</td>
+<td>Association</td>
+<td><code>historicalDependence</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent OntoUMLBinaryAssociation</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«bringingAbout»</code><span class="loc">12_Situations.tex:96</span><div class="loc">Figure “Situation Associations”</div></td>
+<td>OntoUMLBinaryAssociation</td><td>no</td>
+<td>Association</td>
+<td><code>bringingAbout</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent OntoUMLBinaryAssociation</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«triggering»</code><span class="loc">12_Situations.tex:64</span><div class="loc">Figure “Situation Associations”</div></td>
+<td>OntoUMLBinaryAssociation</td><td>no</td>
+<td>Association</td>
+<td><code>triggering</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent OntoUMLBinaryAssociation</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«presence»</code><span class="loc">12_Situations.tex:131</span><div class="loc">Figure “Situation Associations”</div></td>
+<td>OntoUMLBinaryAssociation</td><td>no</td>
+<td>Association</td>
+<td><code>presence</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent OntoUMLBinaryAssociation</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«instantiation»</code><span class="loc">13_Multi.tex:204</span><div class="loc">Figure “Multilevel Associations”</div></td>
+<td>OntoUMLBinaryAssociation</td><td>no</td>
+<td>Association</td>
+<td><code>instantiation</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent OntoUMLBinaryAssociation</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="adjusted">
+<td><code class="name">«OntoUML Property»</code><span class="loc">no section</span><div class="loc">Figure “Endurant Properties”</div></td>
+<td>—</td><td>yes</td>
+<td>Property</td>
+<td><code>OntoUMLProperty</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent — · abstract</div></td>
+<td><span class="pill adjusted">Adjusted</span></td><td class="note">Named OntoUMLProperty: a stereotype name becomes an Ecore class name, which cannot contain a space. <span class="issue">§6.3</span></td></tr><tr data-status="as-specified">
+<td><code class="name">«addOnly»</code><span class="loc">10_Endurants.tex:1583</span><div class="loc">Figure “Endurant Properties”</div></td>
+<td>OntoUML Property</td><td>no</td>
+<td>Property</td>
+<td><code>addOnly</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent OntoUMLProperty</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«begin»</code><span class="loc">11_Events.tex:488</span><div class="loc">Figure “Event Properties”</div></td>
+<td>OntoUML Property</td><td>no</td>
+<td>Property</td>
+<td><code>begin</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent OntoUMLProperty</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified">
+<td><code class="name">«end»</code><span class="loc">11_Events.tex:538</span><div class="loc">Figure “Event Properties”</div></td>
+<td>OntoUML Property</td><td>no</td>
+<td>Property</td>
+<td><code>end</code> <span class="loc">examples/OntoUML.profile.uml</span><div class="loc">parent OntoUMLProperty</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr><td><code class="name">«mode»</code><span class="loc">10_Endurants.tex:793</span> <span class="loc warn">section commented out</span></td>
+<td colspan="4" class="muted">Not a stereotype of the profile: in no diagram, and its section is withdrawn. Its references elsewhere are read as «intrinsicMode» and «extrinsicMode».</td>
+<td><span class="muted">not required</span></td><td class="note"><span class="issue">§6.1</span></td></tr></tbody></table>
+<h3>Generalization sets of the profile</h3>
+<table><thead><tr><th>Set (diagram)</th><th>Implementation</th><th>Status</th><th>Note</th></tr></thead><tbody><tr data-status="mechanism"><td><code class="name">ontouml-classes</code> <span class="loc">{complete, disjoint}</span></td>
+<td><a href="../rules/ontouml.evl"><code>classesMustHaveExactlyOneStereotype</code></a><span class="loc">rules/ontouml.evl:18</span></td><td><span class="pill mechanism">By mechanism</span></td>
+<td class="note">Complete: every general in the set is an abstract stereotype, so only its specializations can be applied. Disjoint: a class may carry only one OntoUML class stereotype. Recorded as comments in profile/ontouml.properties.</td></tr><tr data-status="mechanism"><td><code class="name">sortals</code> <span class="loc">{complete, disjoint}</span></td>
+<td><a href="../rules/ontouml.evl"><code>classesMustHaveExactlyOneStereotype</code></a><span class="loc">rules/ontouml.evl:18</span></td><td><span class="pill mechanism">By mechanism</span></td>
+<td class="note">Complete: every general in the set is an abstract stereotype, so only its specializations can be applied. Disjoint: a class may carry only one OntoUML class stereotype. Recorded as comments in profile/ontouml.properties.</td></tr><tr data-status="mechanism"><td><code class="name">non-sortals</code> <span class="loc">{complete, disjoint}</span></td>
+<td><a href="../rules/ontouml.evl"><code>classesMustHaveExactlyOneStereotype</code></a><span class="loc">rules/ontouml.evl:18</span></td><td><span class="pill mechanism">By mechanism</span></td>
+<td class="note">Complete: every general in the set is an abstract stereotype, so only its specializations can be applied. Disjoint: a class may carry only one OntoUML class stereotype. Recorded as comments in profile/ontouml.properties.</td></tr><tr data-status="mechanism"><td><code class="name">rigid-sortals</code> <span class="loc">{complete, disjoint}</span></td>
+<td><a href="../rules/ontouml.evl"><code>classesMustHaveExactlyOneStereotype</code></a><span class="loc">rules/ontouml.evl:18</span></td><td><span class="pill mechanism">By mechanism</span></td>
+<td class="note">Complete: every general in the set is an abstract stereotype, so only its specializations can be applied. Disjoint: a class may carry only one OntoUML class stereotype. Recorded as comments in profile/ontouml.properties.</td></tr><tr data-status="mechanism"><td><code class="name">anti-rigid-sortals</code> <span class="loc">{complete, disjoint}</span></td>
+<td><a href="../rules/ontouml.evl"><code>classesMustHaveExactlyOneStereotype</code></a><span class="loc">rules/ontouml.evl:18</span></td><td><span class="pill mechanism">By mechanism</span></td>
+<td class="note">Complete: every general in the set is an abstract stereotype, so only its specializations can be applied. Disjoint: a class may carry only one OntoUML class stereotype. Recorded as comments in profile/ontouml.properties.</td></tr><tr data-status="mechanism"><td><code class="name">anti-rigid-non-sortals</code> <span class="loc">{complete, disjoint}</span></td>
+<td><a href="../rules/ontouml.evl"><code>classesMustHaveExactlyOneStereotype</code></a><span class="loc">rules/ontouml.evl:18</span></td><td><span class="pill mechanism">By mechanism</span></td>
+<td class="note">Complete: every general in the set is an abstract stereotype, so only its specializations can be applied. Disjoint: a class may carry only one OntoUML class stereotype. Recorded as comments in profile/ontouml.properties.</td></tr><tr data-status="mechanism"><td><code class="name">ultimate-sortals</code> <span class="loc">{complete, disjoint}</span></td>
+<td><a href="../rules/ontouml.evl"><code>classesMustHaveExactlyOneStereotype</code></a><span class="loc">rules/ontouml.evl:18</span></td><td><span class="pill mechanism">By mechanism</span></td>
+<td class="note">Complete: every general in the set is an abstract stereotype, so only its specializations can be applied. Disjoint: a class may carry only one OntoUML class stereotype. Recorded as comments in profile/ontouml.properties.</td></tr></tbody></table>
+
+<h2 id="tags">Meta-properties and ontological natures</h2>
+<p class="counts">As specified 16 · Adjusted 1</p>
+<table><thead><tr><th>Item</th><th>Specification</th><th>Implementation</th><th>Status</th><th>Note</th></tr></thead>
+<tbody><tr data-status="adjusted"><td><code class="name">restrictedTo</code><span class="loc">10_Endurants.tex:181</span></td>
+<td>OntologicalNature [1..*]</td>
+<td>OntologicalNature [0..*]</td>
+<td><span class="pill adjusted">Adjusted</span></td><td class="note">Lower bound relaxed to 0 so that an empty value can be filled by the stereotype&#x27;s default nature or derived from the ultimate sortal; restrictedToNotEmpty enforces the lower bound after that step. Papyrus would otherwise report every class left empty. (§5.3)</td></tr><tr data-status="as-specified"><td><code class="name">order</code><span class="loc">10_Endurants.tex:210</span></td>
+<td>UnlimitedNatural [1..1] = 1</td>
+<td>UnlimitedNatural [1..1] = 1</td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"></td></tr><tr data-status="as-specified"><td><code class="name">isPowertype</code><span class="loc">10_Endurants.tex:214</span></td>
+<td>Boolean [1..1] = false</td>
+<td>Boolean [1..1] = false</td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"></td></tr><tr data-status="as-specified"><td><code class="name">OntologicalNature</code><span class="loc">10_Endurants.tex:185</span></td>
+<td>11 literals: FUNCTIONAL_COMPLEX, COLLECTIVE, QUANTITY, RELATOR, INTRINSIC_MODE, EXTRINSIC_MODE, QUALITY, EVENT, SITUATION, TYPE, ABSTRACT</td><td>same 11 literals, same order</td><td><span class="pill as-specified">As specified</span></td><td></td></tr><tr data-status="as-specified"><td>substantial nature set<span class="loc">10_Endurants.tex:203</span></td>
+<td colspan="2"><a href="../rules/ontouml.evl"><code>substantialNatures</code></a><span class="loc">rules/ontouml.evl:613</span></td><td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td>endurant nature set<span class="loc">10_Endurants.tex:205</span></td>
+<td colspan="2"><a href="../rules/ontouml.evl"><code>endurantNatures</code></a><span class="loc">rules/ontouml.evl:617</span></td><td><span class="pill as-specified">As specified</span></td><td class="note">TYPE is included, as defined (§5.2). <span class="issue">§5.2</span></td></tr><tr data-status="as-specified"><td>concrete individual nature set<span class="loc">10_Endurants.tex:207</span></td>
+<td colspan="2"><a href="../rules/ontouml.evl"><code>concreteIndividualNatures</code></a><span class="loc">rules/ontouml.evl:621</span></td><td><span class="pill as-specified">As specified</span></td><td class="note">TYPE is included, as defined (§5.2). <span class="issue">§5.2</span></td></tr></tbody></table>
+
+<h2 id="table">Stereotype table (tab:stereotype-properties)</h2>
+<p class="counts">As specified 12 · Adjusted 2 · rigidity and sortality are realized by the stereotype hierarchy above</p>
+<table><thead><tr><th>Stereotype</th><th>Rigidity, sortality</th><th>restrictedTo</th><th>order</th><th>isAbstract</th><th>Implementation</th><th>Status</th><th>Note</th></tr></thead>
+<tbody><tr data-status="as-specified"><td><code class="name">«kind»</code></td><td>Rigid, ultimate sortal</td>
+<td>exactly {FUNCTIONAL_COMPLEX}</td><td>1</td><td>–</td>
+<td><a href="../rules/ontouml.ocl"><code>kindRestrictedToFunctionalComplex</code></a><span class="loc">rules/ontouml.ocl:69</span><br><a href="../rules/ontouml.ocl"><code>isFirstOrder</code></a><span class="loc">rules/ontouml.ocl:60</span><div class="loc">default nature: FUNCTIONAL_COMPLEX</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"></td></tr><tr data-status="as-specified"><td><code class="name">«collective»</code></td><td>Rigid, ultimate sortal</td>
+<td>exactly {COLLECTIVE}</td><td>1</td><td>–</td>
+<td><a href="../rules/ontouml.ocl"><code>collectiveRestrictedTo</code></a><span class="loc">rules/ontouml.ocl:74</span><br><a href="../rules/ontouml.ocl"><code>isFirstOrder</code></a><span class="loc">rules/ontouml.ocl:60</span><div class="loc">default nature: COLLECTIVE</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"></td></tr><tr data-status="as-specified"><td><code class="name">«quantity»</code></td><td>Rigid, ultimate sortal</td>
+<td>exactly {QUANTITY}</td><td>1</td><td>–</td>
+<td><a href="../rules/ontouml.ocl"><code>quantityRestrictedTo</code></a><span class="loc">rules/ontouml.ocl:79</span><br><a href="../rules/ontouml.ocl"><code>isFirstOrder</code></a><span class="loc">rules/ontouml.ocl:60</span><div class="loc">default nature: QUANTITY</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"></td></tr><tr data-status="as-specified"><td><code class="name">«relator»</code></td><td>Rigid, ultimate sortal</td>
+<td>exactly {RELATOR}</td><td>1</td><td>–</td>
+<td><a href="../rules/ontouml.ocl"><code>relatorRestrictedToRelator</code></a><span class="loc">rules/ontouml.ocl:84</span><br><a href="../rules/ontouml.ocl"><code>isFirstOrder</code></a><span class="loc">rules/ontouml.ocl:60</span><div class="loc">default nature: RELATOR</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"></td></tr><tr data-status="adjusted"><td><code class="name">«intrinsicMode»</code></td><td>Rigid, ultimate sortal</td>
+<td>non-empty subset of {INTRINSIC_MODE, EXTRINSIC_MODE}</td><td>1</td><td>–</td>
+<td><a href="../rules/ontouml.ocl"><code>intrinsicModeRestrictedTo</code></a><span class="loc">rules/ontouml.ocl:89</span><br><a href="../rules/ontouml.ocl"><code>isFirstOrder</code></a><span class="loc">rules/ontouml.ocl:60</span><div class="loc">default nature: INTRINSIC_MODE</div></td>
+<td><span class="pill adjusted">Adjusted</span></td><td class="note">The constraint intrinsicModeRestrictedTo (exactly {INTRINSIC_MODE}) is implemented; the table contradicts it. (§5.5)</td></tr><tr data-status="adjusted"><td><code class="name">«extrinsicMode»</code></td><td>Rigid, ultimate sortal</td>
+<td>non-empty subset of {INTRINSIC_MODE, EXTRINSIC_MODE}</td><td>1</td><td>–</td>
+<td><a href="../rules/ontouml.ocl"><code>extrinsicModeRestrictedTo</code></a><span class="loc">rules/ontouml.ocl:94</span><br><a href="../rules/ontouml.ocl"><code>isFirstOrder</code></a><span class="loc">rules/ontouml.ocl:60</span><div class="loc">default nature: EXTRINSIC_MODE</div></td>
+<td><span class="pill adjusted">Adjusted</span></td><td class="note">The constraint extrinsicModeRestrictedTo (exactly {EXTRINSIC_MODE}) is implemented; the table contradicts it. (§5.5)</td></tr><tr data-status="as-specified"><td><code class="name">«quality»</code></td><td>Rigid, ultimate sortal</td>
+<td>exactly {QUALITY}</td><td>1</td><td>–</td>
+<td><a href="../rules/ontouml.ocl"><code>qualityRestrictedToQuality</code></a><span class="loc">rules/ontouml.ocl:99</span><br><a href="../rules/ontouml.ocl"><code>isFirstOrder</code></a><span class="loc">rules/ontouml.ocl:60</span><div class="loc">default nature: QUALITY</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"></td></tr><tr data-status="as-specified"><td><code class="name">«subkind»</code></td><td>Rigid, subordinate sortal</td>
+<td>any single OntologicalNature</td><td>any</td><td>–</td>
+<td><a href="../rules/ontouml.evl"><code>restrictedToSingleNature</code></a><span class="loc">rules/ontouml.evl:69</span><br><a href="../rules/ontouml.evl"><code>sortalMustSpecializeUltimateSortal</code></a><span class="loc">rules/ontouml.evl:60</span><div class="loc">default nature: —</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"></td></tr><tr data-status="as-specified"><td><code class="name">«role»</code></td><td>Anti-rigid, subordinate sortal</td>
+<td>any single OntologicalNature except {EVENT, ABSTRACT}</td><td>any</td><td>–</td>
+<td><a href="../rules/ontouml.evl"><code>restrictedToSingleNature</code></a><span class="loc">rules/ontouml.evl:69</span><br><a href="../rules/ontouml.evl"><code>antiRigidSortalCannotSpecializeAbstractOrEvent</code></a><span class="loc">rules/ontouml.evl:100</span><br><a href="../rules/ontouml.evl"><code>restrictionCompatibleSpecialization</code></a><span class="loc">rules/ontouml.evl:33</span><br><a href="../rules/ontouml.evl"><code>allowedSupertypes</code></a><span class="loc">rules/ontouml.evl:39</span><div class="loc">default nature: —</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note">No rule names the exception directly: a role restricted to EVENT or ABSTRACT must specialize a class with that nature (restrictionCompatibleSpecialization), which antiRigidSortalCannotSpecializeAbstractOrEvent and allowedSupertypes forbid.</td></tr><tr data-status="as-specified"><td><code class="name">«phase»</code></td><td>Anti-rigid, subordinate sortal</td>
+<td>any single OntologicalNature except {EVENT, ABSTRACT}</td><td>any</td><td>–</td>
+<td><a href="../rules/ontouml.evl"><code>restrictedToSingleNature</code></a><span class="loc">rules/ontouml.evl:69</span><br><a href="../rules/ontouml.evl"><code>antiRigidSortalCannotSpecializeAbstractOrEvent</code></a><span class="loc">rules/ontouml.evl:100</span><br><a href="../rules/ontouml.evl"><code>restrictionCompatibleSpecialization</code></a><span class="loc">rules/ontouml.evl:33</span><br><a href="../rules/ontouml.evl"><code>allowedSupertypes</code></a><span class="loc">rules/ontouml.evl:39</span><div class="loc">default nature: —</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note">As for «role».</td></tr><tr data-status="as-specified"><td><code class="name">«category»</code></td><td>Rigid, non-sortal</td>
+<td>non-empty subset of OntologicalNature</td><td>any</td><td>true</td>
+<td><a href="../rules/ontouml.ocl"><code>restrictedToNotEmpty</code></a><span class="loc">rules/ontouml.ocl:18</span><br><a href="../rules/ontouml.evl"><code>nonSortalMustBeAbstract</code></a><span class="loc">rules/ontouml.evl:115</span><div class="loc">default nature: —</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"></td></tr><tr data-status="as-specified"><td><code class="name">«roleMixin»</code></td><td>Anti-rigid, non-sortal</td>
+<td>non-empty subset of OntologicalNature</td><td>any</td><td>true</td>
+<td><a href="../rules/ontouml.ocl"><code>restrictedToNotEmpty</code></a><span class="loc">rules/ontouml.ocl:18</span><br><a href="../rules/ontouml.evl"><code>nonSortalMustBeAbstract</code></a><span class="loc">rules/ontouml.evl:115</span><div class="loc">default nature: —</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"></td></tr><tr data-status="as-specified"><td><code class="name">«phaseMixin»</code></td><td>Anti-rigid, non-sortal</td>
+<td>non-empty subset of OntologicalNature</td><td>any</td><td>true</td>
+<td><a href="../rules/ontouml.ocl"><code>restrictedToNotEmpty</code></a><span class="loc">rules/ontouml.ocl:18</span><br><a href="../rules/ontouml.evl"><code>nonSortalMustBeAbstract</code></a><span class="loc">rules/ontouml.evl:115</span><div class="loc">default nature: —</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"></td></tr><tr data-status="as-specified"><td><code class="name">«mixin»</code></td><td>Semi-rigid, non-sortal</td>
+<td>non-empty subset of OntologicalNature</td><td>any</td><td>true</td>
+<td><a href="../rules/ontouml.ocl"><code>restrictedToNotEmpty</code></a><span class="loc">rules/ontouml.ocl:18</span><br><a href="../rules/ontouml.evl"><code>nonSortalMustBeAbstract</code></a><span class="loc">rules/ontouml.evl:115</span><div class="loc">default nature: —</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"></td></tr></tbody></table>
+
+<h2 id="constraints">Constraints</h2>
+<p class="counts">As specified 35 · Adjusted 12 · Prose interpreted 8 · By mechanism 2</p>
+<table><thead><tr><th>Specification</th><th>Statement</th><th>Implementation</th><th>Status</th><th>Adjustment or reading</th><th>Evidence (invalid.uml)</th></tr></thead>
+<tbody><tr data-status="adjusted">
+<td><code class="name">classesMustHaveExactlyOneStereotype</code><span class="loc">10_Endurants.tex:220</span><div class="loc">OntoUMLClass · OCL</div></td>
+<td class="prose">Every class in an OntoUML model must be decorated with at least one stereotype defined in this profile.<details><summary>OCL</summary><pre>context Class
+inv classesMustHaveExactlyOneStereotype:
+    Sequence{
+        self.oclIsKindOf(kind),
+        self.oclIsKindOf(collective),
+        self.oclIsKindOf(quantity),
+        self.oclIsKindOf(relator),
+        self.oclIsKindOf(quality),
+        self.oclIsKindOf(mode),
+        self.oclIsKindOf(subkind),
+        self.oclIsKindOf(role),
+        self.oclIsKindOf(phase),
+        self.oclIsKindOf(historicalRole),
+        self.oclIsKindOf(category),
+        self.oclIsKindOf(mixin),
+        self.oclIsKindOf(roleMixin),
+        self.oclIsKindOf(phaseMixin),
+        self.oclIsKindOf(historicalRoleMixin),
+        self.oclIsKindOf(event),
+        self.oclIsKindOf(situation),
+        self.oclIsKindOf(type),
+        self.oclIsKindOf(abstract)
+    }-&gt;select(x | x = true)-&gt;size() = 1</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>classesMustHaveExactlyOneStereotype</code></a><span class="loc">rules/ontouml.evl:18</span></td>
+<td><span class="pill adjusted">Adjusted</span></td>
+<td class="note">Counts the applied stereotypes that specialize OntoUMLClass, so «intrinsicMode» and «extrinsicMode» count and the undefined «mode» is not needed. Requires exactly one, as the name and OCL say; the prose says “at least one”. <span class="issue">§1.4, §2.1</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::Thing</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">restrictionCompatibleSpecialization</code><span class="loc">10_Endurants.tex:253</span><div class="loc">OntoUMLClass · OCL</div></td>
+<td class="prose">No OntoUML class can be restricted to a set of ontological natures not included in the set of natures restricted by one of its parents.<details><summary>OCL</summary><pre>context Generalization
+inv restrictionCompatibleSpecialization:
+  (
+    self.general.oclIsKindOf(OntoUMLClass)
+    and
+    self.specific.oclIsKindOf(OntoUMLClass)
+  )
+  implies
+  (
+    let superclassRestrictions : Collection(String) = 
+        self.general.oclAsType(OntoUMLClass).restrictedTo-&gt;collect(toString()) in
+    let subclassRestrictions : Collection(String) = 
+        self.specific.oclAsType(OntoUMLClass).restrictedTo-&gt;collect(toString()) in 
+    superclassRestrictions-&gt;includesAll(subclassRestrictions)
+  )</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>restrictionCompatibleSpecialization</code></a><span class="loc">rules/ontouml.evl:33</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note">Navigation from stereotype application to base element corrected (§1.1). <span class="issue">§1.1</span></td>
+<td><span class="ev">2×</span> <span class="loc">Violations::Squad -&gt; Violations::Organization, Violations::Team -&gt; Violations::Organization</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">nonTypeClassesHaveOrderOneAndPowertypeFalse</code><span class="loc">10_Endurants.tex:276</span><div class="loc">OntoUMLClass · OCL</div></td>
+<td class="prose">Every class that does not include types among its instances (i.e., restrictedTo does not include the value OntologicalNature::TYPE) must have order set to 1 and isPowertype set to false.<details><summary>OCL</summary><pre>context OntoUMLClass
+inv nonTypeClassesHaveOrderOneAndPowertypeFalse:
+    not self.restrictedTo-&gt;exists(n | n = OntologicalNature::TYPE)
+    implies
+    (self.order = 1 and self.isPowertype = false)</pre></details></td>
+<td><a href="../rules/ontouml.ocl"><code>nonTypeClassesHaveOrderOneAndPowertypeFalse</code></a><span class="loc">rules/ontouml.ocl:22</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note"> </td>
+<td><span class="ev">1×</span> <span class="loc">Violations::Vehicle</span></td>
+</tr><tr data-status="interpreted">
+<td><code class="name">restrictedToSingleNature</code><span class="loc">10_Endurants.tex:301</span><div class="loc">Sortal · prose only</div></td>
+<td class="prose">Every class decorated with a sortal stereotype must be restricted to a single ontological nature.<details><summary>OCL</summary><pre>% context Sortal 
+% inv restrictedToSingleNature:
+%     -- placeholder
+%</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>restrictedToSingleNature</code></a><span class="loc">rules/ontouml.evl:69</span></td>
+<td><span class="pill interpreted">Prose interpreted</span></td>
+<td class="note">Prose only. Checked on subordinate sortals; ultimate sortals are checked by ultimateSortalUniqueNatureRestriction, so a sortal is reported once. An empty restrictedTo is left to restrictedToNotEmpty. <span class="issue">§7</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::Squad</span></td>
+</tr><tr data-status="adjusted">
+<td><code class="name">sortalMustSpecializeUltimateSortal</code><span class="loc">10_Endurants.tex:312</span><div class="loc">Sortal · OCL</div></td>
+<td class="prose">Every class decorated with a subordinate sortal stereotype must specialize a unique class decorated with an ultimate sortal stereotype.<details><summary>OCL</summary><pre>context Sortal 
+inv sortalMustSpecializeUltimateSortal:
+    not self.oclIsKindOf(UltimateSortal)
+    implies (
+        let ancestors : Set(Classifier) =
+            self.general-&gt;union(self.general-&gt;collect(general))-&gt;asSet() in
+        ancestors-&gt;select(a | a.oclIsKindOf(UltimateSortal))-&gt;size() = 1
+    )</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>sortalMustSpecializeUltimateSortal</code></a><span class="loc">rules/ontouml.evl:60</span></td>
+<td><span class="pill adjusted">Adjusted</span></td>
+<td class="note">Looks at all ancestors, as the prose says; the OCL looks only two levels up. <span class="issue">§2.4</span></td>
+<td><span class="ev">2×</span> <span class="loc">Violations::Hybrid, Violations::Orphan</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">nonSortalMustBeAbstract</code><span class="loc">10_Endurants.tex:341</span><div class="loc">NonSortal · OCL</div></td>
+<td class="prose">Classes decorated with non-sortal stereotypes must be abstract.<details><summary>OCL</summary><pre>context NonSortal 
+inv nonSortalMustBeAbstract:
+    self.base_Class.isAbstract</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>nonSortalMustBeAbstract</code></a><span class="loc">rules/ontouml.evl:115</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note"> </td>
+<td><span class="ev">4×</span> <span class="loc">Violations::MixedBag, Violations::ScheduledThing (+2)</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">nonSortalCantSpecializeSortal</code><span class="loc">10_Endurants.tex:352</span><div class="loc">NonSortal · OCL</div></td>
+<td class="prose">Classes decorated with non-sortal stereotypes cannot specialize classes decorated with sortal stereotypes.<details><summary>OCL</summary><pre>context NonSortal 
+inv nonSortalCantSpecializeSortal:
+    not base_Class.allParents()-&gt;exists(
+        not oclAsType(Class).extension_OntoUMLClass
+                            .oclAsType(Sortal)
+                            .oclIsInvalid()
+)</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>nonSortalCantSpecializeSortal</code></a><span class="loc">rules/ontouml.evl:120</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note"> </td>
+<td><span class="ev">1×</span> <span class="loc">Violations::ScheduledThing</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">nonSortalMustHaveSortalSpecialization</code><span class="loc">10_Endurants.tex:367</span><div class="loc">NonSortal · OCL</div></td>
+<td class="prose">Given a class N decorated with a non-sortal stereotype, there must be a class S decorated with a sortal stereotype that specializes N, or specializes a non-sortal supertype common to both N and S.<details><summary>OCL</summary><pre>context NonSortal 
+inv nonSortalMustHaveSortalSpecialization:
+    -- there is a sortal that has the non-sortal as parent
+    Sortal.allInstances()
+          -&gt;exists(base_Class.allParents()
+                             -&gt;includes(self.base_Class))
+    or
+    -- there is a sortal with a parent x that is also parent of the non-sortal
+    Sortal.allInstances()
+          -&gt;exists(base_Class.allParents()
+                             -&gt;exists(x | self.base_Class
+                                              .allParents()
+                                              -&gt;includes(x)))</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>nonSortalMustHaveSortalSpecialization</code></a><span class="loc">rules/ontouml.evl:125</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note">Implements the OCL as written, including its second disjunct. <span class="issue">§2.5</span></td>
+<td><span class="ev">2×</span> <span class="loc">Violations::MixedBag, Violations::Unspecified</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">rigidSortalCantSpecializeAntiRigid</code><span class="loc">10_Endurants.tex:399</span><div class="loc">RigidSortal · OCL</div></td>
+<td class="prose">A class decorated with a RigidSortal stereotype cannot specialize a class decorated with an AntiRigidSortal or AntiRigidNonSortal stereotype.<details><summary>OCL</summary><pre>context RigidSortal 
+inv rigidSortalCantSpecializeAntiRigid:
+    not self.general-&gt;exists(c | 
+        c.oclIsKindOf(AntiRigidSortal) or c.oclIsKindOf(AntiRigidNonSortal)
+    )</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>rigidSortalCantSpecializeAntiRigid</code></a><span class="loc">rules/ontouml.evl:78</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note">Navigation from stereotype application to base element corrected (§1.1). <span class="issue">§1.1</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::VipCustomer</span></td>
+</tr><tr data-status="interpreted">
+<td><code class="name">ultimateSortalUniqueNatureRestriction</code><span class="loc">10_Endurants.tex:434</span><div class="loc">UltimateSortal · prose only</div></td>
+<td class="prose">A class decorated with an UltimateSortal stereotype must be restricted to a unique ontological nature.<details><summary>OCL</summary><pre>% context UltimateSortal 
+% inv ultimateSortalUniqueNatureRestriction:
+%     -- placeholder
+%</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>ultimateSortalUniqueNatureRestriction</code></a><span class="loc">rules/ontouml.evl:86</span></td>
+<td><span class="pill interpreted">Prose interpreted</span></td>
+<td class="note">Prose only. The class&#x27;s restrictedTo, after defaults, has exactly one value. <span class="issue">§7</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::Crowd</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">ultimateSortalCantSpecializeAnotherSortal</code><span class="loc">10_Endurants.tex:445</span><div class="loc">UltimateSortal · OCL</div></td>
+<td class="prose">A class decorated with an UltimateSortal stereotype cannot specialize another class decorated with a Sortal stereotype.<details><summary>OCL</summary><pre>context UltimateSortal 
+inv ultimateSortalCantSpecializeAnotherSortal:
+    not self.general-&gt;exists(c | c.oclIsKindOf(Sortal))</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>ultimateSortalCantSpecializeAnotherSortal</code></a><span class="loc">rules/ontouml.evl:93</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note">Navigation from stereotype application to base element corrected (§1.1). <span class="issue">§1.1</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::Dog</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">isFirstOrder</code><div class="loc">label kindIsFirstOrder</div><span class="loc">10_Endurants.tex:479</span><div class="loc">FirstOrderUltimateSortal · OCL</div></td>
+<td class="prose">A class decorated as «kind» must have order 1.<details><summary>OCL</summary><pre>context FirstOrderUltimateSortal 
+inv isFirstOrder: 
+    self.base_Class.order = 1</pre></details></td>
+<td><a href="../rules/ontouml.ocl"><code>isFirstOrder</code></a><span class="loc">rules/ontouml.ocl:60</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note">Applies to every FirstOrderUltimateSortal, as the OCL context says (label kindIsFirstOrder). <span class="issue">§8</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::Vehicle</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">antiRigidSortalCannotSpecializeAbstractOrEvent</code><span class="loc">10_Endurants.tex:501</span><div class="loc">AntiRigidSortal · OCL</div></td>
+<td class="prose">An anti-rigid sortal class cannot specialize a class whose extension can include events or abstract individuals.<details><summary>OCL</summary><pre>context AntiRigidSortal
+inv antiRigidSortalCannotSpecializeAbstractOrEvent:
+    not self.general-&gt;exists(g |
+        g.oclIsKindOf(OntoUMLClass) and
+        g.oclAsType(OntoUMLClass).restrictedTo-&gt;exists(n | n = OntologicalNature::ABSTRACT or n = OntologicalNature::EVENT)
+    )</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>antiRigidSortalCannotSpecializeAbstractOrEvent</code></a><span class="loc">rules/ontouml.evl:100</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note">Navigation from stereotype application to base element corrected (§1.1). <span class="issue">§1.1</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::OngoingMeeting</span></td>
+</tr><tr data-status="mechanism">
+<td><code class="name">deriveAntiRigidSortalRestrictedTo</code><div class="loc">label antiRigidSortalCannotSpecializeEvent</div><span class="loc">10_Endurants.tex:519</span><div class="loc">AntiRigidSortal · derivation</div></td>
+<td class="prose">The restrictedTo value of an anti-rigid sortal class is derived from the restrictedTo values of its parents.<details><summary>OCL</summary><pre>context AntiRigidSortal 
+derive deriveAntiRigidSortalRestrictedTo:
+    self.base_Class
+        .parents()
+        -&gt;collect(p | p.restrictedTo)
+        -&gt;asSet()</pre></details></td>
+<td><a href="../profile/ontouml.properties"><code>Sortal.inherits</code></a><span class="loc">profile/ontouml.properties:62</span><br><a href="../src/main/java/org/example/profile/Validation.java"><code>applyTagInheritance</code></a><span class="loc">src/main/java/org/example/profile/Validation.java:150</span></td>
+<td><span class="pill mechanism">By mechanism</span></td>
+<td class="note">As deriveSubkindRestrictedTo, for roles, phases and historical roles (label antiRigidSortalCannotSpecializeEvent). <span class="issue">§5.3, §8</span></td>
+<td><span class="loc">applied before validation; exercised by valid.uml</span></td>
+</tr><tr data-status="adjusted">
+<td><code class="name">antiRigidNonSortalCannotSpecializeAbstractOrEvent</code><span class="loc">10_Endurants.tex:543</span><div class="loc">AntiRigidNonSortal · OCL</div></td>
+<td class="prose">An anti-rigid non-sortal class cannot specialize a class whose extension can include events or abstract individuals.<details><summary>OCL</summary><pre>context AntiRigidNonSortal
+inv antiRigidNonSortalCannotSpecializeAbstractOrEvent:
+    not self.general-&gt;exists(g |
+        g.oclIsKindOf(OntoUMLClass) and
+        g.oclAsType(OntoUMLClass).restrictedTo-&gt;exists(n | n = OntologicalNature::ABSTRACT)
+    )</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>antiRigidNonSortalCannotSpecializeAbstractOrEvent</code></a><span class="loc">rules/ontouml.evl:108</span></td>
+<td><span class="pill adjusted">Adjusted</span></td>
+<td class="note">Checks EVENT as well as ABSTRACT, as the name and prose say; the OCL checks only ABSTRACT. <span class="issue">§2.2</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::ScheduledThing</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">kindRestrictedToFunctionalComplex</code><span class="loc">10_Endurants.tex:586</span><div class="loc">kind · OCL</div></td>
+<td class="prose">A class decorated as «kind» must have its ontological nature restricted to functional complex.<details><summary>OCL</summary><pre>context kind 
+inv kindRestrictedToFunctionalComplex:
+    self.base_Class.restrictedTo = Set{OntologicalNature::FUNCTIONAL_COMPLEX}</pre></details></td>
+<td><a href="../rules/ontouml.ocl"><code>kindRestrictedToFunctionalComplex</code></a><span class="loc">rules/ontouml.ocl:69</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note">An empty restrictedTo is first filled with the stereotype&#x27;s nature, so only a nature set explicitly to something else fails. <span class="issue">§1.1</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::Party</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">collectiveRestrictedTo</code><span class="loc">10_Endurants.tex:626</span><div class="loc">collective · OCL</div></td>
+<td class="prose">A class decorated as «collective» must have its ontological nature restricted to OntologicalNature::COLLECTIVE.<details><summary>OCL</summary><pre>context collective 
+inv collectiveRestrictedTo:
+    self.base_Class.restrictedTo = Set{OntologicalNature::COLLECTIVE}</pre></details></td>
+<td><a href="../rules/ontouml.ocl"><code>collectiveRestrictedTo</code></a><span class="loc">rules/ontouml.ocl:74</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note">An empty restrictedTo is first filled with the stereotype&#x27;s nature, so only a nature set explicitly to something else fails. <span class="issue">§1.1</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::Crowd</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">quantityRestrictedTo</code><span class="loc">10_Endurants.tex:666</span><div class="loc">quantity · OCL</div></td>
+<td class="prose">A class decorated as «quantity» must have its ontological nature restricted to OntologicalNature::QUANTITY.<details><summary>OCL</summary><pre>context quantity 
+inv quantityRestrictedTo:
+    self.base_Class.restrictedTo = Set{OntologicalNature::QUANTITY}</pre></details></td>
+<td><a href="../rules/ontouml.ocl"><code>quantityRestrictedTo</code></a><span class="loc">rules/ontouml.ocl:79</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note">An empty restrictedTo is first filled with the stereotype&#x27;s nature, so only a nature set explicitly to something else fails. <span class="issue">§1.1</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::QuantityOfAbstracts</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">relatorRestrictedToRelator</code><span class="loc">10_Endurants.tex:705</span><div class="loc">relator · OCL</div></td>
+<td class="prose">A class decorated as «relator» must have its ontological nature restricted to OntologicalNature::RELATOR.<details><summary>OCL</summary><pre>context Relator 
+inv relatorRestrictedToRelator:
+    self.base_Class.restrictedTo = Set{OntologicalNature::RELATOR}</pre></details></td>
+<td><a href="../rules/ontouml.ocl"><code>relatorRestrictedToRelator</code></a><span class="loc">rules/ontouml.ocl:84</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note">An empty restrictedTo is first filled with the stereotype&#x27;s nature, so only a nature set explicitly to something else fails. <span class="issue">§1.1, §8</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::RelatorOfAbstracts</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">intrinsicModeRestrictedTo</code><span class="loc">10_Endurants.tex:742</span><div class="loc">intrinsicMode · OCL</div></td>
+<td class="prose">The ontological nature of an «intrinsicMode» class must be OntologicalNature::INTRINSIC_MODE.<details><summary>OCL</summary><pre>context IntrinsicMode
+inv intrinsicModeRestrictedTo:
+    self.base_Class.restrictedTo-&gt;asSet() =
+        Set{OntologicalNature::INTRINSIC_MODE}</pre></details></td>
+<td><a href="../rules/ontouml.ocl"><code>intrinsicModeRestrictedTo</code></a><span class="loc">rules/ontouml.ocl:89</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note">An empty restrictedTo is first filled with the stereotype&#x27;s nature, so only a nature set explicitly to something else fails. <span class="issue">§5.5</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::IntrinsicModeOfAbstracts</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">extrinsicModeRestrictedTo</code><span class="loc">10_Endurants.tex:780</span><div class="loc">extrinsicMode · OCL</div></td>
+<td class="prose">The ontological nature of an «extrinsicMode» class must be OntologicalNature::EXTRINSIC_MODE.<details><summary>OCL</summary><pre>context ExtrinsicMode
+inv extrinsicModeRestrictedTo:
+    self.base_Class.restrictedTo-&gt;asSet() =
+        Set{OntologicalNature::EXTRINSIC_MODE}</pre></details></td>
+<td><a href="../rules/ontouml.ocl"><code>extrinsicModeRestrictedTo</code></a><span class="loc">rules/ontouml.ocl:94</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note">An empty restrictedTo is first filled with the stereotype&#x27;s nature, so only a nature set explicitly to something else fails. <span class="issue">§5.5</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::ExtrinsicModeOfAbstracts</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">qualityRestrictedToQuality</code><div class="loc">label modeRestrictedTo</div><span class="loc">10_Endurants.tex:868</span><div class="loc">quality · OCL</div></td>
+<td class="prose">The ontological nature of a «quality» class must be OntologicalNature::QUALITY.<details><summary>OCL</summary><pre>context quality 
+inv qualityRestrictedToQuality:
+    self.base_Class.restrictedTo = Set{OntologicalNature::QUALITY}</pre></details></td>
+<td><a href="../rules/ontouml.ocl"><code>qualityRestrictedToQuality</code></a><span class="loc">rules/ontouml.ocl:99</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note">An empty restrictedTo is first filled with the stereotype&#x27;s nature, so only a nature set explicitly to something else fails. (Label modeRestrictedTo.) <span class="issue">§8</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::QualityOfAbstracts</span></td>
+</tr><tr data-status="mechanism">
+<td><code class="name">deriveSubkindRestrictedTo</code><div class="loc">label modeRestrictedTo</div><span class="loc">10_Endurants.tex:934</span><div class="loc">subkind · derivation</div></td>
+<td class="prose">The restrictedTo value of a class decorated with «subkind» is derived from the restrictedTo values of its parents.<details><summary>OCL</summary><pre>context subkind 
+derive deriveSubkindRestrictedTo:
+    self.base_Class
+        .parents()
+        -&gt;collect(p | p.restrictedTo)
+        -&gt;asSet()</pre></details></td>
+<td><a href="../profile/ontouml.properties"><code>Sortal.inherits</code></a><span class="loc">profile/ontouml.properties:62</span><br><a href="../src/main/java/org/example/profile/Validation.java"><code>applyTagInheritance</code></a><span class="loc">src/main/java/org/example/profile/Validation.java:150</span></td>
+<td><span class="pill mechanism">By mechanism</span></td>
+<td class="note">Not a check but a derivation. When a subkind&#x27;s restrictedTo is empty, the validator copies the natures of the single ultimate sortal above it (in memory, before any rule runs). Natures set by hand are kept. The specification takes the union of the parents&#x27; natures instead. <span class="issue">§5.3</span></td>
+<td><span class="loc">applied before validation; exercised by valid.uml</span></td>
+</tr><tr data-status="adjusted">
+<td><code class="name">phaseMustBeDefinedInPartition</code><span class="loc">10_Endurants.tex:1000</span><div class="loc">phase · OCL</div></td>
+<td class="prose">A «phase» class must be defined in a partition, i.e., a disjoint and complete generalization set containing at least two specializing classes decorated as «phase» and no specializing class decorated with another OntoUML class stereotype.<details><summary>OCL</summary><pre>context phase
+inv phaseMustBeDefinedInPartition:
+    self.base_Class.generalization-&gt;exists(g |
+        g.generalizationSet-&gt;exists(gs |
+            gs.isPartition() and
+            gs.generalization-&gt;select(gp |
+                not gp.specific.isPhase()
+            )-&gt;size() &gt;= 2 and
+            gs.generalization-&gt;forAll(gp |
+                not gp.specific.isPhase()
+            )
+        )
+    )
+
+context GeneralizationSet
+def: isPartition() : Boolean =
+    self.isDisjoint and self.isCovering
+
+context Classifier
+def: isPhase() : Boolean =
+    self.oclIsKindOf(Class) and
+    not self.oclAsType(Class)
+            .extension_OntoUMLClass
+            .oclAsType(phase)
+            .oclIsInvalid()</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>phaseMustBeDefinedInPartition</code></a><span class="loc">rules/ontouml.evl:161</span></td>
+<td><span class="pill adjusted">Adjusted</span></td>
+<td class="note">Implements the prose: a disjoint, complete generalization set of at least two phases. The OCL cannot be satisfied. <span class="issue">§1.2</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::OngoingMeeting</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">categoryCantSpecializeAntiRigid</code><span class="loc">10_Endurants.tex:1061</span><div class="loc">category · OCL</div></td>
+<td class="prose">A class decorated with «category» cannot specialize a class decorated with an AntiRigidSortal or AntiRigidNonSortal stereotype.<details><summary>OCL</summary><pre>context Category 
+inv categoryCantSpecializeAntiRigid:
+    not base_Class.allParents()-&gt;exists(
+        not oclAsType(Class).extension_OntoUMLClass
+                            .oclAsType(AntiRigidSortal)
+                            .oclIsInvalid()
+        or
+        not oclAsType(Class).extension_OntoUMLClass
+                            .oclAsType(AntiRigidNonSortal)
+                            .oclIsInvalid()
+    )</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>categoryCantSpecializeAntiRigid</code></a><span class="loc">rules/ontouml.evl:138</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note"> </td>
+<td><span class="ev">1×</span> <span class="loc">Violations::Insurable</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">mixinCantSpecializeAntiRigid</code><span class="loc">10_Endurants.tex:1160</span><div class="loc">mixin · OCL</div></td>
+<td class="prose">A «mixin» class cannot specialize a class decorated with an AntiRigidSortal or AntiRigidNonSortal stereotype.<details><summary>OCL</summary><pre>context Mixin 
+inv mixinCantSpecializeAntiRigid:
+    not base_Class.allParents()
+        -&gt;exists(
+            not oclAsType(Class).extension_OntoUMLClass
+                                .oclAsType(AntiRigidSortal)
+                                .oclIsInvalid() 
+            or
+            not oclAsType(Class).extension_OntoUMLClass
+                                .oclAsType(AntiRigidNonSortal)
+                                .oclIsInvalid()
+        )</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>mixinCantSpecializeAntiRigid</code></a><span class="loc">rules/ontouml.evl:145</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note"> </td>
+<td><span class="ev">1×</span> <span class="loc">Violations::Coverable</span></td>
+</tr><tr data-status="interpreted">
+<td><code class="name">mixinHasToIncludeEndurantNatures</code><span class="loc">10_Endurants.tex:1180</span><div class="loc">mixin · prose only</div></td>
+<td class="prose">A «mixin» class must include ontological natures of endurant types (e.g., OntologicalNature::FUNCTIONAL_COMPLEX or OntologicalNature::RELATOR).<details><summary>OCL</summary><pre>% -- placeholder
+%</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>mixinHasToIncludeEndurantNatures</code></a><span class="loc">rules/ontouml.evl:151</span></td>
+<td><span class="pill interpreted">Prose interpreted</span></td>
+<td class="note">Prose only. Read as: at least one of the mixin&#x27;s natures is an endurant nature. <span class="issue">§7</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::Occurrent</span></td>
+</tr><tr data-status="interpreted">
+<td><code class="name">constitutionEndsOfSameCategory</code><span class="loc">10_Endurants.tex:1550</span><div class="loc">constitution · prose only</div></td>
+<td class="prose">The types of the ends of a «constitution» association must admit ontological natures within the same broad category of concrete individuals: substantials are constituted by substantials, aspects by aspects, and events by events.<details><summary>OCL</summary><pre>% context constitution
+% inv constitutionEndsOfSameCategory: ...
+%</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>constitutionEndsOfSameCategory</code></a><span class="loc">rules/ontouml.evl:339</span></td>
+<td><span class="pill interpreted">Prose interpreted</span></td>
+<td class="note">Prose only. Both ends within substantials, within aspects {RELATOR, INTRINSIC_MODE, EXTRINSIC_MODE, QUALITY}, or within {EVENT}. <span class="issue">§7</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::ConstitutionOfEvent</span></td>
+</tr><tr data-status="interpreted">
+<td><code class="name">constitutionEndsOfDifferentKinds</code><span class="loc">10_Endurants.tex:1561</span><div class="loc">constitution · prose only</div></td>
+<td class="prose">The types of the ends of a «constitution» association cannot inherit their identity principle from the same ultimate sortal, since constituent and constituted must be of different kinds.<details><summary>OCL</summary><pre>% context Constitution
+% inv constitutionEndsOfDifferentKinds: ...
+%</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>constitutionEndsOfDifferentKinds</code></a><span class="loc">rules/ontouml.evl:348</span></td>
+<td><span class="pill interpreted">Prose interpreted</span></td>
+<td class="note">Prose only. The end classes must not get their identity from the same ultimate sortal; ends with no unique ultimate sortal are not checked. <span class="issue">§7</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::ConstitutionOfSameKind</span></td>
+</tr><tr data-status="adjusted">
+<td><code class="name">addOnlyMultiplicity</code><span class="loc">10_Endurants.tex:1597</span><div class="loc">addOnly · OCL</div></td>
+<td class="prose">A property decorated as «addOnly» must be multivalued or single-valued and optional [0..1].<details><summary>OCL</summary><pre>context addOnly
+inv addOnlyMultiplicity:
+  self.base_Property.upper &gt; 1</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>addOnlyMultiplicity</code></a><span class="loc">rules/ontouml.evl:533</span></td>
+<td><span class="pill adjusted">Adjusted</span></td>
+<td class="note">Implements the prose (multivalued, or [0..1]); the OCL (upper &gt; 1) rejects both [0..1] and *. <span class="issue">§2.3</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::Person::nickname</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">addOnlyNotReadOnly</code><span class="loc">10_Endurants.tex:1608</span><div class="loc">addOnly · OCL</div></td>
+<td class="prose">A property decorated as «addOnly» must not be read-only.<details><summary>OCL</summary><pre>context addOnly
+inv addOnlyNotReadOnly:
+  not self.base_Property.isReadOnly</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>addOnlyNotReadOnly</code></a><span class="loc">rules/ontouml.evl:539</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note"> </td>
+<td><span class="ev">1×</span> <span class="loc">Violations::Person::aliases</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">eventRestrictedToEvent</code><span class="loc">11_Events.tex:52</span><div class="loc">event · OCL</div></td>
+<td class="prose">A class decorated as «event» must have its ontological nature restricted to event.<details><summary>OCL</summary><pre>context event 
+inv eventRestrictedToEvent:
+    self.base_Class.restrictedTo = Set{OntologicalNature::EVENT}</pre></details></td>
+<td><a href="../rules/ontouml.ocl"><code>eventRestrictedToEvent</code></a><span class="loc">rules/ontouml.ocl:104</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note">An empty restrictedTo is first filled with the stereotype&#x27;s nature, so only a nature set explicitly to something else fails. <span class="issue">§1.1</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::EventOfAbstracts</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">historicalRoleMustParticipateInEvent</code><span class="loc">11_Events.tex:90</span><div class="loc">historicalRole · OCL</div></td>
+<td class="prose">A class decorated as «historicalRole» must be connected, through a «participation» association, to a class whose extension may include events, with a minimum cardinality of one at the event end — reflecting that an instance of the historical role has mandatorily participated in an event of that type.<details><summary>OCL</summary><pre>context historicalRole 
+inv historicalRoleMustParticipateInEvent:
+    Participation.allInstances()-&gt;exists(p |
+        p.base_Association.memberEnd
+         -&gt;exists(end | end.type = self.base_Class)
+        and
+        p.base_Association.memberEnd
+         -&gt;exists(end |
+            end.type &lt;&gt; self.base_Class
+            and end.type.oclIsKindOf(Class)
+            and end.type.oclAsType(Class).mayClassifyEvents()
+            and end.lower &gt;= 1)
+    )</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>historicalRoleMustParticipateInEvent</code></a><span class="loc">rules/ontouml.evl:170</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note">Participation.allInstances() read as the «participation» stereotype. <span class="issue">§8</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::Veteran</span></td>
+</tr><tr data-status="interpreted">
+<td><code class="name">historicalDependenceEventDependentRequiresEventDependee</code><span class="loc">11_Events.tex:187</span><div class="loc">historicalDependence · prose only</div></td>
+<td class="prose">An association stereotyped as «historicalDependence» whose dependent end is connected to an OntoUML class that has restrictedTo set to \texttt{{EVENT}} must have its dependee end connected to an OntoUML class that has restrictedTo set to \texttt{{EVENT}}.<details><summary>OCL</summary><pre>% context historicalDependence
+% inv historicalDependenceEventDependentRequiresEventDependee:
+%     let d : Type = self.memberEnd-&gt;at(1).type in
+%     let e : Type = self.memberEnd-&gt;at(2).type in
+%     self.memberEnd-&gt;size() = 2
+%     and d.oclIsKindOf(OntoUMLClass)
+%     and e.oclIsKindOf(OntoUMLClass)
+%     and
+%     (
+%         d.oclAsType(OntoUMLClass).restrictedTo-&gt;asSet() = Set{OntologicalNature::EVENT}
+%         implies
+%         e.oclAsType(OntoUMLClass).restrictedTo-&gt;asSet() = Set{OntologicalNature::EVENT}
+%     )
+%</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>historicalDependenceEventDependentRequiresEventDependee</code></a><span class="loc">rules/ontouml.evl:367</span></td>
+<td><span class="pill interpreted">Prose interpreted</span></td>
+<td class="note">Prose only. The dependee is the end the association is navigable to (the class it was drawn to in Papyrus); not checked when the association is navigable both ways or neither. <span class="issue">§3.3</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::EventDependingOnPerson</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">beginOwnedByConcreteIndividualClass</code><span class="loc">11_Events.tex:499</span><div class="loc">begin · OCL</div></td>
+<td class="prose">A property decorated as «begin» must be owned by a class that can only be instantiated by concrete individuals, i.e., a class whose restrictedTo is a non-empty set excluding TYPE and ABSTRACT.<details><summary>OCL</summary><pre>context begin
+inv beginOwnedByConcreteIndividualClass:
+    self.base_Property.owner.oclIsKindOf(Class)
+    and self.base_Property.owner.oclAsType(Class)
+            .extension_OntoUMLClass.restrictedTo-&gt;notEmpty()
+    and self.base_Property.owner.oclAsType(Class)
+            .extension_OntoUMLClass.restrictedTo
+            -&gt;excludesAll(Set{OntologicalNature::TYPE,
+                              OntologicalNature::ABSTRACT})</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>beginOwnedByConcreteIndividualClass</code></a><span class="loc">rules/ontouml.evl:502</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note"> </td>
+<td><span class="ev">1×</span> <span class="loc">Violations::Amount::since</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">beginIsReadOnly</code><span class="loc">11_Events.tex:516</span><div class="loc">begin · OCL</div></td>
+<td class="prose">A property decorated as «begin» must be read-only.<details><summary>OCL</summary><pre>context begin
+inv beginIsReadOnly:
+    self.base_Property.isReadOnly = true</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>beginIsReadOnly</code></a><span class="loc">rules/ontouml.evl:507</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note"> </td>
+<td><span class="ev">1×</span> <span class="loc">Violations::Meeting::startTime</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">beginValuedInADatatype</code><span class="loc">11_Events.tex:527</span><div class="loc">begin · OCL</div></td>
+<td class="prose">A property decorated as «begin» must be typed by a datatype representing a temporal value space.<details><summary>OCL</summary><pre>context begin
+inv beginValuedInADatatype:
+    self.base_Property.type.oclIsKindOf(DataType)</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>beginValuedInADatatype</code></a><span class="loc">rules/ontouml.evl:512</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note"> </td>
+<td><span class="ev">1×</span> <span class="loc">Violations::Meeting::startedBy</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">endOwnedByConcreteIndividualClass</code><span class="loc">11_Events.tex:550</span><div class="loc">end · OCL</div></td>
+<td class="prose">A property decorated as «end» must be owned by a class that can only be instantiated by concrete individuals, i.e., a class whose restrictedTo is a non-empty set excluding TYPE and ABSTRACT.<details><summary>OCL</summary><pre>context end
+inv endOwnedByConcreteIndividualClass:
+    self.base_Property.owner.oclIsKindOf(Class)
+    and self.base_Property.owner.oclAsType(Class)
+            .extension_OntoUMLClass.restrictedTo-&gt;notEmpty()
+    and self.base_Property.owner.oclAsType(Class)
+            .extension_OntoUMLClass.restrictedTo
+            -&gt;excludesAll(Set{OntologicalNature::TYPE,
+                              OntologicalNature::ABSTRACT})</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>endOwnedByConcreteIndividualClass</code></a><span class="loc">rules/ontouml.evl:519</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note"> </td>
+<td><span class="ev">1×</span> <span class="loc">Violations::Amount::until</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">endValuedInADatatype</code><span class="loc">11_Events.tex:567</span><div class="loc">end · OCL</div></td>
+<td class="prose">A property decorated as «end» must be typed by a datatype representing a temporal value space.<details><summary>OCL</summary><pre>context end
+inv endValuedInADatatype:
+    self.base_Property.type.oclIsKindOf(DataType)</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>endValuedInADatatype</code></a><span class="loc">rules/ontouml.evl:524</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note"> </td>
+<td><span class="ev">1×</span> <span class="loc">Violations::Meeting::endedBy</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">situationRestrictedToSituation</code><span class="loc">12_Situations.tex:44</span><div class="loc">situation · OCL</div></td>
+<td class="prose">A class decorated as «situation» must have its ontological nature restricted to situation.<details><summary>OCL</summary><pre>context situation
+inv situationRestrictedToSituation:
+    self.base_Class.restrictedTo = Set{OntologicalNature::SITUATION}</pre></details></td>
+<td><a href="../rules/ontouml.ocl"><code>situationRestrictedToSituation</code></a><span class="loc">rules/ontouml.ocl:109</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note">An empty restrictedTo is first filled with the stereotype&#x27;s nature, so only a nature set explicitly to something else fails. <span class="issue">§1.1</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::SituationOfAbstracts</span></td>
+</tr><tr data-status="adjusted">
+<td><code class="name">exclusiveTypeNatureImpliesHighOrderOrOrderless</code><span class="loc">13_Multi.tex:48</span><div class="loc">OntoUMLClass · OCL</div></td>
+<td class="prose">An OntoUML class restricted solely to types must have an order greater than one (to represent an ordered type) or unbound (to represent an orderless type).<details><summary>OCL</summary><pre>context OntoUMLClass
+inv exclusiveTypeNatureImpliesHighOrderOrOrderless:
+    self.restrictedTo-&gt;forAll(n | n = OntologicalNature::TYPE)
+    implies
+    (self.order &gt; 1 or self.order = *)</pre></details></td>
+<td><a href="../rules/ontouml.ocl"><code>exclusiveTypeNatureImpliesHighOrderOrOrderless</code></a><span class="loc">rules/ontouml.ocl:28</span></td>
+<td><span class="pill adjusted">Adjusted</span></td>
+<td class="note">An empty restrictedTo does not count as “only TYPE”; restrictedToNotEmpty reports it instead. </td>
+<td><span class="ev">1×</span> <span class="loc">Violations::FlatType</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">mixedTypeNatureImpliesOrderless</code><div class="loc">label mixedTypeNatureOrderConstraint</div><span class="loc">13_Multi.tex:62</span><div class="loc">OntoUMLClass · OCL</div></td>
+<td class="prose">An OntoUML class restricted solely to some combination of type and some other nature must have an unbound order value (to represent an orderless type).<details><summary>OCL</summary><pre>context OntoUMLClass
+inv mixedTypeNatureImpliesOrderless:
+    (
+        self.restrictedTo-&gt;size() &gt; 1
+        and
+        self.restrictedTo-&gt;exists(n | n.oclAsType(NamedElement).name = &#x27;TYPE&#x27;)
+    )
+    implies
+    self.order = *</pre></details></td>
+<td><a href="../rules/ontouml.ocl"><code>mixedTypeNatureImpliesOrderless</code></a><span class="loc">rules/ontouml.ocl:34</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note">Natures compared as enumeration literals. <span class="issue">§8</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::MixedBag</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">mixedTypeNatureImpliesIsPowertypeFalse</code><span class="loc">13_Multi.tex:80</span><div class="loc">OntoUMLClass · OCL</div></td>
+<td class="prose">An OntoUML class restricted solely to some combination of type and some other nature cannot be a Cardelli powertype.<details><summary>OCL</summary><pre>context OntoUMLClass
+inv mixedTypeNatureImpliesIsPowertypeFalse:
+    (
+        self.restrictedTo-&gt;size() &gt; 1
+        and
+        self.restrictedTo-&gt;exists(n | n.oclAsType(NamedElement).name = &#x27;TYPE&#x27;)
+    )
+    implies
+    self.isPowertype = false</pre></details></td>
+<td><a href="../rules/ontouml.ocl"><code>mixedTypeNatureImpliesIsPowertypeFalse</code></a><span class="loc">rules/ontouml.ocl:39</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note">Natures compared as enumeration literals. <span class="issue">§8</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::MixedBag</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">orderCompatibleSpecialization</code><span class="loc">13_Multi.tex:98</span><div class="loc">OntoUMLClass · OCL</div></td>
+<td class="prose">An OntoUML class can only specialize another of the same order or of an unbound order.<details><summary>OCL</summary><pre>context Generalization
+inv orderCompatibleSpecialization:
+  (
+    self.general.oclIsKindOf(OntoUMLClass)
+    and
+    self.specific.oclIsKindOf(OntoUMLClass)
+  )
+  implies
+  (
+    self.general.oclAsType(OntoUMLClass).order = self.specific.oclAsType(OntoUMLClass).order
+    or
+    self.general.oclAsType(OntoUMLClass).order = *
+  )</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>orderCompatibleSpecialization</code></a><span class="loc">rules/ontouml.evl:27</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note">Navigation from stereotype application to base element corrected (§1.1). <span class="issue">§1.1</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::HigherOrderType -&gt; Violations::TypeCategory</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">firstOrderRestrictions</code><span class="loc">13_Multi.tex:119</span><div class="loc">OntoUMLClass · OCL</div></td>
+<td class="prose">An OntoUML class representing a first-order class must not include types among its restrictions.<details><summary>OCL</summary><pre>context OntoUMLClass
+inv firstOrderRestrictions:
+    self.order = 1
+    implies
+    not self.restrictedTo-&gt;exists(n | n.oclAsType(NamedElement).name = &#x27;TYPE&#x27;)</pre></details></td>
+<td><a href="../rules/ontouml.ocl"><code>firstOrderRestrictions</code></a><span class="loc">rules/ontouml.ocl:44</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note"> </td>
+<td><span class="ev">2×</span> <span class="loc">Violations::FlatType, Violations::MixedBag</span></td>
+</tr><tr data-status="adjusted">
+<td><code class="name">secondOrderOrGreaterRestrictions</code><span class="loc">13_Multi.tex:132</span><div class="loc">OntoUMLClass · OCL</div></td>
+<td class="prose">An OntoUML class representing an ordered class of second-order or higher must be restricted to types.<details><summary>OCL</summary><pre>context OntoUMLClass
+inv secondOrderOrGreaterRestrictions:
+    self.order &gt; 1
+    implies
+    self.restrictedTo-&gt;forAll(n | n.oclAsType(NamedElement).name = &#x27;TYPE&#x27;)</pre></details></td>
+<td><a href="../rules/ontouml.ocl"><code>secondOrderOrGreaterRestrictions</code></a><span class="loc">rules/ontouml.ocl:49</span></td>
+<td><span class="pill adjusted">Adjusted</span></td>
+<td class="note">An empty restrictedTo does not count as “only TYPE”; restrictedToNotEmpty reports it instead. </td>
+<td><span class="ev">1×</span> <span class="loc">Violations::Vehicle</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">powertypeOrderConstraint</code><span class="loc">13_Multi.tex:145</span><div class="loc">OntoUMLClass · OCL</div></td>
+<td class="prose">An OntoUML class representing a Cardelli powertype must have an order greater than first-order or be an orderless class.<details><summary>OCL</summary><pre>context OntoUMLClass
+inv powertypeOrderConstraint:
+    self.isPowertype = true
+    implies
+    (self.order &gt; 1 or self.order = -1)</pre></details></td>
+<td><a href="../rules/ontouml.ocl"><code>powertypeOrderConstraint</code></a><span class="loc">rules/ontouml.ocl:53</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note"> </td>
+<td><span class="ev">1×</span> <span class="loc">Violations::MixedBag</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">typeOrderedAndRestrictedToType</code><span class="loc">13_Multi.tex:177</span><div class="loc">type · OCL</div></td>
+<td class="prose">A class decorated as «type» must have its ontological nature restricted to types and a specific order (i.e., orderless sortals are not admitted).<details><summary>OCL</summary><pre>context type 
+inv typeOrderedAndRestrictedToType:
+    self.order &lt;&gt; *
+    and
+    self.restrictedTo-&gt;forAll(n | n.oclAsType(NamedElement).name = &#x27;TYPE&#x27;)</pre></details></td>
+<td><a href="../rules/ontouml.ocl"><code>typeOrderedAndRestrictedToType</code></a><span class="loc">rules/ontouml.ocl:115</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note"> </td>
+<td><span class="ev">1×</span> <span class="loc">Violations::OrderlessType</span></td>
+</tr><tr data-status="adjusted">
+<td><code class="name">instantiationHigherOrderEndRestrictedToType</code><span class="loc">13_Multi.tex:238</span><div class="loc">instantiation · OCL</div></td>
+<td class="prose">An association stereotyped as «instantiation» must have the higher-order type end connected to an OntoUML class that has restrictedTo set to \texttt{{TYPE}}.<details><summary>OCL</summary><pre>context instantiation
+inv instantiationHigherOrderEndRestrictedToType:
+    let t : Type = self.memberEnd-&gt;at(2).type in
+    self.memberEnd-&gt;size() = 2
+    and t.oclIsKindOf(OntoUMLClass)
+    and t.oclAsType(OntoUMLClass).restrictedTo-&gt;asSet() = Set{OntologicalNature::TYPE}</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>instantiationHigherOrderEndRestrictedToType</code></a><span class="loc">rules/ontouml.evl:473</span><br><a href="../rules/ontouml.evl"><code>instantiationEnds</code></a><span class="loc">rules/ontouml.evl:703</span></td>
+<td><span class="pill adjusted">Adjusted</span></td>
+<td class="note">The higher-order type end is identified by natures and orders, then navigability, rather than by memberEnd order, which Papyrus reverses. <span class="issue">§1.3, §3.2</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::InstantiationWithoutType</span></td>
+</tr><tr data-status="adjusted">
+<td><code class="name">instantiationOrderConstraint</code><span class="loc">13_Multi.tex:253</span><div class="loc">instantiation · OCL</div></td>
+<td class="prose">An association stereotyped as «instantiation» must have the higher-order type end connected to an OntoUML class that has order greater than the order of the OntoUML class connected to the base type end by exactly one, or set to *.<details><summary>OCL</summary><pre>context instantiation
+inv instantiationOrderConstraint:
+    let b : Type = self.memberEnd-&gt;at(1).type in
+    let h : Type = self.memberEnd-&gt;at(2).type in
+    self.memberEnd-&gt;size() = 2
+    and b.oclIsKindOf(OntoUMLClass)
+    and h.oclIsKindOf(OntoUMLClass)
+    and
+    (
+        if b.oclAsType(OntoUMLClass).order = * then
+            h.oclAsType(OntoUMLClass).order = *
+        else
+            h.oclAsType(OntoUMLClass).order = *
+            or h.oclAsType(OntoUMLClass).order = b.oclAsType(OntoUMLClass).order + 1
+        endif
+    )</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>instantiationOrderConstraint</code></a><span class="loc">rules/ontouml.evl:479</span><br><a href="../rules/ontouml.evl"><code>instantiationEnds</code></a><span class="loc">rules/ontouml.evl:703</span></td>
+<td><span class="pill adjusted">Adjusted</span></td>
+<td class="note">Ends identified as for instantiationHigherOrderEndRestrictedToType. <span class="issue">§1.3, §3.2</span></td>
+<td><span class="ev">2×</span> <span class="loc">Violations::InstantiationWithoutType, Violations::ThingClassification</span></td>
+</tr><tr data-status="adjusted">
+<td><code class="name">instantiationBaseTypeEndMultiplicity</code><span class="loc">13_Multi.tex:278</span><div class="loc">instantiation · OCL</div></td>
+<td class="prose">An association stereotyped as «instantiation» must have the base type end multiplicity set to 0..*.<details><summary>OCL</summary><pre>context instantiation
+inv instantiationBaseTypeEndMultiplicity:
+    let b : Property = self.memberEnd-&gt;at(1) in
+    self.memberEnd-&gt;size() = 2
+    and b.lower = 0
+    and b.upper = *</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>instantiationBaseTypeEndMultiplicity</code></a><span class="loc">rules/ontouml.evl:484</span><br><a href="../rules/ontouml.evl"><code>instantiationEnds</code></a><span class="loc">rules/ontouml.evl:703</span></td>
+<td><span class="pill adjusted">Adjusted</span></td>
+<td class="note">Ends identified as for instantiationHigherOrderEndRestrictedToType. <span class="issue">§1.3, §3.2</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::VesselClassification</span></td>
+</tr><tr data-status="adjusted">
+<td><code class="name">instantiationPowertypeEndMultiplicity</code><span class="loc">13_Multi.tex:293</span><div class="loc">instantiation · OCL</div></td>
+<td class="prose">An association stereotyped as «instantiation» with the higher-order type end connected to an OntoUML class that has isPowertype set to TRUE must have that end&#x27;s multiplicity set to 1..*.<details><summary>OCL</summary><pre>context instantiation
+inv instantiationPowertypeEndMultiplicity:
+    let h : Property = self.memberEnd-&gt;at(2) in
+    self.memberEnd-&gt;size() = 2
+    and h.type.oclIsKindOf(OntoUMLClass)
+    and
+    (
+        h.type.oclAsType(OntoUMLClass).isPowertype = true
+        implies
+        (h.lower = 1 and h.upper = *)
+    )</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>instantiationPowertypeEndMultiplicity</code></a><span class="loc">rules/ontouml.evl:489</span><br><a href="../rules/ontouml.evl"><code>instantiationEnds</code></a><span class="loc">rules/ontouml.evl:703</span></td>
+<td><span class="pill adjusted">Adjusted</span></td>
+<td class="note">Ends identified as for instantiationHigherOrderEndRestrictedToType. <span class="issue">§1.3, §3.2</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::VesselClassification</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">generalizationSetPowertypeRestrictedToType</code><span class="loc">13_Multi.tex:437</span><div class="loc">GeneralizationSet · OCL</div></td>
+<td class="prose">The powertype of a generalization set must be an OntoUML class that has restrictedTo set to \texttt{{TYPE}}.<details><summary>OCL</summary><pre>context GeneralizationSet
+inv generalizationSetPowertypeRestrictedToType:
+    self.powertype-&gt;notEmpty()
+    implies
+    (
+        self.powertype.oclIsKindOf(OntoUMLClass)
+        and self.powertype.oclAsType(OntoUMLClass).restrictedTo-&gt;asSet() = Set{OntologicalNature::TYPE}
+    )</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>generalizationSetPowertypeRestrictedToType</code></a><span class="loc">rules/ontouml.evl:186</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note">Navigation from stereotype application to base element corrected (§1.1). <span class="issue">§1.1</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::VesselsByFleet</span></td>
+</tr><tr data-status="as-specified">
+<td><code class="name">generalizationSetPowertypeHasIsPowertypeFalse</code><span class="loc">13_Multi.tex:454</span><div class="loc">GeneralizationSet · OCL</div></td>
+<td class="prose">The powertype of a generalization set must be an OntoUML class that has isPowertype set to FALSE.<details><summary>OCL</summary><pre>context GeneralizationSet
+inv generalizationSetPowertypeHasIsPowertypeFalse:
+    self.powertype-&gt;notEmpty()
+    implies
+    (
+        self.powertype.oclIsKindOf(OntoUMLClass)
+        and self.powertype.oclAsType(OntoUMLClass).isPowertype = false
+    )</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>generalizationSetPowertypeHasIsPowertypeFalse</code></a><span class="loc">rules/ontouml.evl:191</span></td>
+<td><span class="pill as-specified">As specified</span></td>
+<td class="note">Navigation from stereotype application to base element corrected (§1.1). <span class="issue">§1.1</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::VesselsByType</span></td>
+</tr><tr data-status="adjusted">
+<td><code class="name">generalizationSetPowertypeConnectedByInstantiation</code><span class="loc">13_Multi.tex:471</span><div class="loc">GeneralizationSet · OCL</div></td>
+<td class="prose">The powertype of a generalization set must be connected to the general classifier of the set through an association stereotyped as «instantiation», with the general classifier at the base type end and the powertype at the higher-order type end.<details><summary>OCL</summary><pre>context GeneralizationSet
+inv generalizationSetPowertypeConnectedByInstantiation:
+    self.powertype-&gt;notEmpty()
+    implies
+    self.generalization-&gt;forAll(g |
+        instantiation.allInstances()-&gt;exists(a |
+            a.memberEnd-&gt;size() = 2
+            and a.memberEnd-&gt;at(1).type = g.general
+            and a.memberEnd-&gt;at(2).type = self.powertype
+        )
+    )</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>generalizationSetPowertypeConnectedByInstantiation</code></a><span class="loc">rules/ontouml.evl:196</span><br><a href="../rules/ontouml.evl"><code>instantiationEndsBetween</code></a><span class="loc">rules/ontouml.evl:728</span></td>
+<td><span class="pill adjusted">Adjusted</span></td>
+<td class="note">The «instantiation» ends are identified as above, not by memberEnd order. <span class="issue">§3.2</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::VesselsByFleet</span></td>
+</tr><tr data-status="interpreted">
+<td><code class="name">completeGeneralizationSetRequiresMandatoryInstantiation</code><span class="loc">13_Multi.tex:491</span><div class="loc">GeneralizationSet · prose only</div></td>
+<td class="prose">A generalization set marked as \texttt{{complete}} whose powertype is connected by an association stereotyped as «instantiation» to the general classifier of the set must have the multiplicity on the higher-order type end of that association with a lower bound of at least 1.<details><summary>OCL</summary><pre>% context instantiation
+% inv completeGeneralizationSetRequiresMandatoryInstantiation:
+%     let b : Property = self.memberEnd-&gt;at(1) in
+%     let h : Property = self.memberEnd-&gt;at(2) in
+%     self.memberEnd-&gt;size() = 2
+%     and h.type.oclIsKindOf(Classifier)
+%     and h.type.oclAsType(Classifier).powertypeExtent
+%         -&gt;select(gs | gs.generalization-&gt;exists(g | g.general = b.type))
+%         -&gt;forAll(gs | gs.isCovering implies h.lower &gt;= 1)
+%</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>completeGeneralizationSetRequiresMandatoryInstantiation</code></a><span class="loc">rules/ontouml.evl:202</span><br><a href="../rules/ontouml.evl"><code>powertypeEnds</code></a><span class="loc">rules/ontouml.evl:741</span></td>
+<td><span class="pill interpreted">Prose interpreted</span></td>
+<td class="note">Prose only. Applies to every «instantiation» from a general class of the set to its powertype. <span class="issue">§7</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::VesselsByType</span></td>
+</tr><tr data-status="interpreted">
+<td><code class="name">overlappingGeneralizationSetForbidsSingleInstantiation</code><span class="loc">13_Multi.tex:509</span><div class="loc">GeneralizationSet · prose only</div></td>
+<td class="prose">A generalization set marked as \texttt{{overlapping}} whose powertype is connected by an association stereotyped as «instantiation» to the general classifier of the set must not have the multiplicity on the higher-order type end of that association with an upper bound of 1.<details><summary>OCL</summary><pre>% context instantiation
+% inv overlappingGeneralizationSetForbidsSingleInstantiation:
+%     let b : Property = self.memberEnd-&gt;at(1) in
+%     let h : Property = self.memberEnd-&gt;at(2) in
+%     self.memberEnd-&gt;size() = 2
+%     and h.type.oclIsKindOf(Classifier)
+%     and h.type.oclAsType(Classifier).powertypeExtent
+%         -&gt;select(gs | gs.generalization-&gt;exists(g | g.general = b.type))
+%         -&gt;forAll(gs | not gs.isDisjoint implies h.upper &lt;&gt; 1)
+%</pre></details></td>
+<td><a href="../rules/ontouml.evl"><code>overlappingGeneralizationSetForbidsSingleInstantiation</code></a><span class="loc">rules/ontouml.evl:209</span><br><a href="../rules/ontouml.evl"><code>powertypeEnds</code></a><span class="loc">rules/ontouml.evl:741</span></td>
+<td><span class="pill interpreted">Prose interpreted</span></td>
+<td class="note">Prose only. Applies to every «instantiation» from a general class of the set to its powertype. <span class="issue">§7</span></td>
+<td><span class="ev">1×</span> <span class="loc">Violations::VesselsByType</span></td>
+</tr></tbody></table>
+
+<h2 id="allowed">Allowed supertypes and subtypes</h2>
+<p class="counts">As specified 35 · Adjusted 4</p>
+<p>Each list is implemented as a table in <code>rules/ontouml.evl</code>. <code>allowedSupertypes</code> checks each generalization's general class against the specific class's list; <code>allowedSubtypes</code> checks the specific class against the general class's list. Where the two lists of the specification disagree (§4), the generalization is reported by one of the two rules.</p>
+<table><thead><tr><th>Stereotype</th><th>List</th><th>Specification</th><th>Implementation</th><th>Status</th><th>Note</th></tr></thead>
+<tbody><tr data-status="as-specified"><td><code class="name">«kind»</code><span class="loc">10_Endurants.tex:574</span></td>
+<td>Supertypes</td><td>«category», «mixin»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSupertypes</code></a><span class="loc">rules/ontouml.evl:39</span><div class="loc">2 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td><code class="name">«kind»</code><span class="loc">10_Endurants.tex:579</span></td>
+<td>Subtypes</td><td>«subkind», «role», «historicalRole», «phase»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSubtypes</code></a><span class="loc">rules/ontouml.evl:48</span><div class="loc">4 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td><code class="name">«collective»</code><span class="loc">10_Endurants.tex:614</span></td>
+<td>Supertypes</td><td>«category», «mixin»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSupertypes</code></a><span class="loc">rules/ontouml.evl:39</span><div class="loc">2 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td><code class="name">«collective»</code><span class="loc">10_Endurants.tex:619</span></td>
+<td>Subtypes</td><td>«subkind», «role», «historicalRole», «phase»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSubtypes</code></a><span class="loc">rules/ontouml.evl:48</span><div class="loc">4 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td><code class="name">«quantity»</code><span class="loc">10_Endurants.tex:654</span></td>
+<td>Supertypes</td><td>«category», «mixin»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSupertypes</code></a><span class="loc">rules/ontouml.evl:39</span><div class="loc">2 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td><code class="name">«quantity»</code><span class="loc">10_Endurants.tex:659</span></td>
+<td>Subtypes</td><td>«subkind», «role», «historicalRole», «phase»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSubtypes</code></a><span class="loc">rules/ontouml.evl:48</span><div class="loc">4 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td><code class="name">«relator»</code><span class="loc">10_Endurants.tex:693</span></td>
+<td>Supertypes</td><td>«category», «mixin»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSupertypes</code></a><span class="loc">rules/ontouml.evl:39</span><div class="loc">2 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td><code class="name">«relator»</code><span class="loc">10_Endurants.tex:698</span></td>
+<td>Subtypes</td><td>«subkind», «role», «historicalRole», «phase»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSubtypes</code></a><span class="loc">rules/ontouml.evl:48</span><div class="loc">4 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td><code class="name">«intrinsicMode»</code><span class="loc">10_Endurants.tex:730</span></td>
+<td>Supertypes</td><td>«category», «mixin»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSupertypes</code></a><span class="loc">rules/ontouml.evl:39</span><div class="loc">2 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td><code class="name">«intrinsicMode»</code><span class="loc">10_Endurants.tex:735</span></td>
+<td>Subtypes</td><td>«subkind», «role», «historicalRole», «phase»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSubtypes</code></a><span class="loc">rules/ontouml.evl:48</span><div class="loc">4 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td><code class="name">«extrinsicMode»</code><span class="loc">10_Endurants.tex:768</span></td>
+<td>Supertypes</td><td>«category», «mixin»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSupertypes</code></a><span class="loc">rules/ontouml.evl:39</span><div class="loc">2 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td><code class="name">«extrinsicMode»</code><span class="loc">10_Endurants.tex:773</span></td>
+<td>Subtypes</td><td>«subkind», «role», «historicalRole», «phase»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSubtypes</code></a><span class="loc">rules/ontouml.evl:48</span><div class="loc">4 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td><code class="name">«quality»</code><span class="loc">10_Endurants.tex:855</span></td>
+<td>Supertypes</td><td>«category», «mixin»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSupertypes</code></a><span class="loc">rules/ontouml.evl:39</span><div class="loc">2 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td><code class="name">«quality»</code><span class="loc">10_Endurants.tex:860</span></td>
+<td>Subtypes</td><td>«subkind», «role», «historicalRole», «phase»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSubtypes</code></a><span class="loc">rules/ontouml.evl:48</span><div class="loc">4 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="adjusted"><td><code class="name">«subkind»</code><span class="loc">10_Endurants.tex:921</span></td>
+<td>Supertypes</td><td>«kind», «collective», «quantity», «relator», «instrinsicMode», «exstrinsicMode», «quality», «abstract», «event», «situation», «type», «subkind», «category», «mixin»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSupertypes</code></a><span class="loc">rules/ontouml.evl:39</span><div class="loc">14 stereotypes, identical after normalization</div></td>
+<td><span class="pill adjusted">Adjusted</span></td><td class="note">«instrinsicMode» read as «intrinsicMode»; «exstrinsicMode» read as «extrinsicMode». <span class="issue">§4, §8</span></td></tr><tr data-status="as-specified"><td><code class="name">«subkind»</code><span class="loc">10_Endurants.tex:927</span></td>
+<td>Subtypes</td><td>«subkind», «role», «historicalRole», «phase»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSubtypes</code></a><span class="loc">rules/ontouml.evl:48</span><div class="loc">4 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="adjusted"><td><code class="name">«role»</code><span class="loc">10_Endurants.tex:962</span></td>
+<td>Supertypes</td><td>«kind», «collective», «quantity», «relator», «instrinsicMode», «exstrinsicMode», «quality», «situation», «type», «subkind», «role», «historicalRole», «phase», «category», «mixin», «roleMixin», «historicalRoleMixin»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSupertypes</code></a><span class="loc">rules/ontouml.evl:39</span><div class="loc">17 stereotypes, identical after normalization</div></td>
+<td><span class="pill adjusted">Adjusted</span></td><td class="note">«instrinsicMode» read as «intrinsicMode»; «exstrinsicMode» read as «extrinsicMode». <span class="issue">§4, §8</span></td></tr><tr data-status="as-specified"><td><code class="name">«role»</code><span class="loc">10_Endurants.tex:968</span></td>
+<td>Subtypes</td><td>«role», «historicalRole»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSubtypes</code></a><span class="loc">rules/ontouml.evl:48</span><div class="loc">2 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="adjusted"><td><code class="name">«phase»</code><span class="loc">10_Endurants.tex:987</span></td>
+<td>Supertypes</td><td>«kind», «collective», «quantity», «relator», «instrinsicMode», «exstrinsicMode», «quality», «situation», «type», «subkind», «phase», «category», «mixin», «phaseMixin»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSupertypes</code></a><span class="loc">rules/ontouml.evl:39</span><div class="loc">14 stereotypes, identical after normalization</div></td>
+<td><span class="pill adjusted">Adjusted</span></td><td class="note">«instrinsicMode» read as «intrinsicMode»; «exstrinsicMode» read as «extrinsicMode». <span class="issue">§4, §8</span></td></tr><tr data-status="as-specified"><td><code class="name">«phase»</code><span class="loc">10_Endurants.tex:993</span></td>
+<td>Subtypes</td><td>«phase», «role»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSubtypes</code></a><span class="loc">rules/ontouml.evl:48</span><div class="loc">2 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td><code class="name">«category»</code><span class="loc">10_Endurants.tex:1050</span></td>
+<td>Supertypes</td><td>«category», «mixin»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSupertypes</code></a><span class="loc">rules/ontouml.evl:39</span><div class="loc">2 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td><code class="name">«category»</code><span class="loc">10_Endurants.tex:1054</span></td>
+<td>Subtypes</td><td>«kind», «collective», «quantity», «relator», «intrinsicMode», «extrinsicMode», «quality», «abstract», «event», «situation», «type», «subkind», «role», «historicalRole», «phase», «category», «mixin», «roleMixin», «historicalRoleMixin», «phaseMixin»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSubtypes</code></a><span class="loc">rules/ontouml.evl:48</span><div class="loc">20 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td><code class="name">«roleMixin»</code><span class="loc">10_Endurants.tex:1099</span></td>
+<td>Supertypes</td><td>«category», «mixin», «roleMixin», «historicalRoleMixin», «phaseMixin»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSupertypes</code></a><span class="loc">rules/ontouml.evl:39</span><div class="loc">5 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td><code class="name">«roleMixin»</code><span class="loc">10_Endurants.tex:1104</span></td>
+<td>Subtypes</td><td>«role», «historicalRole», «roleMixin», «historicalRoleMixin»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSubtypes</code></a><span class="loc">rules/ontouml.evl:48</span><div class="loc">4 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td><code class="name">«phaseMixin»</code><span class="loc">10_Endurants.tex:1125</span></td>
+<td>Supertypes</td><td>«category», «mixin», «phaseMixin»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSupertypes</code></a><span class="loc">rules/ontouml.evl:39</span><div class="loc">3 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td><code class="name">«phaseMixin»</code><span class="loc">10_Endurants.tex:1130</span></td>
+<td>Subtypes</td><td>«phase», «phaseMixin»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSubtypes</code></a><span class="loc">rules/ontouml.evl:48</span><div class="loc">2 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td><code class="name">«mixin»</code><span class="loc">10_Endurants.tex:1149</span></td>
+<td>Supertypes</td><td>«category», «mixin»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSupertypes</code></a><span class="loc">rules/ontouml.evl:39</span><div class="loc">2 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td><code class="name">«mixin»</code><span class="loc">10_Endurants.tex:1153</span></td>
+<td>Subtypes</td><td>«kind», «collective», «quantity», «relator», «intrinsicMode», «extrinsicMode», «quality», «abstract», «event», «situation», «type», «subkind», «role», «historicalRole», «phase», «category», «mixin», «roleMixin», «historicalRoleMixin», «phaseMixin»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSubtypes</code></a><span class="loc">rules/ontouml.evl:48</span><div class="loc">20 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td><code class="name">«event»</code><span class="loc">11_Events.tex:40</span></td>
+<td>Supertypes</td><td>«category», «mixin»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSupertypes</code></a><span class="loc">rules/ontouml.evl:39</span><div class="loc">2 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td><code class="name">«event»</code><span class="loc">11_Events.tex:45</span></td>
+<td>Subtypes</td><td>«subkind»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSubtypes</code></a><span class="loc">rules/ontouml.evl:48</span><div class="loc">1 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="adjusted"><td><code class="name">«historicalRole»</code><span class="loc">11_Events.tex:77</span></td>
+<td>Supertypes</td><td>«kind», «collective», «quantity», «relator», «mode», «quality», «situation», «type», «subkind», «role», «historicalRole», «phase», «category», «mixin», «roleMixin», «historicalRoleMixin»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSupertypes</code></a><span class="loc">rules/ontouml.evl:39</span><div class="loc">17 stereotypes, identical after normalization</div></td>
+<td><span class="pill adjusted">Adjusted</span></td><td class="note">«mode» read as «intrinsicMode» and «extrinsicMode». <span class="issue">§4, §8</span></td></tr><tr data-status="as-specified"><td><code class="name">«historicalRole»</code><span class="loc">11_Events.tex:82</span></td>
+<td>Subtypes</td><td>«role», «historicalRole»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSubtypes</code></a><span class="loc">rules/ontouml.evl:48</span><div class="loc">2 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td><code class="name">«historicalRoleMixin»</code><span class="loc">11_Events.tex:128</span></td>
+<td>Supertypes</td><td>«category», «mixin», «roleMixin», «historicalRoleMixin», «phaseMixin»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSupertypes</code></a><span class="loc">rules/ontouml.evl:39</span><div class="loc">5 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td><code class="name">«historicalRoleMixin»</code><span class="loc">11_Events.tex:133</span></td>
+<td>Subtypes</td><td>«role», «historicalRole», «roleMixin», «historicalRoleMixin»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSubtypes</code></a><span class="loc">rules/ontouml.evl:48</span><div class="loc">4 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td><code class="name">«situation»</code><span class="loc">12_Situations.tex:30</span></td>
+<td>Supertypes</td><td>«category», «mixin»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSupertypes</code></a><span class="loc">rules/ontouml.evl:39</span><div class="loc">2 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td><code class="name">«situation»</code><span class="loc">12_Situations.tex:35</span></td>
+<td>Subtypes</td><td>«subkind», «phase»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSubtypes</code></a><span class="loc">rules/ontouml.evl:48</span><div class="loc">2 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td><code class="name">«type»</code><span class="loc">13_Multi.tex:165</span></td>
+<td>Supertypes</td><td>«category», «mixin»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSupertypes</code></a><span class="loc">rules/ontouml.evl:39</span><div class="loc">2 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td><code class="name">«type»</code><span class="loc">13_Multi.tex:170</span></td>
+<td>Subtypes</td><td>«subkind», «role», «historicalRole», «phase»</td>
+<td><a href="../rules/ontouml.evl"><code>allowedSubtypes</code></a><span class="loc">rules/ontouml.evl:48</span><div class="loc">4 stereotypes, identical after normalization</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"> </td></tr><tr data-status="as-specified"><td><code class="name">«abstract»</code><span class="loc warn">section commented out</span></td>
+<td>Both</td><td class="muted">none given</td><td><span class="loc">exempt from allowedSupertypes and allowedSubtypes</span></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note">Nothing to implement. <span class="issue">§6.2</span></td></tr></tbody></table>
+
+<h2 id="ends">Allowed ends of association stereotypes</h2>
+<p class="counts">As specified 10 · Adjusted 13</p>
+<table><thead><tr><th>Stereotype</th><th>Specification</th><th>Implementation</th><th>Status</th><th>Adjustment</th><th>Evidence (invalid.uml)</th></tr></thead>
+<tbody><tr data-status="as-specified"><td><code class="name">«material»</code><span class="loc">10_Endurants.tex:1236</span></td>
+<td class="prose">The type of every end of a «material» association must be a class that can only be instantiated by endurants, i.e., each end&#x27;s restrictedTo is either a non-empty subset of the endurant natures.</td><td><a href="../rules/ontouml.evl"><code>materialAllowedEnds</code></a><span class="loc">rules/ontouml.evl:252</span><div class="loc">Every end ⊆ endurant natures.</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"></td><td><span class="ev">1×</span> <span class="loc">Violations::MaterialWithEvent</span></td></tr><tr data-status="adjusted"><td><code class="name">«characterization»</code><span class="loc">10_Endurants.tex:1273</span></td>
+<td class="prose">• Characterising End: The type of the characterising end of a «characterisation» must be a class that can only be instantiated by modes or qualities, i.e. a class whose restrictedTo is a non-empty subset of \texttt{{INTRINSIC_MODE, EXTRINSIC_MODE, QUALITY}}. • Bearer End: The type of the bearer end of a «characterisation» must be a class that can only be instantiated by concrete individuals, i.e. a class whose restrictedTo is a non-empty subset of the concrete individual natures.</td><td><a href="../rules/ontouml.evl"><code>characterizationAllowedEnds</code></a><span class="loc">rules/ontouml.evl:268</span><div class="loc">One end ⊆ {INTRINSIC_MODE, EXTRINSIC_MODE, QUALITY}, the other ⊆ concrete individual natures.</div></td>
+<td><span class="pill adjusted">Adjusted</span></td><td class="note">Ends matched to the two roles in either order, since the specification does not say which UML end plays which role (§3.1).</td><td><span class="ev">1×</span> <span class="loc">Violations::CharacterizationWithoutMoment</span></td></tr><tr data-status="adjusted"><td><code class="name">«mediation»</code><span class="loc">10_Endurants.tex:1305</span></td>
+<td class="prose">• Relator End: The type of the relator end of a «mediation» must be a class that can only be instantiated by relators, i.e. a class whose restrictedTo is exactly \texttt{{RELATOR}} — whether derived (a «relator» class or a sortal specializing one) or set explicitly (a non-sortal so restricted). • Mediated End: The type of the mediated end of a «mediation» must be a class that can only be instantiated by endurants, i.e. a class whose restrictedTo is a non-empty subset of the endurant natures.</td><td><a href="../rules/ontouml.evl"><code>mediationAllowedEnds</code></a><span class="loc">rules/ontouml.evl:276</span><div class="loc">One end exactly {RELATOR}, the other ⊆ endurant natures.</div></td>
+<td><span class="pill adjusted">Adjusted</span></td><td class="note">Ends matched to the two roles in either order, since the specification does not say which UML end plays which role (§3.1).</td><td><span class="ev">1×</span> <span class="loc">Violations::MediationWithoutRelator</span></td></tr><tr data-status="adjusted"><td><code class="name">«externalDependence»</code><span class="loc">10_Endurants.tex:1339</span></td>
+<td class="prose">• Dependent End: The type of the dependent end of an «externalDependence» must be a class that can only be instantiated by modes, i.e. a class whose restrictedTo is exactly \texttt{{EXTRINSIC_MODE}}. • Dependee End: The type of the dependee end of an «externalDependence» must be a class that can only be instantiated by concrete individuals, i.e. a class whose restrictedTo is a non-empty subset of the concrete individual natures.</td><td><a href="../rules/ontouml.evl"><code>externalDependenceAllowedEnds</code></a><span class="loc">rules/ontouml.evl:284</span><div class="loc">One end exactly {EXTRINSIC_MODE}, the other ⊆ concrete individual natures.</div></td>
+<td><span class="pill adjusted">Adjusted</span></td><td class="note">Ends matched to the two roles in either order, since the specification does not say which UML end plays which role (§3.1).</td><td><span class="ev">1×</span> <span class="loc">Violations::ExternalDependenceWithoutMode</span></td></tr><tr data-status="as-specified"><td><code class="name">«comparative»</code><span class="loc">10_Endurants.tex:1371</span></td>
+<td class="prose">The type of each end of a «comparative» must be a class whose instances are concrete individuals, i.e., each end&#x27;s type&#x27;s restrictedTo is a non-empty subset of the concrete individual nature set.</td><td><a href="../rules/ontouml.evl"><code>comparativeAllowedEnds</code></a><span class="loc">rules/ontouml.evl:260</span><div class="loc">Every end ⊆ concrete individual natures.</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"></td><td><span class="ev">1×</span> <span class="loc">Violations::ComparativeWithAbstract</span></td></tr><tr data-status="as-specified"><td><code class="name">«componenthood»</code><span class="loc">10_Endurants.tex:1408</span></td>
+<td class="prose">• Component End: The type of the component end of a «componenthood» must be a class that can only be instantiated by functional complexes, i.e. a class whose restrictedTo is exactly \texttt{{FUNCTIONAL_COMPLEX}}. • Whole End: The type of the whole end of a «componenthood» must be a class that can only be instantiated by functional complexes, i.e. a class whose restrictedTo is exactly \texttt{{FUNCTIONAL_COMPLEX}}.</td><td><a href="../rules/ontouml.evl"><code>componenthoodAllowedEnds</code></a><span class="loc">rules/ontouml.evl:292</span><div class="loc">Both ends exactly {FUNCTIONAL_COMPLEX}.</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"></td><td><span class="ev">1×</span> <span class="loc">Violations::ComponenthoodOfCollective</span></td></tr><tr data-status="adjusted"><td><code class="name">«membership»</code><span class="loc">10_Endurants.tex:1438</span></td>
+<td class="prose">• Member End: The type of the member end of a «membership» must be a class that can only be instantiated by substantials, i.e. a class whose restrictedTo is a non-empty subset of the substantial nature set. • Collection End: The type of the collection end of a «membership» must be a class that can only be instantiated by collectives, i.e. a class whose restrictedTo is exactly \texttt{{COLLECTIVE}}.</td><td><a href="../rules/ontouml.evl"><code>membershipAllowedEnds</code></a><span class="loc">rules/ontouml.evl:301</span><div class="loc">Whole (opposite the end with aggregation) exactly {COLLECTIVE}, part ⊆ substantial natures; in either order when no whole is marked.</div></td>
+<td><span class="pill adjusted">Adjusted</span></td><td class="note">The whole is identified by UML aggregation (§3.1).</td><td><span class="ev">1×</span> <span class="loc">Violations::MembershipInPerson</span></td></tr><tr data-status="as-specified"><td><code class="name">«subCollection»</code><span class="loc">10_Endurants.tex:1473</span></td>
+<td class="prose">• Subcollection End: The type of the subcollection end of a «subCollection» must be a class that can only be instantiated by collectives, i.e. a class whose restrictedTo is exactly \texttt{{COLLECTIVE}}. • Whole End: The type of the whole end of a «subCollection» must be a class that can only be instantiated by collectives, i.e. a class whose restrictedTo is exactly \texttt{{COLLECTIVE}}.</td><td><a href="../rules/ontouml.evl"><code>subCollectionAllowedEnds</code></a><span class="loc">rules/ontouml.evl:315</span><div class="loc">Both ends exactly {COLLECTIVE}.</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"></td><td><span class="ev">1×</span> <span class="loc">Violations::SubCollectionOfPerson</span></td></tr><tr data-status="as-specified"><td><code class="name">«subQuantity»</code><span class="loc">10_Endurants.tex:1507</span></td>
+<td class="prose">• Subquantity End: The type of the subquantity end of a «subQuantity» must be a class that can only be instantiated by quantities, i.e. a class whose restrictedTo is exactly \texttt{{QUANTITY}}. • Whole End: The type of the whole end of a «subQuantity» must be a class that can only be instantiated by quantities, i.e. a class whose restrictedTo is exactly \texttt{{QUANTITY}}.</td><td><a href="../rules/ontouml.evl"><code>subQuantityAllowedEnds</code></a><span class="loc">rules/ontouml.evl:323</span><div class="loc">Both ends exactly {QUANTITY}.</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"></td><td><span class="ev">1×</span> <span class="loc">Violations::SubQuantityOfAnimal</span></td></tr><tr data-status="as-specified"><td><code class="name">«constitution»</code><span class="loc">10_Endurants.tex:1542</span></td>
+<td class="prose">• Constituent End: The type of the constituent end of a «constitution» must be a class that can only be instantiated by concrete individuals, i.e. a class whose restrictedTo is a non-empty subset of the concrete individual natures. • Constituted End: The type of the constituted end of a «constitution» must be a class that can only be instantiated by concrete individuals, i.e. a class whose restrictedTo is a non-empty subset of the concrete individual natures.</td><td><a href="../rules/ontouml.evl"><code>constitutionAllowedEnds</code></a><span class="loc">rules/ontouml.evl:332</span><div class="loc">Both ends ⊆ concrete individual natures.</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"></td><td><span class="ev">1×</span> <span class="loc">Violations::ConstitutionOfAbstract</span></td></tr><tr data-status="as-specified"><td><code class="name">«historicalDependence»</code><span class="loc">11_Events.tex:178</span></td>
+<td class="prose">• Dependent End: The type of the dependent end of an «historicalDependence» must be a class that can only be instantiated by either endurants or events, i.e. a class whose restrictedTo is a non-empty subset of endurant natures set or \texttt{{EVENT}}. • Dependee End: The type of the dependee end of an «historicalDependence» must be a class that can only be instantiated by either endurants or events, i.e. a class whose restrictedTo is a non-empty subset of endurant natures set or \texttt{{EVENT}}.</td><td><a href="../rules/ontouml.evl"><code>historicalDependenceAllowedEnds</code></a><span class="loc">rules/ontouml.evl:360</span><div class="loc">Each end ⊆ endurant natures, or exactly {EVENT}.</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"></td><td><span class="ev">1×</span> <span class="loc">Violations::HistoricalDependenceOnSituation</span></td></tr><tr data-status="adjusted"><td><code class="name">«participation»</code><span class="loc">11_Events.tex:223</span></td>
+<td class="prose">• Event End: The type of the event end of a «participation» must be a class that can only be instantiated by events, i.e. a class whose restrictedTo is exactly \texttt{{EVENT}}. • Participant End: The type of the participant end of a «participation» must be a class that can only be instantiated by endurants, i.e. a class whose restrictedTo is a non-empty subset of the object natures.</td><td><a href="../rules/ontouml.evl"><code>participationAllowedEnds</code></a><span class="loc">rules/ontouml.evl:379</span><div class="loc">One end exactly {EVENT}, the other ⊆ endurant natures.</div></td>
+<td><span class="pill adjusted">Adjusted</span></td><td class="note">Ends matched to the two roles in either order, since the specification does not say which UML end plays which role (§3.1). “Object natures” is undefined; the endurant natures are used, as the prose says (§5.1).</td><td><span class="ev">1×</span> <span class="loc">Violations::ParticipationWithoutEvent</span></td></tr><tr data-status="adjusted"><td><code class="name">«creation»</code><span class="loc">11_Events.tex:255</span></td>
+<td class="prose">• Event End: The type of the event end of a «creation» must be a class that can only be instantiated by events, i.e. a class whose restrictedTo is exactly \texttt{{EVENT}}. • Created End: The type of the created end of a «creation» must be a class that can only be instantiated by endurants, i.e. a class whose restrictedTo is a non-empty subset of the endurant natures.</td><td><a href="../rules/ontouml.evl"><code>creationAllowedEnds</code></a><span class="loc">rules/ontouml.evl:387</span><div class="loc">One end exactly {EVENT}, the other ⊆ endurant natures.</div></td>
+<td><span class="pill adjusted">Adjusted</span></td><td class="note">Ends matched to the two roles in either order, since the specification does not say which UML end plays which role (§3.1).</td><td><span class="ev">1×</span> <span class="loc">Violations::CreationWithoutEvent</span></td></tr><tr data-status="adjusted"><td><code class="name">«termination»</code><span class="loc">11_Events.tex:296</span></td>
+<td class="prose">• Event End: The type of the event end of a «termination» must be a class that can only be instantiated by events, i.e. a class whose restrictedTo is exactly \texttt{{EVENT}}. • Terminated End: The type of the terminated end of a «termination» must be a class that can only be instantiated by endurants, i.e. a class whose restrictedTo is a non-empty subset of the endurant natures.</td><td><a href="../rules/ontouml.evl"><code>terminationAllowedEnds</code></a><span class="loc">rules/ontouml.evl:395</span><div class="loc">One end exactly {EVENT}, the other ⊆ endurant natures.</div></td>
+<td><span class="pill adjusted">Adjusted</span></td><td class="note">Ends matched to the two roles in either order, since the specification does not say which UML end plays which role (§3.1).</td><td><span class="ev">1×</span> <span class="loc">Violations::TerminationWithoutEvent</span></td></tr><tr data-status="adjusted"><td><code class="name">«manifestation»</code><span class="loc">11_Events.tex:330</span></td>
+<td class="prose">• Manifested End: The type of the manifested end of a «manifestation» must be a class that can only be instantiated by modes, i.e. a class whose restrictedTo is a non-empty subset of \texttt{{INTRINSIC_MODE, EXTRINSIC_MODE}}. • Event End: The type of the event end of a «manifestation» must be a class that can only be instantiated by events, i.e., a class whose restrictedTo is exactly \texttt{{EVENT}}.</td><td><a href="../rules/ontouml.evl"><code>manifestationAllowedEnds</code></a><span class="loc">rules/ontouml.evl:411</span><div class="loc">One end ⊆ {INTRINSIC_MODE, EXTRINSIC_MODE}, the other exactly {EVENT}.</div></td>
+<td><span class="pill adjusted">Adjusted</span></td><td class="note">Ends matched to the two roles in either order, since the specification does not say which UML end plays which role (§3.1).</td><td><span class="ev">1×</span> <span class="loc">Violations::ManifestationWithoutEvent</span></td></tr><tr data-status="adjusted"><td><code class="name">«change»</code><span class="loc">11_Events.tex:364</span></td>
+<td class="prose">• Event End: The type of the event end of a «change» must be a class that can only be instantiated by events, i.e. a class whose restrictedTo is exactly \texttt{{EVENT}}. • Changed End: The type of the changed end of a «change» must be a class that can only be instantiated by endurants, i.e. a class whose restrictedTo is a non-empty subset of the endurant natures.</td><td><a href="../rules/ontouml.evl"><code>changeAllowedEnds</code></a><span class="loc">rules/ontouml.evl:403</span><div class="loc">One end exactly {EVENT}, the other ⊆ endurant natures.</div></td>
+<td><span class="pill adjusted">Adjusted</span></td><td class="note">Ends matched to the two roles in either order, since the specification does not say which UML end plays which role (§3.1).</td><td><span class="ev">1×</span> <span class="loc">Violations::ChangeWithoutEvent</span></td></tr><tr data-status="as-specified"><td><code class="name">«structural»</code><span class="loc">11_Events.tex:396</span></td>
+<td class="prose">• Part End: The type of the part end of a «structural» must be a class that can only be instantiated by events, i.e. a class whose restrictedTo is exactly \texttt{{EVENT}}. • Whole End: The type of the whole end of a «structural» must be a class that can only be instantiated by events, i.e. a class whose restrictedTo is exactly \texttt{{EVENT}}.</td><td><a href="../rules/ontouml.evl"><code>structuralAllowedEnds</code></a><span class="loc">rules/ontouml.evl:419</span><div class="loc">Both ends exactly {EVENT}.</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"></td><td><span class="ev">1×</span> <span class="loc">Violations::StructuralOfPerson</span></td></tr><tr data-status="as-specified"><td><code class="name">«temporal»</code><span class="loc">11_Events.tex:428</span></td>
+<td class="prose">• Segment End: The type of the segment end of a «temporal» must be a class that can only be instantiated by events, i.e. a class whose restrictedTo is exactly \texttt{{EVENT}}. • Whole End: The type of the whole end of a «temporal» must be a class that can only be instantiated by events, i.e. a class whose restrictedTo is exactly \texttt{{EVENT}}.</td><td><a href="../rules/ontouml.evl"><code>temporalAllowedEnds</code></a><span class="loc">rules/ontouml.evl:427</span><div class="loc">Both ends exactly {EVENT}.</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"></td><td><span class="ev">1×</span> <span class="loc">Violations::TemporalOfPerson</span></td></tr><tr data-status="as-specified"><td><code class="name">«participational»</code><span class="loc">11_Events.tex:460</span></td>
+<td class="prose">• Portion End: The type of the portion end of a «participational» must be a class that can only be instantiated by events, i.e. a class whose restrictedTo is exactly \texttt{{EVENT}}. • Whole End: The type of the whole end of a «participational» must be a class that can only be instantiated by events, i.e. a class whose restrictedTo is exactly \texttt{{EVENT}}.</td><td><a href="../rules/ontouml.evl"><code>participationalAllowedEnds</code></a><span class="loc">rules/ontouml.evl:435</span><div class="loc">Both ends exactly {EVENT}.</div></td>
+<td><span class="pill as-specified">As specified</span></td><td class="note"></td><td><span class="ev">1×</span> <span class="loc">Violations::ParticipationalOfPerson</span></td></tr><tr data-status="adjusted"><td><code class="name">«triggering»</code><span class="loc">12_Situations.tex:80</span></td>
+<td class="prose">• Situation End: The type of the situation end of a «triggering» must be a class that can only be instantiated by situations, i.e. a class whose restrictedTo is exactly \texttt{{SITUATION}}. • Event End: The type of the event end of a «triggering» must be a class that can only be instantiated by events, i.e. a class whose restrictedTo is exactly \texttt{{EVENT}}.</td><td><a href="../rules/ontouml.evl"><code>triggeringAllowedEnds</code></a><span class="loc">rules/ontouml.evl:443</span><div class="loc">One end exactly {SITUATION}, the other exactly {EVENT}.</div></td>
+<td><span class="pill adjusted">Adjusted</span></td><td class="note">Ends matched to the two roles in either order, since the specification does not say which UML end plays which role (§3.1).</td><td><span class="ev">1×</span> <span class="loc">Violations::TriggeringWithoutSituation</span></td></tr><tr data-status="adjusted"><td><code class="name">«bringingAbout»</code><span class="loc">12_Situations.tex:114</span></td>
+<td class="prose">• Event End: The type of the event end of a «bringingAbout» must be a class that can only be instantiated by events, i.e. a class whose restrictedTo is exactly \texttt{{EVENT}}. • Situation End: The type of the situation end of a «bringingAbout» must be a class that can only be instantiated by situations, i.e. a class whose restrictedTo is exactly \texttt{{SITUATION}}.</td><td><a href="../rules/ontouml.evl"><code>bringingAboutAllowedEnds</code></a><span class="loc">rules/ontouml.evl:451</span><div class="loc">One end exactly {EVENT}, the other exactly {SITUATION}.</div></td>
+<td><span class="pill adjusted">Adjusted</span></td><td class="note">Ends matched to the two roles in either order, since the specification does not say which UML end plays which role (§3.1).</td><td><span class="ev">1×</span> <span class="loc">Violations::BringingAboutWithoutSituation</span></td></tr><tr data-status="adjusted"><td><code class="name">«presence»</code><span class="loc">12_Situations.tex:156</span></td>
+<td class="prose">• Situation End: The type of the situation end of a «presence» must be a class that can only be instantiated by situations, i.e. a class whose restrictedTo is exactly \texttt{{SITUATION}}. • Entity End: The type of the entity end of a «presence» can be any class.</td><td><a href="../rules/ontouml.evl"><code>presenceAllowedEnds</code></a><span class="loc">rules/ontouml.evl:459</span><div class="loc">One end exactly {SITUATION}; the other any class.</div></td>
+<td><span class="pill adjusted">Adjusted</span></td><td class="note">Ends matched to the two roles in either order, since the specification does not say which UML end plays which role (§3.1).</td><td><span class="ev">1×</span> <span class="loc">Violations::PresenceWithoutSituation</span></td></tr><tr data-status="adjusted"><td><code class="name">«instantiation»</code><span class="loc">13_Multi.tex:222</span></td>
+<td class="prose">• Base Type End: the type of the base type end must be an OntoUML class. • Higher-Order Type End: the type of the higher-order type end must be a class whose instances are types themselves, i.e., whose restrictedTo is equal to \texttt{{OntologicalNature::TYPE}}) and whose order is equal to or greater than 2.</td><td><a href="../rules/ontouml.evl"><code>instantiationAllowedEnds</code></a><span class="loc">rules/ontouml.evl:468</span><div class="loc">Base type end typed by an OntoUML class; the higher-order end is checked by the instantiation constraints.</div></td>
+<td><span class="pill adjusted">Adjusted</span></td><td class="note">Ends identified by natures and orders (§3.2). “Order ≥ 2” is not checked separately, since instantiationOrderConstraint admits * (§2.6).</td><td><span class="ev">1×</span> <span class="loc">Violations::ThingClassification</span></td></tr></tbody></table>
+
+<h2 id="added">Rules added by the implementation</h2>
+<p>These rules are not in the specification. None of them forbids a model the specification allows, except where the specification itself presupposes the condition.</p>
+<table><thead><tr><th>Rule</th><th>Why</th><th>Evidence (invalid.uml)</th></tr></thead><tbody><tr><td><a href="../rules/ontouml.ocl"><code>restrictedToNotEmpty</code></a><span class="loc">rules/ontouml.ocl:18</span></td><td class="note">Takes over the lower bound of restrictedTo [1..*], which is relaxed to [0..*] so that it can be filled by defaults and derivation.</td><td><span class="ev">2×</span> <span class="loc">Violations::Orphan, Violations::Unspecified</span></td></tr><tr><td><a href="../rules/ontouml.evl"><code>binaryAssociationHasTwoEnds</code></a><span class="loc">rules/ontouml.evl:232</span></td><td class="note">The association rules assume two typed ends.</td><td><span class="ev">1×</span> <span class="loc">Violations::EndlessBringingAbout</span></td></tr><tr><td><a href="../rules/ontouml.evl"><code>parthoodHasOneWhole</code></a><span class="loc">rules/ontouml.evl:243</span></td><td class="note">The specification distinguishes the whole end from the part end; UML aggregation marks it, and exactly one end may carry it.</td><td><span class="ev">1×</span> <span class="loc">Violations::MembershipWithoutWhole</span></td></tr><tr><td><a href="../src/main/java/org/example/profile/Validation.java"><code>wellFormedness</code></a><span class="loc">src/main/java/org/example/profile/Validation.java:230</span></td><td class="note">UML2&#x27;s own well-formedness checks (chapter 9: reused UML elements keep their UML meaning).</td><td><span class="ev">3×</span> <span class="loc">Violations::EndlessBringingAbout</span></td></tr></tbody></table>
+</main>
+<footer>Generated from the specification's LaTeX sources and the repository at commit 992a453. Section numbers such as §3.2 refer to a separate report on issues in the specification.</footer>
+<script>
+document.querySelectorAll('.filters button').forEach(function (button) {
+  button.addEventListener('click', function () {
+    document.querySelectorAll('.filters button').forEach(function (b) { b.classList.toggle('on', b === button); });
+    var filter = button.dataset.filter;
+    document.querySelectorAll('tbody tr[data-status]').forEach(function (row) {
+      row.classList.toggle('hidden', filter !== 'all' && row.dataset.status !== filter);
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -5,6 +5,7 @@ Produce OntoUML models in [Eclipse Papyrus](https://eclipse.dev/papyrus/) and ch
 - **The OntoUML profile**, `examples/OntoUML.profile.uml`. It holds every class, relation and property stereotype of the specification with their tags (`restrictedTo`, `order`, `isPowertype`), ready to apply to a Papyrus model.
 - **A validator** that you run from a terminal on a saved model. It reports broken UML and every breach of the constraints in chapters 10 to 13 of the OntoUML specification (2026-12-02), one line per problem, naming the rule and the element.
 - **Two sample models**: a small university model that passes, and a model in which every rule fails at least once.
+- **A conformance report**, [docs/conformance.html](docs/conformance.html). It traces every stereotype, meta-property and constraint of the specification to the rule or mechanism that implements it, says whether it is implemented as specified or adjusted, and shows the finding it produces on the invalid sample.
 
 It is meant for modelers who know OntoUML. No Papyrus experience is needed: the walkthrough below starts from installing it. The project's own code is under the MIT license; see [Licenses and third-party notices](#licenses-and-third-party-notices).
 
@@ -175,7 +176,7 @@ Validation also follows references to other model files that apply the same Onto
 
 It first runs UML2's own well-formedness checks, the ones Papyrus runs under **Validation → Validate model**, on every model element and stereotype application. Each error becomes a `UML wellFormedness` finding. These catch broken UML that the OntoUML rules take for granted, such as an association without ends. Warnings are left to Papyrus.
 
-It then runs two rule files. Their rules come from the OntoUML specification (2026-12-02), chapters 10 to 13, and use its rule names and messages. They include every rule of the MagicDraw export.
+It then runs two rule files. Their rules come from the OntoUML specification (2026-12-02), chapters 10 to 13, and use its rule names and messages. They include every rule of the MagicDraw export. The conformance report, [docs/conformance.html](docs/conformance.html), maps each item of these chapters to its rule and explains every adjustment. Open it in a browser from a local copy of the repository; GitHub shows only its source.
 
 - `rules/ontouml.ocl` is a Complete OCL document over the profile's Ecore definition. It holds the rules that read only one class's tags:
   - `restrictedToNotEmpty`, which is not in the specification (see below);
