@@ -78,9 +78,7 @@
   <OntoUML:kind xmi:id="_Violations.Dog.kind" base_Class="_Violations.Dog">
     <restrictedTo>FUNCTIONAL_COMPLEX</restrictedTo>
   </OntoUML:kind>
-  <OntoUML:category xmi:id="_Violations.FlatType.category" base_Class="_Violations.FlatType">
-    <restrictedTo>TYPE</restrictedTo>
-  </OntoUML:category>
+  <OntoUML:type xmi:id="_Violations.FlatType.type" base_Class="_Violations.FlatType"/>
   <OntoUML:mixin xmi:id="_Violations.MixedBag.mixin" base_Class="_Violations.MixedBag" isPowertype="true">
     <restrictedTo>FUNCTIONAL_COMPLEX</restrictedTo>
     <restrictedTo>TYPE</restrictedTo>
@@ -88,9 +86,7 @@
   <OntoUML:type xmi:id="_Violations.OrderlessType.type" base_Class="_Violations.OrderlessType" order="*">
     <restrictedTo>TYPE</restrictedTo>
   </OntoUML:type>
-  <OntoUML:event xmi:id="_Violations.Meeting.event" base_Class="_Violations.Meeting">
-    <restrictedTo>EVENT</restrictedTo>
-  </OntoUML:event>
+  <OntoUML:event xmi:id="_Violations.Meeting.event" base_Class="_Violations.Meeting"/>
   <OntoUML:roleMixin xmi:id="_Violations.ScheduledThing.roleMixin" base_Class="_Violations.ScheduledThing">
     <restrictedTo>EVENT</restrictedTo>
   </OntoUML:roleMixin>
@@ -100,5 +96,5 @@
   <OntoUML:role xmi:id="_Violations.Hybrid.role" base_Class="_Violations.Hybrid">
     <restrictedTo>FUNCTIONAL_COMPLEX</restrictedTo>
   </OntoUML:role>
-  <OntoUML:kind xmi:id="_Violations.Unspecified.kind" base_Class="_Violations.Unspecified"/>
+  <OntoUML:mixin xmi:id="_Violations.Unspecified.mixin" base_Class="_Violations.Unspecified"/>
 </xmi:XMI>

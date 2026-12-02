@@ -2,6 +2,86 @@
 
 The OntoUML stereotypes, with their validation rules, as a UML profile for Papyrus. The profile follows the MagicDraw 2026x export "2026-11-03 - OntoUML Profile.xml". Papyrus Desktop edits the diagrams and stereotype values. Eclipse UML2 and EMF save the semantic model as UML XMI. A standalone Maven command runs the Eclipse OCL and Epsilon EVL rules against the same file. The project can be edited in VS Code or Codex and is licensed under Apache 2.0. Eclipse dependencies retain their own licenses.
 
+## Model with OntoUML in Papyrus
+
+This walkthrough is for modelers who know OntoUML but are new to Papyrus. It takes you from an empty workspace to a validated OntoUML class diagram. Menu and button names follow Papyrus Desktop 7.1.0 and its documentation. The walkthrough has not yet been tried end to end with this profile; see [Status in Papyrus](#status-in-papyrus).
+
+### 1. Install Papyrus
+
+Download the standalone [Papyrus Desktop 7.1.0 package](https://download.eclipse.org/modeling/mdt/papyrus/papyrus-desktop/rcp/2025-06/7.1.0/) for your system, unpack it and start Papyrus. It comes with its own Java runtime. On first start it asks for a workspace folder, where your projects will live.
+
+### 2. Create a project with a class diagram
+
+1. Choose **File → New → Papyrus Project**.
+2. Select the **UML** architecture context and click **Next**.
+3. Name the project, for example `university`, and click **Next**.
+4. On the initialization page, keep or change the root model name. Under the representation kinds, tick **Class Diagram**. Click **Finish**.
+
+Papyrus creates the project with three files: `university.uml` is the model, `university.notation` holds the diagram layout, and `university.di` ties them together. It opens the empty class diagram. The **Model Explorer** shows the model's contents, the **palette** beside the diagram holds the elements you can draw, and the **Properties** view below shows the selected element.
+
+### 3. Add the OntoUML profile to the project
+
+Copy `examples/OntoUML.profile.uml` from this repository into your project. Drag the file onto the project in **Project Explorer** and choose to copy it. Alternatively, use **File → Import → General → File System**.
+
+With the profile inside the project, Papyrus records it as a relative path. The project then stays usable when you move it or share it as one folder. When a new version of the profile comes out, replace this copy. Your models keep working as long as no stereotype they use has been renamed or removed.
+
+### 4. Apply the profile to the model
+
+1. In **Model Explorer**, select the root model.
+2. In the **Properties** view, open the **Profile** tab.
+3. Under **Applied profiles**, use **Apply profile from workspace** and select `OntoUML.profile.uml` in your project. If Papyrus asks which profiles to apply, select `OntoUML`.
+
+`OntoUML` now appears under **Applied profiles**. Save the model. A profile is applied once per model, not once per diagram.
+
+### 5. Draw classes and stereotype them
+
+1. In the palette, pick **Class** and click in the diagram. Type the class name, for example `Person`.
+2. With the class selected, open **Properties → Profile**. Under **Applied stereotypes**, add a stereotype, for example `kind`. The class now shows «kind». Papyrus offers only the stereotypes that can be applied: abstract ones, such as `Sortal` or `Parthood`, are not listed.
+3. In the same tab, expand the stereotype and set its tags:
+   - **`restrictedTo`** starts empty. On an ultimate sortal, such as `kind`, `relator` or `type`, you can leave it empty: the validator then takes the stereotype's own nature, FUNCTIONAL_COMPLEX for `Person` as a «kind». Papyrus still shows the tag as empty, because the default is applied by the validator, not stored in the model. Every other class stereotype needs at least one nature set by hand.
+   - **`order`** stays 1 for ordinary classes. Use 2 or more for a class whose instances are types, or `*` for an orderless one.
+   - **`isPowertype`** stays false unless the class is a powertype.
+
+Give every class exactly one OntoUML class stereotype. The `restrictedTo` values are:
+
+| Stereotype | `restrictedTo` | When left empty |
+| --- | --- | --- |
+| `kind` | FUNCTIONAL_COMPLEX | taken as FUNCTIONAL_COMPLEX |
+| `collective`, `quantity`, `relator`, `quality`, `event`, `situation`, `abstract` | the nature of the same name: COLLECTIVE, QUANTITY, RELATOR, … | taken as that nature |
+| `intrinsicMode`, `extrinsicMode` | INTRINSIC_MODE, EXTRINSIC_MODE | taken as that nature |
+| `type` | TYPE, with `order` 2 or more | taken as TYPE; `order` must still be set |
+| `subkind`, `role`, `phase`, `historicalRole` | the natures of the class they specialize | reported by `restrictedToNotEmpty` |
+| `category`, `mixin`, `roleMixin`, `phaseMixin`, `historicalRoleMixin` | every nature found among the classes that specialize it, for example FUNCTIONAL_COMPLEX and COLLECTIVE | reported by `restrictedToNotEmpty` |
+
+A class may never list a nature that one of its parents lacks. The validator reports this as `restrictionCompatibleSpecialization`.
+
+### 6. Add generalizations and relations
+
+- **Generalization**: pick **Generalization** in the palette and drag from the specific class to the general one. For example, drag from a «role» `Student` to the «kind» `Person`. Every subkind, role and phase needs a path up to exactly one kind (or another ultimate sortal).
+- **Association**: pick **Association** in the palette and drag between two classes. Then select the association and, in **Properties → Profile**, apply a relation stereotype, for example `mediation` between a «relator» `Enrollment` and the `Student` it mediates.
+- **Property stereotypes**: `begin`, `end` and `addOnly` apply to attributes and association ends. Select the attribute or end in **Model Explorer** and apply the stereotype in the same tab.
+
+### 7. Save and check the model
+
+Save with **File → Save**. Then check the model in two ways:
+
+- **Papyrus's own UML checks**: right-click the root model in **Model Explorer** and choose **Validation → Validate model**. The results appear in the **Model Validation** view. These checks cover UML well-formedness, not OntoUML.
+- **The OntoUML rules**: from this repository's folder, run the validator on your model's `.uml` file, which is in your project inside the workspace folder:
+
+  ```bash
+  mvn -q compile exec:java '-Dexec.args=validate "/path/to/workspace/university/university.uml" rules'
+  ```
+
+  The validator prints `Validation passed`, or one line per problem followed by `Validation failed: N violations`. Each line names the rule, then the class or generalization in brackets, then what is wrong. For example: `EVL sortalMustSpecializeUltimateSortal [university::Student] Every class decorated with a subordinate sortal stereotype must specialize a unique class decorated with an ultimate sortal stereotype.` The rules are listed under [Validation rules](#validation-rules). Fix the model in Papyrus, save, and run the validator again.
+
+### Explore the examples
+
+To look at the sample models, choose **File → Open Projects from File System** and select this repository's `examples` folder. It holds the profile and two models: `valid.uml`, a small university model, and `invalid.uml`, where each class is named after the rule it breaks. The samples have no diagrams. To draw one, select a `.uml` file in Project Explorer and choose **New → Papyrus Model**. In **Init Papyrus Diagram**, use the UML architecture context and keep the suggested filename. Then add a **Class Diagram** from the model root's **New Diagram** menu and drag classes from **Model Explorer** onto it. Work on a copy if you want to keep the samples unchanged.
+
+### Share a model
+
+Share the `.uml`, `.notation` and `.di` files together with the profile, and keep their relative paths intact. The `.uml` file alone carries the full model, but not the diagram layout. It uses Eclipse UML2's UML namespace and dynamic stereotype applications, so whether another UML tool can import it depends on that tool's support for that format.
+
 ## Toolchain
 
 | Component | Version and role |
@@ -32,16 +112,6 @@ mvn -q compile exec:java "-Dexec.args=validate examples/invalid.uml rules"
 
 The valid example exits zero. The invalid example exits nonzero and reports 16 named findings: every rule fails at least once, and each class in it is named for what it breaks. The smoke script checks both the distributed XMI and an independently generated set of files. For a model path containing spaces, quote the argument inside `exec.args`, for example `'-Dexec.args=validate "my models/model.uml" rules'`.
 
-## Model in Papyrus
-
-1. Download and start the standalone [Papyrus Desktop 7.1.0 package](https://download.eclipse.org/modeling/mdt/papyrus/papyrus-desktop/rcp/2025-06/7.1.0/).
-2. Use **File → Open Projects from File System** and select the `examples` folder. The project holds the defined `OntoUML.profile.uml` and two sample models, `valid.uml` (a small university model) and `invalid.uml`. Work on a copy if you want to keep the fixtures unchanged.
-3. To view a sample in a diagram, select its `.uml` file in Project Explorer and choose **New → Papyrus Model**. In **Init Papyrus Diagram**, use the UML architecture context and keep the suggested filename. Open the resulting Papyrus model and add a **Class Diagram** from the model root's **New Diagram** menu.
-4. To apply the profile to a new model, select its UML root in Model Explorer. In **Properties → Profile**, use **Apply profile from workspace** and choose `OntoUML.profile.uml`. Select a class or association and apply one of the stereotypes offered in the same tab. Abstract stereotypes such as `Sortal` are not offered. [Papyrus profile guide](https://eclipse.dev/papyrus/resources/PapyrusUserGuideSeries_AboutUMLProfile_v1.0.0_d20120606.pdf#page=25)
-5. Set the tags of each class stereotype. `restrictedTo` starts empty and must hold at least one ontological nature, for example `FUNCTIONAL_COMPLEX` for a «kind» of person. Save the model and pass its `.uml` file to the Maven validator.
-
-For Papyrus's native checks, right-click the model root and use **Validation → Validate model**, then review the **Model Validation** view. Run the OntoUML rules with Maven. Keep the model and its profile together with their relative paths intact. Keep Papyrus diagram companion files when sharing the editable layout. The XMI uses Eclipse UML2's UML namespace and dynamic stereotype applications. Import of the semantic model in another UML tool depends on its support for that representation.
-
 ## The profile
 
 `profile/ontouml.properties` declares the profile: name and URI, the `OntologicalNature` enumeration, and the stereotypes with their parents, extensions and tags. Abstract stereotypes, shown in italics below, cannot be applied. They exist to organize the hierarchy and to give the rules their contexts. Only the three roots extend a UML metaclass; every other stereotype inherits its root's extension.
@@ -50,7 +120,7 @@ For Papyrus's native checks, right-click the model root and use **Validation →
 
 | Tag | Type | Default |
 | --- | --- | --- |
-| `restrictedTo` | `OntologicalNature [1..*]`: FUNCTIONAL_COMPLEX, COLLECTIVE, QUANTITY, RELATOR, INTRINSIC_MODE, EXTRINSIC_MODE, QUALITY, EVENT, SITUATION, TYPE, ABSTRACT | none |
+| `restrictedTo` | `OntologicalNature [1..*]`: FUNCTIONAL_COMPLEX, COLLECTIVE, QUANTITY, RELATOR, INTRINSIC_MODE, EXTRINSIC_MODE, QUALITY, EVENT, SITUATION, TYPE, ABSTRACT | none in UML; each ultimate sortal has a default nature, see below |
 | `order` | `UnlimitedNatural [1]`, where `*` means orderless | 1 |
 | `isPowertype` | `Boolean [1]` | false |
 
@@ -81,6 +151,7 @@ For Papyrus's native checks, right-click the model root and use **Validation →
 - The export's `OntoUML Property` stereotype is named `OntoUMLProperty`, because a stereotype name becomes an Ecore class name in the profile definition.
 - The profile is flat. The export's `ClassStereotypes`, `Association Stereotypes` and `Property Stereotypes` packages are not reproduced, so rules refer to `OntoUML::kind` and so on.
 - The export repeats the base Class extension on several sub-stereotypes, and gives `addOnly` its own extension. Here only the roots extend a metaclass, and the sub-stereotypes inherit it.
+- Each ultimate sortal has a default nature: `kind` has FUNCTIONAL_COMPLEX, `collective` has COLLECTIVE, …, `type` has TYPE. This is declared as `kind.defaults=restrictedTo:FUNCTIONAL_COMPLEX` in the properties file. The export has no such defaults. UML would need `restrictedTo` redefined in each sub-stereotype, and Ecore, which Papyrus turns stereotypes into, supports neither that nor defaults for multi-valued tags. The builder therefore records each default as an annotation on its stereotype in `OntoUML.profile.uml`. Papyrus ignores these annotations; the validator reads them.
 - Not carried over: the stereotype `Natural`, which extends Element and is not used by anything else; the generalization sets between stereotypes, such as `{disjoint, complete}`, which are noted as comments in the properties file; and MagicDraw's own profiles and diagrams.
 
 ## Build the profile and samples
@@ -109,8 +180,9 @@ The validator loads the saved model, resolves cross-references, and requires the
 Where the rules depart from the export:
 
 - `sortalMustSpecializeUltimateSortal` looks for the ultimate sortal among all ancestors. The export's OCL looks only at parents and grandparents, so it rejects a «role» three levels below its «kind».
-- `exclusiveTypeNatureImpliesHighOrderOrOrderless` ignores classes whose `restrictedTo` is empty. In the export, an empty `restrictedTo` satisfies "all natures are TYPE", so a freshly applied «kind» would fail it.
-- `restrictedToNotEmpty` is added. It enforces the `[1..*]` multiplicity of `restrictedTo`, which Papyrus does not enforce when a stereotype is applied.
+- Before any rule runs, the validator fills each empty `restrictedTo` on an ultimate sortal with its default nature. This happens in memory only; the model file is not changed. All rules, OCL and EVL alike, therefore see the same natures. For example, a «role» under a «kind» with an empty `restrictedTo` is checked against FUNCTIONAL_COMPLEX.
+- `exclusiveTypeNatureImpliesHighOrderOrOrderless` ignores classes whose `restrictedTo` is still empty. In the export, an empty `restrictedTo` satisfies "all natures are TYPE", so every class left empty would fail it.
+- `restrictedToNotEmpty` is added. It enforces the `[1..*]` multiplicity of `restrictedTo`, which Papyrus does not enforce when a stereotype is applied. Ultimate sortals always pass it, through their default nature.
 - `cantSpecializeMoreThanOneUltimateSortal` has no message in the export, so it has one written here.
 
 Commit the declarative inputs, released profile, semantic models, and any diagram companions together when changing them. The `target/` directory is ignored.

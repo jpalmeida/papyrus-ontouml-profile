@@ -20,6 +20,13 @@ import org.eclipse.uml2.uml.UMLFactory;
 import org.eclipse.uml2.uml.resource.UMLResource;
 
 final class ProfileBuilder {
+    /**
+     * Source of the annotation that records a stereotype's defaults for multi-valued tags, which
+     * Ecore cannot hold as default values. Each detail maps a tag name to its default values,
+     * separated by "|". The validator reads them; Papyrus ignores them.
+     */
+    static final String TAG_DEFAULTS = "org.example.profile/tag-defaults";
+
     /** name:Type, then an optional [lower..upper] or [n], then an optional =default. */
     private static final Pattern TAG = Pattern.compile(
             "(\\w+)\\s*:\\s*(\\w+)\\s*(?:\\[\\s*(\\d+)\\s*(?:\\.\\.\\s*(\\d+|\\*)\\s*)?\\])?\\s*(?:=\\s*(.+))?");
@@ -94,6 +101,32 @@ final class ProfileBuilder {
                 if (tag.group(5) != null) {
                     property.setDefault(tag.group(5).trim());
                 }
+            }
+        }
+        for (String name : entries(spec, "stereotypes")) {
+            Stereotype stereotype = profile.getOwnedStereotype(name);
+            for (String declaration : entries(spec, name + ".defaults")) {
+                String[] parts = declaration.split(":", -1);
+                Property tag = parts.length == 2 ? stereotype.getAllAttributes().stream()
+                        .filter(attribute -> attribute.getName().equals(parts[0].trim()))
+                        .findFirst().orElse(null) : null;
+                if (tag == null || !tag.isMultivalued()) {
+                    throw new IllegalArgumentException(
+                            "Expected multiValuedTag:VALUE|VALUE in " + name + ".defaults: " + declaration);
+                }
+                List<String> values = Arrays.stream(parts[1].split("\\|")).map(String::trim).toList();
+                for (String value : values) {
+                    if (!(tag.getType() instanceof org.eclipse.uml2.uml.Enumeration enumeration)
+                            || enumeration.getOwnedLiteral(value) == null) {
+                        throw new IllegalArgumentException("Unknown literal " + value + " for " + name
+                                + "::" + tag.getName());
+                    }
+                }
+                var annotation = stereotype.getEAnnotation(TAG_DEFAULTS);
+                if (annotation == null) {
+                    annotation = stereotype.createEAnnotation(TAG_DEFAULTS);
+                }
+                annotation.getDetails().put(tag.getName(), String.join("|", values));
             }
         }
         profile.define();

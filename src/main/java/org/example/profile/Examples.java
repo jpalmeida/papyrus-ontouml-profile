@@ -44,7 +44,9 @@ final class Examples {
     private void university() {
         Class agent = ontoClass("Agent", "category", FC);
         Class person = ontoClass("Person", "kind", FC);
-        Class university = ontoClass("University", "kind", FC);
+        // University, Enrollment and AcademicDegree leave restrictedTo empty: an ultimate sortal's
+        // nature then comes from its stereotype (FUNCTIONAL_COMPLEX, RELATOR, TYPE).
+        Class university = ontoClass("University", "kind");
         person.createGeneralization(agent);
         university.createGeneralization(agent);
         ontoClass("Child", "phase", FC).createGeneralization(person);
@@ -52,11 +54,11 @@ final class Examples {
         Class student = ontoClass("Student", "role", FC);
         student.createGeneralization(person);
 
-        Class enrollment = ontoClass("Enrollment", "relator", "RELATOR");
+        Class enrollment = ontoClass("Enrollment", "relator");
         mediation(enrollment, "EnrollmentStudent", student, "student");
         mediation(enrollment, "EnrollmentUniversity", university, "university");
 
-        var degree = ontoClass("AcademicDegree", "type", "TYPE");
+        var degree = ontoClass("AcademicDegree", "type");
         tag(degree, "order", 2);
     }
 
@@ -92,8 +94,8 @@ final class Examples {
         Class animal = ontoClass("Animal", "kind", FC);
         ontoClass("Dog", "kind", FC).createGeneralization(animal);
 
-        // exclusiveTypeNatureImpliesHighOrderOrOrderless
-        ontoClass("FlatType", "category", "TYPE");
+        // exclusiveTypeNatureImpliesHighOrderOrOrderless, through the default nature TYPE of «type»
+        ontoClass("FlatType", "type");
 
         // mixedTypeNatureImpliesOrderless and mixedTypeNatureImpliesIsPowertypeFalse
         tag(ontoClass("MixedBag", "mixin", FC, "TYPE"), "isPowertype", true);
@@ -102,7 +104,8 @@ final class Examples {
         tag(ontoClass("OrderlessType", "type", "TYPE"), "order", ORDERLESS);
 
         // antiRigidNonSortalCannotSpecializeAbstractOrEvent
-        Class meeting = ontoClass("Meeting", "event", "EVENT");
+        // Meeting is restricted to EVENT only through the default nature of «event».
+        Class meeting = ontoClass("Meeting", "event");
         ontoClass("ScheduledThing", "roleMixin", "EVENT").createGeneralization(meeting);
 
         // antiRigidSortalCannotSpecializeAbstractOrEvent
@@ -113,8 +116,8 @@ final class Examples {
         hybrid.createGeneralization(person);
         hybrid.createGeneralization(organization);
 
-        // restrictedToNotEmpty
-        ontoClass("Unspecified", "kind");
+        // restrictedToNotEmpty: a non-sortal has no default nature
+        ontoClass("Unspecified", "mixin");
     }
 
     private Class ontoClass(String name, String stereotype, String... natures) {

@@ -279,36 +279,69 @@
     <generalization xmi:id="_OntoUML.FirstOrderUltimateSortal.generalization0" general="_OntoUML.UltimateSortal"/>
   </packagedElement>
   <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.kind" name="kind">
+    <eAnnotations xmi:id="_OntoUML.kind.eAnnotations0" source="org.example.profile/tag-defaults">
+      <details xmi:id="_OntoUML.kind.eAnnotations0.details0" key="restrictedTo" value="FUNCTIONAL_COMPLEX"/>
+    </eAnnotations>
     <generalization xmi:id="_OntoUML.kind.generalization0" general="_OntoUML.FirstOrderUltimateSortal"/>
   </packagedElement>
   <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.collective" name="collective">
+    <eAnnotations xmi:id="_OntoUML.collective.eAnnotations0" source="org.example.profile/tag-defaults">
+      <details xmi:id="_OntoUML.collective.eAnnotations0.details0" key="restrictedTo" value="COLLECTIVE"/>
+    </eAnnotations>
     <generalization xmi:id="_OntoUML.collective.generalization0" general="_OntoUML.FirstOrderUltimateSortal"/>
   </packagedElement>
   <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.quantity" name="quantity">
+    <eAnnotations xmi:id="_OntoUML.quantity.eAnnotations0" source="org.example.profile/tag-defaults">
+      <details xmi:id="_OntoUML.quantity.eAnnotations0.details0" key="restrictedTo" value="QUANTITY"/>
+    </eAnnotations>
     <generalization xmi:id="_OntoUML.quantity.generalization0" general="_OntoUML.FirstOrderUltimateSortal"/>
   </packagedElement>
   <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.relator" name="relator">
+    <eAnnotations xmi:id="_OntoUML.relator.eAnnotations0" source="org.example.profile/tag-defaults">
+      <details xmi:id="_OntoUML.relator.eAnnotations0.details0" key="restrictedTo" value="RELATOR"/>
+    </eAnnotations>
     <generalization xmi:id="_OntoUML.relator.generalization0" general="_OntoUML.FirstOrderUltimateSortal"/>
   </packagedElement>
   <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.intrinsicMode" name="intrinsicMode">
+    <eAnnotations xmi:id="_OntoUML.intrinsicMode.eAnnotations0" source="org.example.profile/tag-defaults">
+      <details xmi:id="_OntoUML.intrinsicMode.eAnnotations0.details0" key="restrictedTo" value="INTRINSIC_MODE"/>
+    </eAnnotations>
     <generalization xmi:id="_OntoUML.intrinsicMode.generalization0" general="_OntoUML.FirstOrderUltimateSortal"/>
   </packagedElement>
   <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.extrinsicMode" name="extrinsicMode">
+    <eAnnotations xmi:id="_OntoUML.extrinsicMode.eAnnotations0" source="org.example.profile/tag-defaults">
+      <details xmi:id="_OntoUML.extrinsicMode.eAnnotations0.details0" key="restrictedTo" value="EXTRINSIC_MODE"/>
+    </eAnnotations>
     <generalization xmi:id="_OntoUML.extrinsicMode.generalization0" general="_OntoUML.FirstOrderUltimateSortal"/>
   </packagedElement>
   <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.quality" name="quality">
+    <eAnnotations xmi:id="_OntoUML.quality.eAnnotations0" source="org.example.profile/tag-defaults">
+      <details xmi:id="_OntoUML.quality.eAnnotations0.details0" key="restrictedTo" value="QUALITY"/>
+    </eAnnotations>
     <generalization xmi:id="_OntoUML.quality.generalization0" general="_OntoUML.FirstOrderUltimateSortal"/>
   </packagedElement>
   <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.event" name="event">
+    <eAnnotations xmi:id="_OntoUML.event.eAnnotations0" source="org.example.profile/tag-defaults">
+      <details xmi:id="_OntoUML.event.eAnnotations0.details0" key="restrictedTo" value="EVENT"/>
+    </eAnnotations>
     <generalization xmi:id="_OntoUML.event.generalization0" general="_OntoUML.FirstOrderUltimateSortal"/>
   </packagedElement>
   <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.situation" name="situation">
+    <eAnnotations xmi:id="_OntoUML.situation.eAnnotations0" source="org.example.profile/tag-defaults">
+      <details xmi:id="_OntoUML.situation.eAnnotations0.details0" key="restrictedTo" value="SITUATION"/>
+    </eAnnotations>
     <generalization xmi:id="_OntoUML.situation.generalization0" general="_OntoUML.FirstOrderUltimateSortal"/>
   </packagedElement>
   <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.abstract" name="abstract">
+    <eAnnotations xmi:id="_OntoUML.abstract.eAnnotations0" source="org.example.profile/tag-defaults">
+      <details xmi:id="_OntoUML.abstract.eAnnotations0.details0" key="restrictedTo" value="ABSTRACT"/>
+    </eAnnotations>
     <generalization xmi:id="_OntoUML.abstract.generalization0" general="_OntoUML.FirstOrderUltimateSortal"/>
   </packagedElement>
   <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.type" name="type">
+    <eAnnotations xmi:id="_OntoUML.type.eAnnotations0" source="org.example.profile/tag-defaults">
+      <details xmi:id="_OntoUML.type.eAnnotations0.details0" key="restrictedTo" value="TYPE"/>
+    </eAnnotations>
     <generalization xmi:id="_OntoUML.type.generalization0" general="_OntoUML.UltimateSortal"/>
   </packagedElement>
   <packagedElement xmi:type="uml:Stereotype" xmi:id="_OntoUML.subkind" name="subkind">

@@ -10,6 +10,7 @@ import java.util.Map;
 import java.util.regex.Pattern;
 
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.EEnum;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.impl.EPackageRegistryImpl;
@@ -20,11 +21,14 @@ import org.eclipse.ocl.OCLInput;
 import org.eclipse.ocl.ecore.Constraint;
 import org.eclipse.ocl.ecore.EcoreEnvironmentFactory;
 import org.eclipse.ocl.ecore.OCL;
+import org.eclipse.uml2.uml.Classifier;
 import org.eclipse.uml2.uml.Generalization;
 import org.eclipse.uml2.uml.NamedElement;
 import org.eclipse.uml2.uml.Package;
 import org.eclipse.uml2.uml.Profile;
+import org.eclipse.uml2.uml.Stereotype;
 import org.eclipse.uml2.uml.UMLPackage;
+import org.eclipse.uml2.uml.util.UMLUtil;
 
 final class Validation {
     static final String PROFILE = "OntoUML";
@@ -41,11 +45,48 @@ final class Validation {
         if (profile == null || profile.getDefinition() == null) {
             throw new IOException("The root package must apply the defined " + PROFILE + " profile");
         }
+        applyTagDefaults(resource);
         String base = PROFILE.toLowerCase();
         var findings = new ArrayList<String>();
         checkOcl(resource, profile, rules.resolve(base + ".ocl"), findings);
         checkEvl(resource, profile, rules.resolve(base + ".evl"), findings);
         return findings;
+    }
+
+    /**
+     * Fills each empty multi-valued tag that has a default, recorded on its stereotype or on the
+     * nearest ancestor stereotype that records one, so every rule sees the same values. This changes
+     * only the loaded model: the validator never saves it.
+     */
+    private static void applyTagDefaults(Resource resource) {
+        for (EObject application : resource.getContents()) {
+            Stereotype stereotype = UMLUtil.getStereotype(application);
+            if (stereotype == null) {
+                continue;
+            }
+            var lineage = new ArrayList<Classifier>(List.of(stereotype));
+            lineage.addAll(stereotype.allParents());
+            for (Classifier candidate : lineage) {
+                var annotation = candidate.getEAnnotation(ProfileBuilder.TAG_DEFAULTS);
+                if (annotation == null) {
+                    continue;
+                }
+                for (var detail : annotation.getDetails()) {
+                    var feature = application.eClass().getEStructuralFeature(detail.getKey());
+                    if (feature == null || !feature.isMany()
+                            || !(feature.getEType() instanceof EEnum literals)) {
+                        continue;
+                    }
+                    @SuppressWarnings("unchecked")
+                    var values = (List<Object>) application.eGet(feature);
+                    if (values.isEmpty()) {
+                        for (String literal : detail.getValue().split("\\|")) {
+                            values.add(literals.getEEnumLiteral(literal).getInstance());
+                        }
+                    }
+                }
+            }
+        }
     }
 
     /** Evaluates every invariant of a Complete OCL document against the stereotype applications. */

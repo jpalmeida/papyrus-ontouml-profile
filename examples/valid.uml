@@ -53,9 +53,7 @@
   <OntoUML:kind xmi:id="_University.Person.kind" base_Class="_University.Person">
     <restrictedTo>FUNCTIONAL_COMPLEX</restrictedTo>
   </OntoUML:kind>
-  <OntoUML:kind xmi:id="_University.University.kind" base_Class="_University.University">
-    <restrictedTo>FUNCTIONAL_COMPLEX</restrictedTo>
-  </OntoUML:kind>
+  <OntoUML:kind xmi:id="_University.University.kind" base_Class="_University.University"/>
   <OntoUML:phase xmi:id="_University.Child.phase" base_Class="_University.Child">
     <restrictedTo>FUNCTIONAL_COMPLEX</restrictedTo>
   </OntoUML:phase>
@@ -65,12 +63,8 @@
   <OntoUML:role xmi:id="_University.Student.role" base_Class="_University.Student">
     <restrictedTo>FUNCTIONAL_COMPLEX</restrictedTo>
   </OntoUML:role>
-  <OntoUML:relator xmi:id="_University.Enrollment.relator" base_Class="_University.Enrollment">
-    <restrictedTo>RELATOR</restrictedTo>
-  </OntoUML:relator>
+  <OntoUML:relator xmi:id="_University.Enrollment.relator" base_Class="_University.Enrollment"/>
   <OntoUML:mediation xmi:id="_University.EnrollmentStudent.mediation" base_Association="_University.EnrollmentStudent"/>
   <OntoUML:mediation xmi:id="_University.EnrollmentUniversity.mediation" base_Association="_University.EnrollmentUniversity"/>
-  <OntoUML:type xmi:id="_University.AcademicDegree.type" base_Class="_University.AcademicDegree" order="2">
-    <restrictedTo>TYPE</restrictedTo>
-  </OntoUML:type>
+  <OntoUML:type xmi:id="_University.AcademicDegree.type" base_Class="_University.AcademicDegree" order="2"/>
 </xmi:XMI>

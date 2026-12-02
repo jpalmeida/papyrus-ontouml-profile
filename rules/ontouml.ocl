@@ -10,6 +10,8 @@ package OntoUML
 context OntoUMLClass
 
 -- Not in the export: restrictedTo is declared [1..*], but nothing else enforces the lower bound.
+-- Before these rules run, the validator fills an empty restrictedTo on an ultimate sortal with its
+-- stereotype's default nature (see profile/ontouml.properties), so only other classes can fail it.
 -- message restrictedToNotEmpty: Every OntoUML class must be restricted to at least one ontological nature (restrictedTo has multiplicity [1..*]).
 inv restrictedToNotEmpty:
     self.restrictedTo->notEmpty()
