@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<!-- @GENERATED@ -->
+<plugin>
+   <!-- Starts and releases the validation session around Papyrus's Validate model / Validate subtree. -->
+   <extension point="org.eclipse.papyrus.infra.services.validation.validationHooks">
+      <validationHook
+            id="org.example.ontouml.validation.papyrus.hook"
+            filter="org.example.ontouml.validation.papyrus.UmlElementFilter"
+            hook="org.example.ontouml.validation.papyrus.OntoUmlValidationHook">
+      </validationHook>
+   </extension>
+
+   <!-- One batch constraint per rule of the inventory, under the OntoUML category. -->
+   <extension point="org.eclipse.emf.validation.constraintProviders">
+      <category id="org.example.ontouml" name="OntoUML" mandatory="false">
+         <![CDATA[The rules of the OntoUML specification (@RULESET@), checked on models that apply the OntoUML profile (@PROFILES@).]]>
+      </category>
+      <category id="org.example.ontouml/execution" name="OntoUML validation failures" mandatory="true">
+         <![CDATA[Reports a validation that could not run, for example because of an incompatible profile or a missing referenced model.]]>
+      </category>
+      <constraintProvider cache="true" mode="Batch">
+         <package namespaceUri="http://www.eclipse.org/uml2/5.0.0/UML"/>
+         <constraints categories="org.example.ontouml">
+@CONSTRAINTS@
+         </constraints>
+         <constraints categories="org.example.ontouml/execution">
+            <constraint
+                  id="@FAILURE@"
+                  name="OntoUML validation could not run"
+                  lang="Java"
+                  class="org.example.ontouml.validation.papyrus.ExecutionFailureConstraint"
+                  mode="Batch"
+                  severity="ERROR"
+                  statusCode="@FAILURE_CODE@">
+               <description><![CDATA[Reports, on the validated element, a validation that could not run. No rule finding is reported in that case.]]></description>
+               <message><![CDATA[{0}]]></message>
+               <target class="Element"/>
+            </constraint>
+         </constraints>
+      </constraintProvider>
+   </extension>
+
+   <!-- The OntoUML constraints apply to UML elements of models that apply a profile named OntoUML. -->
+   <extension point="org.eclipse.emf.validation.constraintBindings">
+      <clientContext id="org.example.ontouml.validation.papyrus.context" default="false">
+         <selector class="org.example.ontouml.validation.papyrus.OntoUmlClientSelector"/>
+      </clientContext>
+      <binding context="org.example.ontouml.validation.papyrus.context" category="org.example.ontouml"/>
+   </extension>
+</plugin>

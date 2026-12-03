@@ -14,10 +14,7 @@ import org.eclipse.emf.ecore.EValidator;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.util.Diagnostician;
 import org.eclipse.emf.ecore.util.EcoreUtil;
-import org.eclipse.uml2.uml.Association;
-import org.eclipse.uml2.uml.Generalization;
-import org.eclipse.uml2.uml.NamedElement;
-import org.eclipse.uml2.uml.util.UMLUtil;
+import org.example.ontouml.validation.core.ElementLabels;
 import org.example.ontouml.validation.core.Finding;
 import org.example.ontouml.validation.core.OntoUmlProfiles;
 import org.example.ontouml.validation.core.RuleSet;
@@ -93,30 +90,6 @@ final class Validation {
 
     /** A readable name for a finding: the element itself, or the element a stereotype decorates. */
     static String label(EObject object) {
-        if (object instanceof Generalization generalization
-                && generalization.getSpecific() != null && generalization.getGeneral() != null) {
-            return generalization.getSpecific().getQualifiedName()
-                    + " -> " + generalization.getGeneral().getQualifiedName();
-        }
-        if (object instanceof NamedElement element) {
-            if (element.getQualifiedName() != null) {
-                return element.getQualifiedName();
-            }
-            // Unnamed, as associations often are: name it by its owner and what it connects.
-            String owner = element.getNamespace() != null && element.getNamespace().getQualifiedName() != null
-                    ? element.getNamespace().getQualifiedName() + "::" : "";
-            String kind = element.eClass().getName();
-            if (element instanceof Association association && !association.getMemberEnds().isEmpty()) {
-                // One name per end, so an association from a class to itself shows both ends.
-                return owner + "(" + kind + " " + String.join(" - ", association.getMemberEnds().stream()
-                        .map(end -> end.getType() == null || end.getType().getName() == null ? "?"
-                                : end.getType().getName()).toList()) + ")";
-            }
-            return owner + "(unnamed " + kind + ")";
-        }
-        if (UMLUtil.getBaseElement(object) != null) {
-            return label(UMLUtil.getBaseElement(object));
-        }
-        return object.eResource() == null ? String.valueOf(object) : object.eResource().getURIFragment(object);
+        return ElementLabels.label(object);
     }
 }

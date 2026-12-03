@@ -1,0 +1,8 @@
+# Runtime bundles that Papyrus Desktop 7.1.0 lacks and the validation feature ships, pinned by
+# version and SHA-256. Format: symbolic-name version license url sha256
+org.eclipse.epsilon.common 2.9.0.202610022019 EPL-2.0 https://download.eclipse.org/epsilon/updates/2.9/plugins/org.eclipse.epsilon.common_2.9.0.202610022019.jar a8f4dcf45df9fe365bc5fef1611cee8c26f806e9d98728aea2448bb88edd6d4b
+org.eclipse.epsilon.eol.engine 2.9.0.202610022019 EPL-2.0 https://download.eclipse.org/epsilon/updates/2.9/plugins/org.eclipse.epsilon.eol.engine_2.9.0.202610022019.jar 54e6361f927a41815cc2c343d35b55fe80050682fcbfcd8297f7e209ace88310
+org.eclipse.epsilon.erl.engine 2.9.0.202610022019 EPL-2.0 https://download.eclipse.org/epsilon/updates/2.9/plugins/org.eclipse.epsilon.erl.engine_2.9.0.202610022019.jar 3c44b15f075bfde59543d631d2d9fd3e81c1b480b132860d125c6c4a3d2930e2
+org.eclipse.epsilon.evl.engine 2.9.0.202610022019 EPL-2.0 https://download.eclipse.org/epsilon/updates/2.9/plugins/org.eclipse.epsilon.evl.engine_2.9.0.202610022019.jar 38b8a8c19dcbd7b296039cc35e519e748e148bdcff365383cad579c70187abe0
+org.eclipse.epsilon.emc.emf 2.9.0.202610022019 EPL-2.0 https://download.eclipse.org/epsilon/updates/2.9/plugins/org.eclipse.epsilon.emc.emf_2.9.0.202610022019.jar 6ad105efccc6b80a6cd8298ee23e03d8391522a4392c9dca5f3eefa1292e4f2a
+org.apache.commons.collections 3.2.2 Apache-2.0 https://repo1.maven.org/maven2/commons-collections/commons-collections/3.2.2/commons-collections-3.2.2.jar eeeae917917144a68a741d4c0dff66aa5c5c5fd85593ff217bced3fc8ca783b8

@@ -223,7 +223,10 @@ class EngineTest {
 
         var all = evaluate(model, rules(), rule -> true).findings();
         assertTrue(ids(all).contains("restrictionCompatibleSpecialization"));
-        var withoutOne = evaluate(model, rules(), rule -> !rule.equals("restrictionCompatibleSpecialization")).findings();
+        var withoutOneRun = evaluate(model, rules(), rule -> !rule.equals("restrictionCompatibleSpecialization"));
+        assertTrue(!withoutOneRun.evaluatedRules().contains("restrictionCompatibleSpecialization"));
+        assertEquals(82, withoutOneRun.evaluatedRules().size());
+        var withoutOne = withoutOneRun.findings();
         var expected = all.stream().filter(finding -> !finding.ruleId().equals("restrictionCompatibleSpecialization"))
                 .toList();
         assertEquals(ids(expected), ids(withoutOne));
@@ -274,6 +277,45 @@ class EngineTest {
         assertTrue(published.stream().allMatch(finding -> finding.target() == orphan),
                 "only the validated model's findings are published");
         assertEquals(List.of(), PublicationScope.select(findings, nested), "a subtree publishes its own findings only");
+    }
+
+    @Test
+    void readsControlledSubModelsAsPartOfTheModel() throws Exception {
+        Profile profile = profile();
+        Model model = model(profile, "Model");
+        Class person = type(model, profile, "Person", "kind");
+        var controlled = model.createNestedPackage("Controlled");
+        Class student = controlled.createOwnedClass("Student", false);
+        student.applyStereotype(profile.getOwnedStereotype("role"));
+        student.createGeneralization(person);
+        Class orphan = controlled.createOwnedClass("Orphan", false);
+        orphan.applyStereotype(profile.getOwnedStereotype("role"));
+        // As Papyrus's "Control" does: the package stays contained, but lives in its own resource.
+        Resource fragment = files.create(directory.resolve("Controlled.uml"));
+        fragment.getContents().add(controlled);
+        for (EObject application : List.copyOf(student.getStereotypeApplications())) {
+            fragment.getContents().add(application);
+        }
+        for (EObject application : List.copyOf(orphan.getStereotypeApplications())) {
+            fragment.getContents().add(application);
+        }
+        // Each save assigns stable ids to its own resource: save again so the references agree.
+        files.save(directory.resolve("Model.uml"), model);
+        files.save(directory.resolve("Controlled.uml"), controlled);
+        files.save(directory.resolve("Model.uml"), model);
+        assertNotEquals(model.eResource(), controlled.eResource());
+
+        // As an editor opens it: the controlled package is a containment proxy until it is navigated.
+        var reopened = UMLResourcesUtil.init(new ResourceSetImpl())
+                .getResource(model.eResource().getURI(), true);
+        Model loaded = (Model) reopened.getContents().get(0);
+        var evaluation = evaluate(loaded);
+        assertEquals(2, evaluation.scope().size(), "the controlled resource is in the scope: " + evaluation.scope());
+        var targets = evaluation.findings().stream().map(finding -> ((Class) finding.target()).getQualifiedName())
+                .distinct().toList();
+        assertEquals(List.of("Model::Controlled::Orphan"), targets,
+                "the controlled orphan role is checked, the student is not reported");
+        assertEquals(evaluation.findings(), PublicationScope.select(evaluation.findings(), loaded));
     }
 
     @Test

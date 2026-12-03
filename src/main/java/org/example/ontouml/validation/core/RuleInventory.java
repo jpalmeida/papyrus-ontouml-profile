@@ -26,6 +26,12 @@ import org.eclipse.uml2.uml.UMLPackage;
  * target metaclass.
  */
 public final class RuleInventory {
+    /**
+     * The code of the diagnostic that reports a validation that could not run. No rule may use it,
+     * so a failure is never mistaken for a rule finding.
+     */
+    public static final String EXECUTION_FAILURE_ID = "ontoumlExecutionFailure";
+
     /** "-- message <invariant>: <text>" lines of a Complete OCL document. */
     static final Pattern OCL_MESSAGE = Pattern.compile("(?m)^\\s*--\\s*message\\s+(\\w+)\\s*:\\s*(.+?)\\s*$");
     private static final Pattern OCL_CONTEXT = Pattern.compile("^\\s*context\\s+(\\w+)");
@@ -113,6 +119,9 @@ public final class RuleInventory {
         for (Rule rule : generated) {
             if (!ids.add(rule.id())) {
                 throw new InventoryException("Duplicated rule ID " + rule.id());
+            }
+            if (rule.id().equals(EXECUTION_FAILURE_ID)) {
+                throw new InventoryException("The rule ID " + EXECUTION_FAILURE_ID + " is reserved");
             }
         }
         return merge(generated, source.read(RuleSource.OVERLAY));

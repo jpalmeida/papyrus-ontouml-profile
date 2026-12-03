@@ -17,7 +17,8 @@ import org.eclipse.uml2.uml.util.UMLUtil;
 /**
  * The model resources the rules read: the root model's resource and the transitive closure of the
  * resources it references that apply the same OntoUML profile definition or hold its stereotype
- * applications. Profile definitions, Ecore definitions, UML metamodels, libraries without OntoUML
+ * applications, including resources that hold part of a model by cross-resource containment (the
+ * sub-models of Papyrus's "Control"). Profile definitions, Ecore definitions, UML metamodels, libraries without OntoUML
  * applications, and unrelated resources merely loaded in the same resource set stay outside.
  */
 public final class EvaluationScope {
@@ -39,6 +40,13 @@ public final class EvaluationScope {
             for (var contents = EcoreUtil.getAllProperContents(resource, false); contents.hasNext();) {
                 EObject object = (EObject) contents.next();
                 requireSameProfile(object, profile);
+                for (EObject child : object.eContents()) {
+                    // A controlled sub-model: part of the model, stored in a resource of its own.
+                    Resource target = child.eResource();
+                    if (target != null && target != resource && models.add(target)) {
+                        pending.add(target);
+                    }
+                }
                 for (EObject reference : object.eCrossReferences()) {
                     Resource target = reference.eResource();
                     if (target == null || models.contains(target)) {

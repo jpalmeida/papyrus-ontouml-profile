@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feature
+      id="org.example.ontouml.validation"
+      label="OntoUML validation for Papyrus"
+      version="1.0.0.qualifier"
+      provider-name="OntoUML profile for Papyrus">
+
+   <description>
+Runs the OntoUML rules (rule set @RULESET@, for the OntoUML profile @PROFILES@) when you choose
+Validation > Validate model or Validate subtree in Papyrus. Findings appear as ordinary validation
+markers in the Problems and Model Validation views, under the OntoUML constraint category.
+Requires Papyrus Desktop 7.1.0. Includes the Eclipse Epsilon 2.9.0 EVL engine and Apache Commons
+Collections 3.2.2; a separately installed Epsilon is not supported.
+   </description>
+
+   <copyright>
+Copyright (c) the OntoUML profile for Papyrus contributors. MIT License.
+   </copyright>
+
+   <license url="https://opensource.org/license/mit">
+The feature's own bundles are under the MIT License (LICENSE). It redistributes Eclipse Epsilon
+2.9.0 (Eclipse Public License 2.0, https://www.eclipse.org/legal/epl-2.0/) and Apache Commons
+Collections 3.2.2 (Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0) unmodified,
+each with its own notices. See THIRD_PARTY_NOTICES.md in this feature.
+   </license>
+
+   <requires>
+      <import plugin="org.eclipse.papyrus.infra.services.validation" version="7.1.0" match="equivalent"/>
+      <import plugin="org.eclipse.emf.validation" version="1.8.0" match="compatible"/>
+      <import plugin="org.eclipse.uml2.uml" version="5.5.0" match="compatible"/>
+      <import plugin="org.eclipse.ocl.ecore" version="3.22.0" match="compatible"/>
+   </requires>
+
+@PLUGINS@
+</feature>

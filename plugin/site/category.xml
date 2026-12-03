@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site>
+   <feature id="org.example.ontouml.validation" version="0.0.0">
+      <category name="ontouml"/>
+   </feature>
+   <category-def name="ontouml" label="OntoUML for Papyrus">
+      <description>OntoUML validation for Papyrus Desktop 7.1.0.</description>
+   </category-def>
+</site>

@@ -35,6 +35,9 @@ public final class Main {
         } else if (args.length == 2 && args[0].equals("inventory")) {
             Path written = RuleInventoryFile.write(Path.of(args[1]));
             System.out.println("Wrote " + written);
+        } else if (args.length == 4 && args[0].equals("plugin-xml")) {
+            ConstraintDescriptors.write(Path.of(args[1]), Path.of(args[2]), Path.of(args[3]));
+            System.out.println("Wrote " + args[3]);
         } else if (args.length == 2 && args[0].equals("inventory-check")) {
             RuleInventoryFile.check(Path.of(args[1]));
             System.out.println("The rule inventory is up to date");
@@ -44,7 +47,8 @@ public final class Main {
                     + " | generate <profile.properties> <output-directory>"
                     + " | spec-figures <figures.txt> <OntoUML.profile.uml> <output-directory>"
                     + " | validate <model.uml> <rules-directory>"
-                    + " | inventory <rules-directory> | inventory-check <rules-directory>");
+                    + " | inventory <rules-directory> | inventory-check <rules-directory>"
+                    + " | plugin-xml <rules-directory> <plugin.xml.in> <plugin.xml>");
         }
     }
 }

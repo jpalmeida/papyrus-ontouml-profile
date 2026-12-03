@@ -74,7 +74,7 @@ public final class ValidationEngine {
      * order, each rule and target at most once per message.
      */
     public record Evaluation(Profile profile, List<Resource> scope, List<Finding> findings,
-            NatureResolver resolver) {
+            NatureResolver resolver, Set<String> evaluatedRules) {
     }
 
     /** The compatible OntoUML profile that the root package of a resource applies, or a failure. */
@@ -103,18 +103,19 @@ public final class ValidationEngine {
 
         var resolver = new NatureResolver();
         var findings = new LinkedHashMap<List<Object>, Finding>();
+        var evaluated = new LinkedHashSet<String>();
         try {
             progress.phase("Checking the OntoUML rules written in OCL");
-            evaluateOcl(scope, profile, rules, enabled, resolver, findings);
+            evaluateOcl(scope, profile, rules, enabled, resolver, findings, evaluated);
             checkCanceled(progress);
             progress.phase("Checking the OntoUML rules written in EVL");
-            evaluateEvl(scope, profile, rules, enabled, resolver, findings);
+            evaluateEvl(scope, profile, rules, enabled, resolver, findings, evaluated);
             checkCanceled(progress);
         } catch (NatureResolver.ResolutionException exception) {
             throw new ExecutionFailure(ExecutionFailure.Kind.UNRESOLVED_RESOURCE, exception.getMessage(),
                     exception.resource(), exception);
         }
-        return new Evaluation(profile, scope, List.copyOf(findings.values()), resolver);
+        return new Evaluation(profile, scope, List.copyOf(findings.values()), resolver, Set.copyOf(evaluated));
     }
 
     private static void checkCanceled(Progress progress) throws Cancelled {
@@ -124,7 +125,8 @@ public final class ValidationEngine {
     }
 
     private static void evaluateOcl(List<Resource> scope, Profile profile, RuleSet rules, Predicate<String> enabled,
-            NatureResolver resolver, Map<List<Object>, Finding> findings) throws ExecutionFailure {
+            NatureResolver resolver, Map<List<Object>, Finding> findings, Set<String> evaluated)
+            throws ExecutionFailure {
         Map<String, String> messages;
         try {
             messages = RuleInventory.oclMessages(rules.ocl());
@@ -152,6 +154,7 @@ public final class ValidationEngine {
                 if (!enabled.test(id)) {
                     continue;
                 }
+                evaluated.add(id);
                 Rule rule = rules.inventory().rule(id);
                 var context = (EClass) invariant.getConstrainedElements().get(0);
                 var query = ocl.createQuery(invariant);
@@ -178,7 +181,8 @@ public final class ValidationEngine {
     }
 
     private static void evaluateEvl(List<Resource> scope, Profile profile, RuleSet rules, Predicate<String> enabled,
-            NatureResolver resolver, Map<List<Object>, Finding> findings) throws ExecutionFailure {
+            NatureResolver resolver, Map<List<Object>, Finding> findings, Set<String> evaluated)
+            throws ExecutionFailure {
         var module = new EvlModule();
         try {
             if (!module.parse(rules.evl()) || !module.getParseProblems().isEmpty()) {
@@ -204,6 +208,7 @@ public final class ValidationEngine {
         if (module.getConstraints().isEmpty()) {
             return;
         }
+        module.getConstraints().forEach(constraint -> evaluated.add(constraint.getName()));
 
         var model = new ScopeModel(scope, profile.getDefinition());
         model.setExpand(false);
