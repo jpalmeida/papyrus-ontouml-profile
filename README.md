@@ -25,7 +25,7 @@ It is meant for modelers who know OntoUML. No Papyrus experience is needed: the 
 4. Draw classes and associations, and give each an OntoUML stereotype.
 5. Right-click the model in **Model Explorer** and choose **Validation → Validate model**. The OntoUML findings appear in **Problems** and **Model Validation**.
 
-Each step is explained in [Model with OntoUML in Papyrus](#model-with-ontouml-in-papyrus). Without the feature, or in a script, check a saved model from this repository's folder instead:
+Each step is explained in [Model with OntoUML in Papyrus](#model-with-ontouml-in-papyrus). For a guided example with screenshots, from a new project to a validation error and its fix, see the [tutorial](docs/TUTORIAL.md). Without the feature, or in a script, check a saved model from this repository's folder instead:
 
 ```bash
 mvn -q compile exec:java '-Dexec.args=validate "/path/to/workspace/project/model.uml" rules'
@@ -43,7 +43,7 @@ It downloads the Eclipse UML2 and OCL bundles from the Eclipse 2025-06 release a
 
 ## Model with OntoUML in Papyrus
 
-This walkthrough is for modelers who know OntoUML but are new to Papyrus. It takes you from an empty workspace to a validated OntoUML class diagram. Menu and button names follow Papyrus Desktop 7.1.0 and its documentation.
+This walkthrough is for modelers who know OntoUML but are new to Papyrus. [docs/TUTORIAL.md](docs/TUTORIAL.md) follows the same steps with screenshots, building an employment model. It takes you from an empty workspace to a validated OntoUML class diagram. Menu and button names follow Papyrus Desktop 7.1.0 and its documentation.
 
 ### 1. Install Papyrus
 

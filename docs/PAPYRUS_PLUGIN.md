@@ -4,7 +4,8 @@ The OntoUML validation feature adds the OntoUML rules to Papyrus's own
 **Validation → Validate model** and **Validate subtree**. Findings appear as
 ordinary validation markers in **Problems** and **Model Validation**, on
 **Model Explorer** items and on diagram shapes. You no longer need a terminal
-to check a model. The command-line validator is still available for headless
+to check a model. For a step-by-step example with screenshots, see the
+[tutorial](TUTORIAL.md). The command-line validator is still available for headless
 use and CI.
 
 This guide covers release **1.0**, validation, and release **1.1**, which adds
@@ -240,6 +241,7 @@ feature never writes to them.
 | `plugin/bundles/org.example.ontouml.coloring.papyrus` | The 1.1 coloring adapter: the calculator plus a Papyrus service, one per editor, with the edit trigger, load-time reconciliation, the setting and the **OntoUML** menu commands. |
 | `plugin/features/org.example.ontouml.coloring` | The optional coloring feature. It requires the validation feature. |
 | `plugin/tests/org.example.ontouml.validation.papyrus.tests` | The acceptance tests, which run in Papyrus. |
+| `tools/papyrus-tutorial` | Takes the screenshots of [TUTORIAL.md](TUTORIAL.md) in Papyrus with both features installed. |
 
 `plugin/build.sh` builds both features without Tycho. It compiles the bundles
 against the plug-ins of the pinned Papyrus 7.1.0 installation and generates
