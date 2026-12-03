@@ -18,21 +18,14 @@ import org.eclipse.uml2.uml.Stereotype;
 import org.eclipse.uml2.uml.Type;
 import org.eclipse.uml2.uml.UMLFactory;
 import org.eclipse.uml2.uml.resource.UMLResource;
+import org.example.ontouml.validation.core.OntoUmlProfiles;
 
 final class ProfileBuilder {
-    /**
-     * Source of the annotation that records a stereotype's defaults for multi-valued tags, which
-     * Ecore cannot hold as default values. Each detail maps a tag name to its default values,
-     * separated by "|". The validator reads them; Papyrus ignores them.
-     */
-    static final String TAG_DEFAULTS = "org.example.profile/tag-defaults";
+    /** Where the validator reads a stereotype's defaults for multi-valued tags. */
+    static final String TAG_DEFAULTS = OntoUmlProfiles.TAG_DEFAULTS;
 
-    /**
-     * Source of the annotation that lets an empty multi-valued tag take its values from an ancestor
-     * class: each detail maps a tag name to a stereotype, and the tag is copied from the single
-     * ancestor decorated with that stereotype (or a sub-stereotype of it), if there is exactly one.
-     */
-    static final String TAG_INHERITANCE = "org.example.profile/tag-inheritance";
+    /** Where the validator reads which ancestor an empty multi-valued tag is inherited from. */
+    static final String TAG_INHERITANCE = OntoUmlProfiles.TAG_INHERITANCE;
 
     /** name:Type, then an optional [lower..upper] or [n], then an optional =default. */
     private static final Pattern TAG = Pattern.compile(

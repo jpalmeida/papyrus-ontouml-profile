@@ -32,12 +32,19 @@ public final class Main {
                 System.exit(1);
             }
             System.out.println("Validation passed");
+        } else if (args.length == 2 && args[0].equals("inventory")) {
+            Path written = RuleInventoryFile.write(Path.of(args[1]));
+            System.out.println("Wrote " + written);
+        } else if (args.length == 2 && args[0].equals("inventory-check")) {
+            RuleInventoryFile.check(Path.of(args[1]));
+            System.out.println("The rule inventory is up to date");
         } else {
             throw new IllegalArgumentException(
                     "Usage: build-profile <profile.properties> <output.profile.uml>"
                     + " | generate <profile.properties> <output-directory>"
                     + " | spec-figures <figures.txt> <OntoUML.profile.uml> <output-directory>"
-                    + " | validate <model.uml> <rules-directory>");
+                    + " | validate <model.uml> <rules-directory>"
+                    + " | inventory <rules-directory> | inventory-check <rules-directory>");
         }
     }
 }

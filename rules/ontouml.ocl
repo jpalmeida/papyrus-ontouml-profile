@@ -5,49 +5,54 @@
 --
 -- The tag order is an UnlimitedNatural, which Ecore stores as an integer with * as -1.
 -- A "-- message <invariant>: <text>" line gives the text reported for that invariant.
+--
+-- The rules never read the stored restrictedTo. They call effectiveRestrictedTo(), an operation
+-- that the validation engine adds to every OntoUML class stereotype application and answers with
+-- the shared resolver: the stored natures; when there are none, the default recorded on the
+-- stereotype (see profile/ontouml.properties); failing that, the natures of the single ultimate
+-- sortal above the class. EVL's natures() reads the same resolver. Nothing is written into the model.
 
 package OntoUML
 
 context OntoUMLClass
 
 -- Not in the export, which declares restrictedTo [1..*]. Here the tag is [0..*], because an empty
--- restrictedTo can be filled in, and this rule takes over the lower bound.
--- Before these rules run, the validator fills an empty restrictedTo on an ultimate sortal with its
--- stereotype's default nature (see profile/ontouml.properties), so only other classes can fail it.
+-- restrictedTo takes a default or inherited value, and this rule takes over the lower bound for
+-- the effective value. Every ultimate sortal has a default nature, so only other classes can fail it.
 -- message restrictedToNotEmpty: Every OntoUML class must be restricted to at least one ontological nature. Only ultimate sortals, and the sortals under exactly one of them, can leave restrictedTo empty.
 inv restrictedToNotEmpty:
-    self.restrictedTo->notEmpty()
+    self.effectiveRestrictedTo()->notEmpty()
 
 -- message nonTypeClassesHaveOrderOneAndPowertypeFalse: Every class that does not include types among their instances (i.e., restrictedTo does not include the value OntologicalNature::TYPE), must have order set to 1 and isPowertype set to false.
 inv nonTypeClassesHaveOrderOneAndPowertypeFalse:
-    not self.restrictedTo->includes(OntologicalNature::TYPE)
+    not self.effectiveRestrictedTo()->includes(OntologicalNature::TYPE)
     implies (self.order = 1 and self.isPowertype = false)
 
 -- An empty restrictedTo would satisfy the forAll vacuously; restrictedToNotEmpty reports it.
 -- message exclusiveTypeNatureImpliesHighOrderOrOrderless: An OntoUML class restricted solely to types must have an order greater than one (to represent an ordered type) or unbound (to represent an orderless type).
 inv exclusiveTypeNatureImpliesHighOrderOrOrderless:
-    (self.restrictedTo->notEmpty()
-        and self.restrictedTo->forAll(n | n = OntologicalNature::TYPE))
+    (self.effectiveRestrictedTo()->notEmpty()
+        and self.effectiveRestrictedTo()->forAll(n | n = OntologicalNature::TYPE))
     implies (self.order > 1 or self.order = -1)
 
 -- message mixedTypeNatureImpliesOrderless: An OntoUML class restricted solely to some combination of type and some other nature must have an unbound order value (to represent an orderless type).
 inv mixedTypeNatureImpliesOrderless:
-    (self.restrictedTo->size() > 1 and self.restrictedTo->includes(OntologicalNature::TYPE))
+    (self.effectiveRestrictedTo()->size() > 1 and self.effectiveRestrictedTo()->includes(OntologicalNature::TYPE))
     implies self.order = -1
 
 -- message mixedTypeNatureImpliesIsPowertypeFalse: An OntoUML class restricted solely to some combination of type and some other nature cannot be a Cardelli powertype.
 inv mixedTypeNatureImpliesIsPowertypeFalse:
-    (self.restrictedTo->size() > 1 and self.restrictedTo->includes(OntologicalNature::TYPE))
+    (self.effectiveRestrictedTo()->size() > 1 and self.effectiveRestrictedTo()->includes(OntologicalNature::TYPE))
     implies self.isPowertype = false
 
 -- message firstOrderRestrictions: An OntoUML class representing a first-order class must not include types among its restrictions.
 inv firstOrderRestrictions:
-    self.order = 1 implies not self.restrictedTo->includes(OntologicalNature::TYPE)
+    self.order = 1 implies not self.effectiveRestrictedTo()->includes(OntologicalNature::TYPE)
 
 -- An empty restrictedTo would satisfy the forAll vacuously; restrictedToNotEmpty reports it.
 -- message secondOrderOrGreaterRestrictions: An OntoUML class representing an ordered class of second-order or higher must be restricted to types.
 inv secondOrderOrGreaterRestrictions:
-    self.order > 1 implies self.restrictedTo->forAll(n | n = OntologicalNature::TYPE)
+    self.order > 1 implies self.effectiveRestrictedTo()->forAll(n | n = OntologicalNature::TYPE)
 
 -- message powertypeOrderConstraint: An OntoUML class representing a Cardelli powertype must have an order greater than first-order or be an orderless class.
 inv powertypeOrderConstraint:
@@ -60,60 +65,60 @@ context FirstOrderUltimateSortal
 inv isFirstOrder:
     self.order = 1
 
--- Each ultimate sortal is restricted to exactly its own nature. An empty restrictedTo has already
--- been filled with that nature, so these catch only a nature set explicitly to something else.
+-- Each ultimate sortal is restricted to exactly its own nature. An empty restrictedTo takes that
+-- nature as its default, so these catch only a nature set explicitly to something else.
 -- The specification gives no such rule for «abstract».
 
 context kind
 -- message kindRestrictedToFunctionalComplex: A class decorated as «kind» must have its ontological nature restricted to functional complex.
 inv kindRestrictedToFunctionalComplex:
-    self.restrictedTo->asSet() = Set{OntologicalNature::FUNCTIONAL_COMPLEX}
+    self.effectiveRestrictedTo()->asSet() = Set{OntologicalNature::FUNCTIONAL_COMPLEX}
 
 context collective
 -- message collectiveRestrictedTo: A class decorated as «collective» must have its ontological nature restricted to OntologicalNature::COLLECTIVE.
 inv collectiveRestrictedTo:
-    self.restrictedTo->asSet() = Set{OntologicalNature::COLLECTIVE}
+    self.effectiveRestrictedTo()->asSet() = Set{OntologicalNature::COLLECTIVE}
 
 context quantity
 -- message quantityRestrictedTo: A class decorated as «quantity» must have its ontological nature restricted to OntologicalNature::QUANTITY.
 inv quantityRestrictedTo:
-    self.restrictedTo->asSet() = Set{OntologicalNature::QUANTITY}
+    self.effectiveRestrictedTo()->asSet() = Set{OntologicalNature::QUANTITY}
 
 context relator
 -- message relatorRestrictedToRelator: A class decorated as «relator» must have its ontological nature restricted to OntologicalNature::RELATOR.
 inv relatorRestrictedToRelator:
-    self.restrictedTo->asSet() = Set{OntologicalNature::RELATOR}
+    self.effectiveRestrictedTo()->asSet() = Set{OntologicalNature::RELATOR}
 
 context intrinsicMode
 -- message intrinsicModeRestrictedTo: The ontological nature of an «intrinsicMode» class must be OntologicalNature::INTRINSIC_MODE.
 inv intrinsicModeRestrictedTo:
-    self.restrictedTo->asSet() = Set{OntologicalNature::INTRINSIC_MODE}
+    self.effectiveRestrictedTo()->asSet() = Set{OntologicalNature::INTRINSIC_MODE}
 
 context extrinsicMode
 -- message extrinsicModeRestrictedTo: The ontological nature of an «extrinsicMode» class must be OntologicalNature::EXTRINSIC_MODE.
 inv extrinsicModeRestrictedTo:
-    self.restrictedTo->asSet() = Set{OntologicalNature::EXTRINSIC_MODE}
+    self.effectiveRestrictedTo()->asSet() = Set{OntologicalNature::EXTRINSIC_MODE}
 
 context quality
 -- message qualityRestrictedToQuality: The ontological nature of a «quality» class must be OntologicalNature::QUALITY.
 inv qualityRestrictedToQuality:
-    self.restrictedTo->asSet() = Set{OntologicalNature::QUALITY}
+    self.effectiveRestrictedTo()->asSet() = Set{OntologicalNature::QUALITY}
 
 context event
 -- message eventRestrictedToEvent: A class decorated as «event» must have its ontological nature restricted to event.
 inv eventRestrictedToEvent:
-    self.restrictedTo->asSet() = Set{OntologicalNature::EVENT}
+    self.effectiveRestrictedTo()->asSet() = Set{OntologicalNature::EVENT}
 
 context situation
 -- message situationRestrictedToSituation: A class decorated as «situation» must have its ontological nature restricted to situation.
 inv situationRestrictedToSituation:
-    self.restrictedTo->asSet() = Set{OntologicalNature::SITUATION}
+    self.effectiveRestrictedTo()->asSet() = Set{OntologicalNature::SITUATION}
 
 context type
 
 -- message typeOrderedAndRestrictedToType: A class decorated as «type» must have its ontological nature restricted to types and a specific order (i.e., orderless sortals are not admitted).
 inv typeOrderedAndRestrictedToType:
     self.order <> -1
-    and self.restrictedTo->forAll(n | n = OntologicalNature::TYPE)
+    and self.effectiveRestrictedTo()->forAll(n | n = OntologicalNature::TYPE)
 
 endpackage

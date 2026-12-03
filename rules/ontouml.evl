@@ -7,8 +7,10 @@
 // instances are stereotype applications reaching their element by base_Class, base_Association
 // or base_Property.
 //
-// Before these rules run, the validator fills each empty restrictedTo (defaults, then
-// inheritance), so "natures" below are those of the class after that step.
+// The rules never read the stored restrictedTo: natures() asks the validation engine's shared
+// resolver, which supplies the stored natures, or the stereotype's default, or the natures of the
+// single ultimate sortal above the class. The OCL rules read the same resolver. Nothing is written
+// into the model.
 
 // =============================================================================================
 // Classes
@@ -572,9 +574,10 @@ operation Any isAntiRigid() : Boolean {
     return self.hasStereotype(OntoUML!AntiRigidSortal) or self.hasStereotype(OntoUML!AntiRigidNonSortal);
 }
 
-// Names of the ontological natures a classifier is restricted to.
+// Names of the effective ontological natures of a classifier, over all its OntoUML class
+// stereotype applications, from the resolver that the engine supplies as ontoumlNatures.
 operation Any natures() : Collection {
-    return self.ontoUMLApplications().collect(a | a.restrictedTo).flatten().collect(n | n.name).asSet();
+    return ontoumlNatures.of(self);
 }
 
 operation Any includesAbstractOrEvent() : Boolean {

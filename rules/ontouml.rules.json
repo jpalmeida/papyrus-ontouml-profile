@@ -1,0 +1,840 @@
+{
+  "comment": "Generated from ontouml.ocl, ontouml.evl and ontouml.rules.overlay.json. Do not edit; regenerate with: mvn -q compile exec:java \"-Dexec.args=inventory rules\"",
+  "ruleSet": {
+    "name": "OntoUML",
+    "version": "1.0.0",
+    "profiles": ["https://example.org/uml/profiles/ontouml/1"]
+  },
+  "rules": [
+    {
+      "id": "restrictedToNotEmpty",
+      "engine": "OCL",
+      "source": "ontouml.ocl",
+      "context": "OntoUMLClass",
+      "target": "Class",
+      "severity": "error",
+      "message": "Every OntoUML class must be restricted to at least one ontological nature. Only ultimate sortals, and the sortals under exactly one of them, can leave restrictedTo empty.",
+      "description": "Every OntoUML class must be restricted to at least one ontological nature. Only ultimate sortals, and the sortals under exactly one of them, can leave restrictedTo empty."
+    },
+    {
+      "id": "nonTypeClassesHaveOrderOneAndPowertypeFalse",
+      "engine": "OCL",
+      "source": "ontouml.ocl",
+      "context": "OntoUMLClass",
+      "target": "Class",
+      "severity": "error",
+      "message": "Every class that does not include types among their instances (i.e., restrictedTo does not include the value OntologicalNature::TYPE), must have order set to 1 and isPowertype set to false.",
+      "description": "Every class that does not include types among their instances (i.e., restrictedTo does not include the value OntologicalNature::TYPE), must have order set to 1 and isPowertype set to false."
+    },
+    {
+      "id": "exclusiveTypeNatureImpliesHighOrderOrOrderless",
+      "engine": "OCL",
+      "source": "ontouml.ocl",
+      "context": "OntoUMLClass",
+      "target": "Class",
+      "severity": "error",
+      "message": "An OntoUML class restricted solely to types must have an order greater than one (to represent an ordered type) or unbound (to represent an orderless type).",
+      "description": "An OntoUML class restricted solely to types must have an order greater than one (to represent an ordered type) or unbound (to represent an orderless type)."
+    },
+    {
+      "id": "mixedTypeNatureImpliesOrderless",
+      "engine": "OCL",
+      "source": "ontouml.ocl",
+      "context": "OntoUMLClass",
+      "target": "Class",
+      "severity": "error",
+      "message": "An OntoUML class restricted solely to some combination of type and some other nature must have an unbound order value (to represent an orderless type).",
+      "description": "An OntoUML class restricted solely to some combination of type and some other nature must have an unbound order value (to represent an orderless type)."
+    },
+    {
+      "id": "mixedTypeNatureImpliesIsPowertypeFalse",
+      "engine": "OCL",
+      "source": "ontouml.ocl",
+      "context": "OntoUMLClass",
+      "target": "Class",
+      "severity": "error",
+      "message": "An OntoUML class restricted solely to some combination of type and some other nature cannot be a Cardelli powertype.",
+      "description": "An OntoUML class restricted solely to some combination of type and some other nature cannot be a Cardelli powertype."
+    },
+    {
+      "id": "firstOrderRestrictions",
+      "engine": "OCL",
+      "source": "ontouml.ocl",
+      "context": "OntoUMLClass",
+      "target": "Class",
+      "severity": "error",
+      "message": "An OntoUML class representing a first-order class must not include types among its restrictions.",
+      "description": "An OntoUML class representing a first-order class must not include types among its restrictions."
+    },
+    {
+      "id": "secondOrderOrGreaterRestrictions",
+      "engine": "OCL",
+      "source": "ontouml.ocl",
+      "context": "OntoUMLClass",
+      "target": "Class",
+      "severity": "error",
+      "message": "An OntoUML class representing an ordered class of second-order or higher must be restricted to types.",
+      "description": "An OntoUML class representing an ordered class of second-order or higher must be restricted to types."
+    },
+    {
+      "id": "powertypeOrderConstraint",
+      "engine": "OCL",
+      "source": "ontouml.ocl",
+      "context": "OntoUMLClass",
+      "target": "Class",
+      "severity": "error",
+      "message": "An OntoUML class representing a Cardelli powertype must have an order greater than first-order or be an orderless class.",
+      "description": "An OntoUML class representing a Cardelli powertype must have an order greater than first-order or be an orderless class."
+    },
+    {
+      "id": "isFirstOrder",
+      "engine": "OCL",
+      "source": "ontouml.ocl",
+      "context": "FirstOrderUltimateSortal",
+      "target": "Class",
+      "severity": "error",
+      "message": "A class decorated with a first-order ultimate sortal stereotype, such as «kind», must have order 1.",
+      "description": "A class decorated with a first-order ultimate sortal stereotype, such as «kind», must have order 1."
+    },
+    {
+      "id": "kindRestrictedToFunctionalComplex",
+      "engine": "OCL",
+      "source": "ontouml.ocl",
+      "context": "kind",
+      "target": "Class",
+      "severity": "error",
+      "message": "A class decorated as «kind» must have its ontological nature restricted to functional complex.",
+      "description": "A class decorated as «kind» must have its ontological nature restricted to functional complex."
+    },
+    {
+      "id": "collectiveRestrictedTo",
+      "engine": "OCL",
+      "source": "ontouml.ocl",
+      "context": "collective",
+      "target": "Class",
+      "severity": "error",
+      "message": "A class decorated as «collective» must have its ontological nature restricted to OntologicalNature::COLLECTIVE.",
+      "description": "A class decorated as «collective» must have its ontological nature restricted to OntologicalNature::COLLECTIVE."
+    },
+    {
+      "id": "quantityRestrictedTo",
+      "engine": "OCL",
+      "source": "ontouml.ocl",
+      "context": "quantity",
+      "target": "Class",
+      "severity": "error",
+      "message": "A class decorated as «quantity» must have its ontological nature restricted to OntologicalNature::QUANTITY.",
+      "description": "A class decorated as «quantity» must have its ontological nature restricted to OntologicalNature::QUANTITY."
+    },
+    {
+      "id": "relatorRestrictedToRelator",
+      "engine": "OCL",
+      "source": "ontouml.ocl",
+      "context": "relator",
+      "target": "Class",
+      "severity": "error",
+      "message": "A class decorated as «relator» must have its ontological nature restricted to OntologicalNature::RELATOR.",
+      "description": "A class decorated as «relator» must have its ontological nature restricted to OntologicalNature::RELATOR."
+    },
+    {
+      "id": "intrinsicModeRestrictedTo",
+      "engine": "OCL",
+      "source": "ontouml.ocl",
+      "context": "intrinsicMode",
+      "target": "Class",
+      "severity": "error",
+      "message": "The ontological nature of an «intrinsicMode» class must be OntologicalNature::INTRINSIC_MODE.",
+      "description": "The ontological nature of an «intrinsicMode» class must be OntologicalNature::INTRINSIC_MODE."
+    },
+    {
+      "id": "extrinsicModeRestrictedTo",
+      "engine": "OCL",
+      "source": "ontouml.ocl",
+      "context": "extrinsicMode",
+      "target": "Class",
+      "severity": "error",
+      "message": "The ontological nature of an «extrinsicMode» class must be OntologicalNature::EXTRINSIC_MODE.",
+      "description": "The ontological nature of an «extrinsicMode» class must be OntologicalNature::EXTRINSIC_MODE."
+    },
+    {
+      "id": "qualityRestrictedToQuality",
+      "engine": "OCL",
+      "source": "ontouml.ocl",
+      "context": "quality",
+      "target": "Class",
+      "severity": "error",
+      "message": "The ontological nature of a «quality» class must be OntologicalNature::QUALITY.",
+      "description": "The ontological nature of a «quality» class must be OntologicalNature::QUALITY."
+    },
+    {
+      "id": "eventRestrictedToEvent",
+      "engine": "OCL",
+      "source": "ontouml.ocl",
+      "context": "event",
+      "target": "Class",
+      "severity": "error",
+      "message": "A class decorated as «event» must have its ontological nature restricted to event.",
+      "description": "A class decorated as «event» must have its ontological nature restricted to event."
+    },
+    {
+      "id": "situationRestrictedToSituation",
+      "engine": "OCL",
+      "source": "ontouml.ocl",
+      "context": "situation",
+      "target": "Class",
+      "severity": "error",
+      "message": "A class decorated as «situation» must have its ontological nature restricted to situation.",
+      "description": "A class decorated as «situation» must have its ontological nature restricted to situation."
+    },
+    {
+      "id": "typeOrderedAndRestrictedToType",
+      "engine": "OCL",
+      "source": "ontouml.ocl",
+      "context": "type",
+      "target": "Class",
+      "severity": "error",
+      "message": "A class decorated as «type» must have its ontological nature restricted to types and a specific order (i.e., orderless sortals are not admitted).",
+      "description": "A class decorated as «type» must have its ontological nature restricted to types and a specific order (i.e., orderless sortals are not admitted)."
+    },
+    {
+      "id": "classesMustHaveExactlyOneStereotype",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "Class",
+      "target": "Class",
+      "severity": "error",
+      "message": "Every class in an OntoUML model must have exactly one stereotype defined in the OntoUML profile.",
+      "description": "Every class in an OntoUML model must have exactly one stereotype defined in the OntoUML profile."
+    },
+    {
+      "id": "orderCompatibleSpecialization",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "Generalization",
+      "target": "Generalization",
+      "severity": "error",
+      "message": "An OntoUML class can only specialize another of the same order or of an unbound order.",
+      "description": "An OntoUML class can only specialize another of the same order or of an unbound order."
+    },
+    {
+      "id": "restrictionCompatibleSpecialization",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "Generalization",
+      "target": "Generalization",
+      "severity": "error",
+      "message": "No OntoUML class can be restricted to a set of ontological natures not included in the set of natures restricted by one of its parents.",
+      "description": "No OntoUML class can be restricted to a set of ontological natures not included in the set of natures restricted by one of its parents."
+    },
+    {
+      "id": "allowedSupertypes",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "Generalization",
+      "target": "Generalization",
+      "severity": "error",
+      "message": "A «…» class can specialize classes decorated with any of: …; not «…».",
+      "description": "A «…» class can specialize classes decorated with any of: …; not «…»."
+    },
+    {
+      "id": "allowedSubtypes",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "Generalization",
+      "target": "Generalization",
+      "severity": "error",
+      "message": "A «…» class can be specialized by classes decorated with any of: …; not «…».",
+      "description": "A «…» class can be specialized by classes decorated with any of: …; not «…»."
+    },
+    {
+      "id": "sortalMustSpecializeUltimateSortal",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "Sortal",
+      "target": "Class",
+      "severity": "error",
+      "message": "Every class decorated with a subordinate sortal stereotype must specialize a unique class decorated with an ultimate sortal stereotype.",
+      "description": "Every class decorated with a subordinate sortal stereotype must specialize a unique class decorated with an ultimate sortal stereotype."
+    },
+    {
+      "id": "restrictedToSingleNature",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "Sortal",
+      "target": "Class",
+      "severity": "error",
+      "message": "Every class decorated with a sortal stereotype must be restricted to a single ontological nature; this one is restricted to ….",
+      "description": "Every class decorated with a sortal stereotype must be restricted to a single ontological nature; this one is restricted to …."
+    },
+    {
+      "id": "rigidSortalCantSpecializeAntiRigid",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "RigidSortal",
+      "target": "Class",
+      "severity": "error",
+      "message": "A class decorated with a RigidSortal stereotype cannot specialize a class decorated with an AntiRigidSortal or AntiRigidNonSortal stereotype.",
+      "description": "A class decorated with a RigidSortal stereotype cannot specialize a class decorated with an AntiRigidSortal or AntiRigidNonSortal stereotype."
+    },
+    {
+      "id": "ultimateSortalUniqueNatureRestriction",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "UltimateSortal",
+      "target": "Class",
+      "severity": "error",
+      "message": "A class decorated with an UltimateSortal stereotype must be restricted to a unique ontological nature; this one is restricted to ….",
+      "description": "A class decorated with an UltimateSortal stereotype must be restricted to a unique ontological nature; this one is restricted to …."
+    },
+    {
+      "id": "ultimateSortalCantSpecializeAnotherSortal",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "UltimateSortal",
+      "target": "Class",
+      "severity": "error",
+      "message": "A class decorated with an UltimateSortal stereotype cannot specialize another class decorated with a Sortal stereotype.",
+      "description": "A class decorated with an UltimateSortal stereotype cannot specialize another class decorated with a Sortal stereotype."
+    },
+    {
+      "id": "antiRigidSortalCannotSpecializeAbstractOrEvent",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "AntiRigidSortal",
+      "target": "Class",
+      "severity": "error",
+      "message": "An anti-rigid sortal class cannot specialize a class whose extension can include events or abstract individuals.",
+      "description": "An anti-rigid sortal class cannot specialize a class whose extension can include events or abstract individuals."
+    },
+    {
+      "id": "antiRigidNonSortalCannotSpecializeAbstractOrEvent",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "AntiRigidNonSortal",
+      "target": "Class",
+      "severity": "error",
+      "message": "An anti-rigid non-sortal class cannot specialize a class whose extension can include events or abstract individuals.",
+      "description": "An anti-rigid non-sortal class cannot specialize a class whose extension can include events or abstract individuals."
+    },
+    {
+      "id": "nonSortalMustBeAbstract",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "NonSortal",
+      "target": "Class",
+      "severity": "error",
+      "message": "Classes decorated with non-sortal stereotypes must be abstract.",
+      "description": "Classes decorated with non-sortal stereotypes must be abstract."
+    },
+    {
+      "id": "nonSortalCantSpecializeSortal",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "NonSortal",
+      "target": "Class",
+      "severity": "error",
+      "message": "Classes decorated with non-sortal stereotypes cannot specialize classes decorated with sortal stereotypes.",
+      "description": "Classes decorated with non-sortal stereotypes cannot specialize classes decorated with sortal stereotypes."
+    },
+    {
+      "id": "nonSortalMustHaveSortalSpecialization",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "NonSortal",
+      "target": "Class",
+      "severity": "error",
+      "message": "Given a class N decorated with a non-sortal stereotype, there must be a class S decorated with a sortal stereotype that specializes N, or specializes a non-sortal supertype common to both N and S.",
+      "description": "Given a class N decorated with a non-sortal stereotype, there must be a class S decorated with a sortal stereotype that specializes N, or specializes a non-sortal supertype common to both N and S."
+    },
+    {
+      "id": "categoryCantSpecializeAntiRigid",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "category",
+      "target": "Class",
+      "severity": "error",
+      "message": "A class decorated with «category» cannot specialize a class decorated with an AntiRigidSortal or AntiRigidNonSortal stereotype.",
+      "description": "A class decorated with «category» cannot specialize a class decorated with an AntiRigidSortal or AntiRigidNonSortal stereotype."
+    },
+    {
+      "id": "mixinCantSpecializeAntiRigid",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "mixin",
+      "target": "Class",
+      "severity": "error",
+      "message": "A «mixin» class cannot specialize a class decorated with an AntiRigidSortal or AntiRigidNonSortal stereotype.",
+      "description": "A «mixin» class cannot specialize a class decorated with an AntiRigidSortal or AntiRigidNonSortal stereotype."
+    },
+    {
+      "id": "mixinHasToIncludeEndurantNatures",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "mixin",
+      "target": "Class",
+      "severity": "error",
+      "message": "A «mixin» class must include ontological natures of endurant types (e.g., FUNCTIONAL_COMPLEX or RELATOR).",
+      "description": "A «mixin» class must include ontological natures of endurant types (e.g., FUNCTIONAL_COMPLEX or RELATOR)."
+    },
+    {
+      "id": "phaseMustBeDefinedInPartition",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "phase",
+      "target": "Class",
+      "severity": "error",
+      "message": "A «phase» class must be defined in a partition, i.e., a disjoint and complete generalization set containing at least two specializing classes decorated as «phase» and no specializing class decorated with another OntoUML class stereotype.",
+      "description": "A «phase» class must be defined in a partition, i.e., a disjoint and complete generalization set containing at least two specializing classes decorated as «phase» and no specializing class decorated with another OntoUML class stereotype."
+    },
+    {
+      "id": "historicalRoleMustParticipateInEvent",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "historicalRole",
+      "target": "Class",
+      "severity": "error",
+      "message": "A class decorated as «historicalRole» must be connected, through a «participation» association, to a class whose extension may include events, with a minimum cardinality of one at the event end.",
+      "description": "A class decorated as «historicalRole» must be connected, through a «participation» association, to a class whose extension may include events, with a minimum cardinality of one at the event end."
+    },
+    {
+      "id": "generalizationSetPowertypeRestrictedToType",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "GeneralizationSet",
+      "target": "GeneralizationSet",
+      "severity": "error",
+      "message": "The powertype of a generalization set must be an OntoUML class that has restrictedTo set to {TYPE}.",
+      "description": "The powertype of a generalization set must be an OntoUML class that has restrictedTo set to {TYPE}."
+    },
+    {
+      "id": "generalizationSetPowertypeHasIsPowertypeFalse",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "GeneralizationSet",
+      "target": "GeneralizationSet",
+      "severity": "error",
+      "message": "The powertype of a generalization set must be an OntoUML class that has isPowertype set to FALSE.",
+      "description": "The powertype of a generalization set must be an OntoUML class that has isPowertype set to FALSE."
+    },
+    {
+      "id": "generalizationSetPowertypeConnectedByInstantiation",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "GeneralizationSet",
+      "target": "GeneralizationSet",
+      "severity": "error",
+      "message": "The powertype of a generalization set must be connected to the general classifier of the set through an association stereotyped as «instantiation», with the general classifier at the base type end and the powertype at the higher-order type end.",
+      "description": "The powertype of a generalization set must be connected to the general classifier of the set through an association stereotyped as «instantiation», with the general classifier at the base type end and the powertype at the higher-order type end."
+    },
+    {
+      "id": "completeGeneralizationSetRequiresMandatoryInstantiation",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "GeneralizationSet",
+      "target": "GeneralizationSet",
+      "severity": "error",
+      "message": "A generalization set marked as {complete} whose powertype is connected by an association stereotyped as «instantiation» to the general classifier of the set must have the multiplicity on the higher-order type end of that association with a lower bound of at least 1.",
+      "description": "A generalization set marked as {complete} whose powertype is connected by an association stereotyped as «instantiation» to the general classifier of the set must have the multiplicity on the higher-order type end of that association with a lower bound of at least 1."
+    },
+    {
+      "id": "overlappingGeneralizationSetForbidsSingleInstantiation",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "GeneralizationSet",
+      "target": "GeneralizationSet",
+      "severity": "error",
+      "message": "A generalization set marked as {overlapping} whose powertype is connected by an association stereotyped as «instantiation» to the general classifier of the set must not have the multiplicity on the higher-order type end of that association with an upper bound of 1.",
+      "description": "A generalization set marked as {overlapping} whose powertype is connected by an association stereotyped as «instantiation» to the general classifier of the set must not have the multiplicity on the higher-order type end of that association with an upper bound of 1."
+    },
+    {
+      "id": "binaryAssociationHasTwoEnds",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "OntoUMLBinaryAssociation",
+      "target": "Association",
+      "severity": "error",
+      "message": "An association decorated with «…» must connect exactly two classes; it has … typed end(s).",
+      "description": "An association decorated with «…» must connect exactly two classes; it has … typed end(s)."
+    },
+    {
+      "id": "parthoodHasOneWhole",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "Parthood",
+      "target": "Association",
+      "severity": "error",
+      "message": "An association decorated with «…» must show which class is the whole: exactly one end must have shared or composite aggregation.",
+      "description": "An association decorated with «…» must show which class is the whole: exactly one end must have shared or composite aggregation."
+    },
+    {
+      "id": "materialAllowedEnds",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "material",
+      "target": "Association",
+      "severity": "error",
+      "message": "The type of every end of a «material» association must be a class that can only be instantiated by endurants, i.e., each end's restrictedTo is a non-empty subset of the endurant natures.",
+      "description": "The type of every end of a «material» association must be a class that can only be instantiated by endurants, i.e., each end's restrictedTo is a non-empty subset of the endurant natures."
+    },
+    {
+      "id": "comparativeAllowedEnds",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "comparative",
+      "target": "Association",
+      "severity": "error",
+      "message": "The type of each end of a «comparative» must be a class whose instances are concrete individuals, i.e., each end's restrictedTo is a non-empty subset of the concrete individual natures.",
+      "description": "The type of each end of a «comparative» must be a class whose instances are concrete individuals, i.e., each end's restrictedTo is a non-empty subset of the concrete individual natures."
+    },
+    {
+      "id": "characterizationAllowedEnds",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "characterization",
+      "target": "Association",
+      "severity": "error",
+      "message": "A «characterization» must connect a characterising end, a class restricted to a non-empty subset of {INTRINSIC_MODE, EXTRINSIC_MODE, QUALITY}, to a bearer end, a class restricted to a non-empty subset of the concrete individual natures.",
+      "description": "A «characterization» must connect a characterising end, a class restricted to a non-empty subset of {INTRINSIC_MODE, EXTRINSIC_MODE, QUALITY}, to a bearer end, a class restricted to a non-empty subset of the concrete individual natures."
+    },
+    {
+      "id": "mediationAllowedEnds",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "mediation",
+      "target": "Association",
+      "severity": "error",
+      "message": "A «mediation» must connect a relator end, a class restricted exactly to {RELATOR}, to a mediated end, a class restricted to a non-empty subset of the endurant natures.",
+      "description": "A «mediation» must connect a relator end, a class restricted exactly to {RELATOR}, to a mediated end, a class restricted to a non-empty subset of the endurant natures."
+    },
+    {
+      "id": "externalDependenceAllowedEnds",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "externalDependence",
+      "target": "Association",
+      "severity": "error",
+      "message": "An «externalDependence» must connect a dependent end, a class restricted exactly to {EXTRINSIC_MODE}, to a dependee end, a class restricted to a non-empty subset of the concrete individual natures.",
+      "description": "An «externalDependence» must connect a dependent end, a class restricted exactly to {EXTRINSIC_MODE}, to a dependee end, a class restricted to a non-empty subset of the concrete individual natures."
+    },
+    {
+      "id": "componenthoodAllowedEnds",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "componenthood",
+      "target": "Association",
+      "severity": "error",
+      "message": "Both ends of a «componenthood», the component and the whole, must be classes restricted exactly to {FUNCTIONAL_COMPLEX}.",
+      "description": "Both ends of a «componenthood», the component and the whole, must be classes restricted exactly to {FUNCTIONAL_COMPLEX}."
+    },
+    {
+      "id": "membershipAllowedEnds",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "membership",
+      "target": "Association",
+      "severity": "error",
+      "message": "A «membership» must connect a member end, a class restricted to a non-empty subset of the substantial natures, to a collection end (the whole), a class restricted exactly to {COLLECTIVE}.",
+      "description": "A «membership» must connect a member end, a class restricted to a non-empty subset of the substantial natures, to a collection end (the whole), a class restricted exactly to {COLLECTIVE}."
+    },
+    {
+      "id": "subCollectionAllowedEnds",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "subCollection",
+      "target": "Association",
+      "severity": "error",
+      "message": "Both ends of a «subCollection», the subcollection and the whole, must be classes restricted exactly to {COLLECTIVE}.",
+      "description": "Both ends of a «subCollection», the subcollection and the whole, must be classes restricted exactly to {COLLECTIVE}."
+    },
+    {
+      "id": "subQuantityAllowedEnds",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "subQuantity",
+      "target": "Association",
+      "severity": "error",
+      "message": "Both ends of a «subQuantity», the subquantity and the whole, must be classes restricted exactly to {QUANTITY}.",
+      "description": "Both ends of a «subQuantity», the subquantity and the whole, must be classes restricted exactly to {QUANTITY}."
+    },
+    {
+      "id": "constitutionAllowedEnds",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "constitution",
+      "target": "Association",
+      "severity": "error",
+      "message": "Both ends of a «constitution», the constituent and the constituted, must be classes restricted to a non-empty subset of the concrete individual natures.",
+      "description": "Both ends of a «constitution», the constituent and the constituted, must be classes restricted to a non-empty subset of the concrete individual natures."
+    },
+    {
+      "id": "constitutionEndsOfSameCategory",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "constitution",
+      "target": "Association",
+      "severity": "error",
+      "message": "The types of the ends of a «constitution» association must admit ontological natures within the same broad category of concrete individuals: substantials are constituted by substantials, aspects by aspects, and events by events.",
+      "description": "The types of the ends of a «constitution» association must admit ontological natures within the same broad category of concrete individuals: substantials are constituted by substantials, aspects by aspects, and events by events."
+    },
+    {
+      "id": "constitutionEndsOfDifferentKinds",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "constitution",
+      "target": "Association",
+      "severity": "error",
+      "message": "The types of the ends of a «constitution» association cannot inherit their identity principle from the same ultimate sortal, since constituent and constituted must be of different kinds.",
+      "description": "The types of the ends of a «constitution» association cannot inherit their identity principle from the same ultimate sortal, since constituent and constituted must be of different kinds."
+    },
+    {
+      "id": "historicalDependenceAllowedEnds",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "historicalDependence",
+      "target": "Association",
+      "severity": "error",
+      "message": "Both ends of a «historicalDependence», the dependent and the dependee, must be classes restricted to a non-empty subset of the endurant natures, or exactly to {EVENT}.",
+      "description": "Both ends of a «historicalDependence», the dependent and the dependee, must be classes restricted to a non-empty subset of the endurant natures, or exactly to {EVENT}."
+    },
+    {
+      "id": "historicalDependenceEventDependentRequiresEventDependee",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "historicalDependence",
+      "target": "Association",
+      "severity": "error",
+      "message": "An association stereotyped as «historicalDependence» whose dependent end is connected to an OntoUML class that has restrictedTo set to {EVENT} must have its dependee end connected to an OntoUML class that has restrictedTo set to {EVENT}.",
+      "description": "An association stereotyped as «historicalDependence» whose dependent end is connected to an OntoUML class that has restrictedTo set to {EVENT} must have its dependee end connected to an OntoUML class that has restrictedTo set to {EVENT}."
+    },
+    {
+      "id": "participationAllowedEnds",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "participation",
+      "target": "Association",
+      "severity": "error",
+      "message": "A «participation» must connect an event end, a class restricted exactly to {EVENT}, to a participant end, a class that can only be instantiated by endurants.",
+      "description": "A «participation» must connect an event end, a class restricted exactly to {EVENT}, to a participant end, a class that can only be instantiated by endurants."
+    },
+    {
+      "id": "creationAllowedEnds",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "creation",
+      "target": "Association",
+      "severity": "error",
+      "message": "A «creation» must connect an event end, a class restricted exactly to {EVENT}, to a created end, a class restricted to a non-empty subset of the endurant natures.",
+      "description": "A «creation» must connect an event end, a class restricted exactly to {EVENT}, to a created end, a class restricted to a non-empty subset of the endurant natures."
+    },
+    {
+      "id": "terminationAllowedEnds",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "termination",
+      "target": "Association",
+      "severity": "error",
+      "message": "A «termination» must connect an event end, a class restricted exactly to {EVENT}, to a terminated end, a class restricted to a non-empty subset of the endurant natures.",
+      "description": "A «termination» must connect an event end, a class restricted exactly to {EVENT}, to a terminated end, a class restricted to a non-empty subset of the endurant natures."
+    },
+    {
+      "id": "changeAllowedEnds",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "change",
+      "target": "Association",
+      "severity": "error",
+      "message": "A «change» must connect an event end, a class restricted exactly to {EVENT}, to a changed end, a class restricted to a non-empty subset of the endurant natures.",
+      "description": "A «change» must connect an event end, a class restricted exactly to {EVENT}, to a changed end, a class restricted to a non-empty subset of the endurant natures."
+    },
+    {
+      "id": "manifestationAllowedEnds",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "manifestation",
+      "target": "Association",
+      "severity": "error",
+      "message": "A «manifestation» must connect a manifested end, a class restricted to a non-empty subset of {INTRINSIC_MODE, EXTRINSIC_MODE}, to an event end, a class restricted exactly to {EVENT}.",
+      "description": "A «manifestation» must connect a manifested end, a class restricted to a non-empty subset of {INTRINSIC_MODE, EXTRINSIC_MODE}, to an event end, a class restricted exactly to {EVENT}."
+    },
+    {
+      "id": "structuralAllowedEnds",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "structural",
+      "target": "Association",
+      "severity": "error",
+      "message": "Both ends of a «structural», the part and the whole, must be classes restricted exactly to {EVENT}.",
+      "description": "Both ends of a «structural», the part and the whole, must be classes restricted exactly to {EVENT}."
+    },
+    {
+      "id": "temporalAllowedEnds",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "temporal",
+      "target": "Association",
+      "severity": "error",
+      "message": "Both ends of a «temporal», the segment and the whole, must be classes restricted exactly to {EVENT}.",
+      "description": "Both ends of a «temporal», the segment and the whole, must be classes restricted exactly to {EVENT}."
+    },
+    {
+      "id": "participationalAllowedEnds",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "participational",
+      "target": "Association",
+      "severity": "error",
+      "message": "Both ends of a «participational», the portion and the whole, must be classes restricted exactly to {EVENT}.",
+      "description": "Both ends of a «participational», the portion and the whole, must be classes restricted exactly to {EVENT}."
+    },
+    {
+      "id": "triggeringAllowedEnds",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "triggering",
+      "target": "Association",
+      "severity": "error",
+      "message": "A «triggering» must connect a situation end, a class restricted exactly to {SITUATION}, to an event end, a class restricted exactly to {EVENT}.",
+      "description": "A «triggering» must connect a situation end, a class restricted exactly to {SITUATION}, to an event end, a class restricted exactly to {EVENT}."
+    },
+    {
+      "id": "bringingAboutAllowedEnds",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "bringingAbout",
+      "target": "Association",
+      "severity": "error",
+      "message": "A «bringingAbout» must connect an event end, a class restricted exactly to {EVENT}, to a situation end, a class restricted exactly to {SITUATION}.",
+      "description": "A «bringingAbout» must connect an event end, a class restricted exactly to {EVENT}, to a situation end, a class restricted exactly to {SITUATION}."
+    },
+    {
+      "id": "presenceAllowedEnds",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "presence",
+      "target": "Association",
+      "severity": "error",
+      "message": "A «presence» must connect a situation end, a class restricted exactly to {SITUATION}, to an entity end, which can be any class.",
+      "description": "A «presence» must connect a situation end, a class restricted exactly to {SITUATION}, to an entity end, which can be any class."
+    },
+    {
+      "id": "instantiationAllowedEnds",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "instantiation",
+      "target": "Association",
+      "severity": "error",
+      "message": "The type of the base type end of an «instantiation» must be an OntoUML class.",
+      "description": "The type of the base type end of an «instantiation» must be an OntoUML class."
+    },
+    {
+      "id": "instantiationHigherOrderEndRestrictedToType",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "instantiation",
+      "target": "Association",
+      "severity": "error",
+      "message": "An association stereotyped as «instantiation» must have the higher-order type end connected to an OntoUML class that has restrictedTo set to {TYPE}.",
+      "description": "An association stereotyped as «instantiation» must have the higher-order type end connected to an OntoUML class that has restrictedTo set to {TYPE}."
+    },
+    {
+      "id": "instantiationOrderConstraint",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "instantiation",
+      "target": "Association",
+      "severity": "error",
+      "message": "An association stereotyped as «instantiation» must have the higher-order type end connected to an OntoUML class that has order greater than the order of the OntoUML class connected to the base type end by exactly one, or set to *.",
+      "description": "An association stereotyped as «instantiation» must have the higher-order type end connected to an OntoUML class that has order greater than the order of the OntoUML class connected to the base type end by exactly one, or set to *."
+    },
+    {
+      "id": "instantiationBaseTypeEndMultiplicity",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "instantiation",
+      "target": "Association",
+      "severity": "error",
+      "message": "An association stereotyped as «instantiation» must have the base type end multiplicity set to 0..*.",
+      "description": "An association stereotyped as «instantiation» must have the base type end multiplicity set to 0..*."
+    },
+    {
+      "id": "instantiationPowertypeEndMultiplicity",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "instantiation",
+      "target": "Association",
+      "severity": "error",
+      "message": "An association stereotyped as «instantiation» with the higher-order type end connected to an OntoUML class that has isPowertype set to TRUE must have that end's multiplicity set to 1..*.",
+      "description": "An association stereotyped as «instantiation» with the higher-order type end connected to an OntoUML class that has isPowertype set to TRUE must have that end's multiplicity set to 1..*."
+    },
+    {
+      "id": "beginOwnedByConcreteIndividualClass",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "begin",
+      "target": "Property",
+      "severity": "error",
+      "message": "A property decorated as «begin» must be owned by a class that can only be instantiated by concrete individuals, i.e., a class whose restrictedTo is a non-empty set excluding TYPE and ABSTRACT.",
+      "description": "A property decorated as «begin» must be owned by a class that can only be instantiated by concrete individuals, i.e., a class whose restrictedTo is a non-empty set excluding TYPE and ABSTRACT."
+    },
+    {
+      "id": "beginIsReadOnly",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "begin",
+      "target": "Property",
+      "severity": "error",
+      "message": "A property decorated as «begin» must be read-only.",
+      "description": "A property decorated as «begin» must be read-only."
+    },
+    {
+      "id": "beginValuedInADatatype",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "begin",
+      "target": "Property",
+      "severity": "error",
+      "message": "A property decorated as «begin» must be typed by a datatype representing a temporal value space.",
+      "description": "A property decorated as «begin» must be typed by a datatype representing a temporal value space."
+    },
+    {
+      "id": "endOwnedByConcreteIndividualClass",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "end",
+      "target": "Property",
+      "severity": "error",
+      "message": "A property decorated as «end» must be owned by a class that can only be instantiated by concrete individuals, i.e., a class whose restrictedTo is a non-empty set excluding TYPE and ABSTRACT.",
+      "description": "A property decorated as «end» must be owned by a class that can only be instantiated by concrete individuals, i.e., a class whose restrictedTo is a non-empty set excluding TYPE and ABSTRACT."
+    },
+    {
+      "id": "endValuedInADatatype",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "end",
+      "target": "Property",
+      "severity": "error",
+      "message": "A property decorated as «end» must be typed by a datatype representing a temporal value space.",
+      "description": "A property decorated as «end» must be typed by a datatype representing a temporal value space."
+    },
+    {
+      "id": "addOnlyMultiplicity",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "addOnly",
+      "target": "Property",
+      "severity": "error",
+      "message": "A property decorated as «addOnly» must be multivalued or single-valued and optional [0..1].",
+      "description": "A property decorated as «addOnly» must be multivalued or single-valued and optional [0..1]."
+    },
+    {
+      "id": "addOnlyNotReadOnly",
+      "engine": "EVL",
+      "source": "ontouml.evl",
+      "context": "addOnly",
+      "target": "Property",
+      "severity": "error",
+      "message": "A property decorated as «addOnly» must not be read-only.",
+      "description": "A property decorated as «addOnly» must not be read-only."
+    }
+  ]
+}
