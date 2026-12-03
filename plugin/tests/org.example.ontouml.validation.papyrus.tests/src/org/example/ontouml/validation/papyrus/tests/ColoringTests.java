@@ -92,14 +92,37 @@ final class ColoringTests implements Suite {
     // Fixtures and observations
     // ------------------------------------------------------------------------------------------
 
-    /** A distributed example with its diagram, copied into a folder of its own. */
+    /** A distributed example with its diagram, copied into a folder of its own, uncolored. */
     private Harness.Editor example(String folder, String name) throws Exception {
         for (String extension : List.of(".uml", ".di", ".notation")) {
             h.copy("examples/spec/" + name + extension, folder + "/" + name + extension);
         }
+        uncolored(folder + "/" + name + ".notation");
         var editor = h.open(folder + "/" + name);
         showDiagram(editor, folder + "/" + name);
         return editor;
+    }
+
+    /**
+     * Removes what coloring wrote into a copied example's diagram: the distributed examples are drawn
+     * with coloring enabled, and the tests start from diagrams that never had it.
+     */
+    private static void uncolored(String file) throws Exception {
+        Resource notation = new org.eclipse.emf.ecore.resource.impl.ResourceSetImpl().getResource(Harness.uri(file), true);
+        notation.getContents().removeIf(root -> root instanceof org.eclipse.emf.ecore.EAnnotation annotation
+                && ColoringService.SETTING.equals(annotation.getSource()));
+        for (var contents = notation.getAllContents(); contents.hasNext();) {
+            if (contents.next() instanceof Shape shape) {
+                shape.eUnset(org.eclipse.gmf.runtime.notation.NotationPackage.Literals.FILL_STYLE__FILL_COLOR);
+                shape.eUnset(org.eclipse.gmf.runtime.notation.NotationPackage.Literals.FILL_STYLE__GRADIENT);
+                shape.eUnset(org.eclipse.gmf.runtime.notation.NotationPackage.Literals.FILL_STYLE__TRANSPARENCY);
+                var forced = shape.getEAnnotation(org.eclipse.papyrus.infra.gmfdiag.css.notation.CSSAnnotations.CSS_FORCE_VALUE);
+                if (forced != null) {
+                    shape.getEAnnotations().remove(forced);
+                }
+            }
+        }
+        notation.save(Map.of());
     }
 
     private void showDiagram(Harness.Editor editor, String base) throws Exception {
@@ -557,6 +580,8 @@ final class ColoringTests implements Suite {
                 h.copy("examples/spec/" + name + extension, "c23/" + name + extension);
             }
         }
+        uncolored("c23/phase.notation");
+        uncolored("c23/role.notation");
         for (String extension : List.of(".uml", ".di", ".notation")) {
             h.copy("examples/spec/kind" + extension, "c23u/kind" + extension);
         }
@@ -706,6 +731,29 @@ final class ColoringTests implements Suite {
         h.spin();
         check(!editor.part.isDirty(), "Reconciled once: reopening again writes nothing");
         notes.add(report.message());
+    }
+
+    @AcceptanceTests.Test("AT-26b")
+    void at26bDistributedExamplesAreColoredAndUpToDate() throws Exception {
+        // docs/examples shows these diagrams: they must be what the coloring feature itself computes.
+        var names = new ArrayList<String>();
+        try (var files = java.nio.file.Files.list(h.repo.resolve("examples/spec"))) {
+            files.map(path -> path.getFileName().toString()).filter(name -> name.endsWith(".di"))
+                    .map(name -> name.substring(0, name.length() - 3)).sorted().forEach(names::add);
+        }
+        check(names.size() >= 44, "All example figures: " + names);
+        for (String name : names) {
+            for (String extension : List.of(".uml", ".di", ".notation")) {
+                h.copy("examples/spec/" + name + extension, "c26b/" + name + extension);
+            }
+            var editor = h.open("c26b/" + name);
+            h.spin();
+            check(coloring(editor).isEnabled(), name + " is drawn with coloring enabled");
+            check(!editor.part.isDirty(), name + " opens clean: its fills are up to date");
+            consistent(editor, "c26b/" + name);
+            editor.close();
+        }
+        notes.add(names.size() + " examples checked");
     }
 
     @AcceptanceTests.Test("AT-26")

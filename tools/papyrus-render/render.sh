@@ -25,7 +25,12 @@ fi
 # 2. Compile the renderer against Papyrus's plug-ins and install it as a bundle of the copy.
 classpath=$(find "$eclipse/plugins" -name '*.jar' ! -name 'org.example.ontouml.render*' | tr '\n' ':')
 rm -rf "$work/bin" && mkdir -p "$work/bin"
-javac --release 21 -nowarn -cp "$classpath" -d "$work/bin" "$tool"/src/org/example/ontouml/render/*.java
+# Classes are filled by the OntoUML coloring scheme (1.1), with the coloring feature's own calculator and painter.
+core="$repo/src/main/java/org/example/ontouml/validation/core"
+javac --release 21 -nowarn -cp "$classpath" -d "$work/bin" "$tool"/src/org/example/ontouml/render/*.java \
+    "$repo"/src/main/java/org/example/ontouml/coloring/ClassColors.java \
+    "$core"/NatureResolver.java "$core"/OntoUmlProfiles.java "$core"/ExecutionFailure.java \
+    "$repo"/plugin/bundles/org.example.ontouml.coloring.papyrus/src/org/example/ontouml/coloring/papyrus/Painter.java
 jar --create --file "$eclipse/plugins/org.example.ontouml.render_1.0.0.jar" --manifest "$tool/META-INF/MANIFEST.MF" \
     -C "$tool" plugin.xml -C "$work/bin" .
 bundles="$eclipse/configuration/org.eclipse.equinox.simpleconfigurator/bundles.info"

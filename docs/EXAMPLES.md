@@ -6,6 +6,8 @@ The models are in [examples/spec](../examples/spec). Each figure has a `.uml` mo
 
 Where a figure omits something the rules require, such as the natures a non-sortal is restricted to, the model adds it as the figure's examples imply. The diagrams show a class's tag values only where the specification's figure does. Papyrus places association labels its own way, so their positions differ from the specification's figures.
 
+Classes are filled by the OntoUML class color scheme of the optional coloring feature: each class gets the color of its effective nature, in the main tone for an ultimate sortal and the light tone otherwise, and gray when its natures do not give one color. See [Color classes by nature](PAPYRUS_PLUGIN.md#color-classes-by-nature). Coloring is enabled in each example's `.notation` file, so with the coloring feature installed the colors stay up to date as you edit an example. Without the feature, the diagrams keep these fills.
+
 To redraw the diagrams, see [Regenerate the diagrams](#regenerate-the-diagrams).
 
 ## Endurants (chapter 10)
@@ -284,7 +286,7 @@ Fails validation, as intended. The figure uses «mode», which the profile does 
 
 ## Regenerate the diagrams
 
-[tools/papyrus-render](../tools/papyrus-render) holds a small Eclipse application that runs inside Papyrus. For each figure it opens the model, creates a class diagram with Papyrus's own diagram code, places the classes where [figures.txt](../examples/spec/figures.txt) says, and exports the diagram with Papyrus's image export. On macOS, with Papyrus in /Applications, run:
+[tools/papyrus-render](../tools/papyrus-render) holds a small Eclipse application that runs inside Papyrus. For each figure it opens the model, creates a class diagram with Papyrus's own diagram code, places the classes where [figures.txt](../examples/spec/figures.txt) says, fills them with the coloring feature's own calculator, and exports the diagram with Papyrus's image export. On macOS, with Papyrus in /Applications, run:
 
 ```sh
 tools/papyrus-render/render.sh

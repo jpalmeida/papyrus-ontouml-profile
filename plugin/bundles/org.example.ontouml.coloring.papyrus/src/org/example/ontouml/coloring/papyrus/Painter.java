@@ -16,9 +16,10 @@ import org.example.ontouml.coloring.ClassColors.Rgb;
  * Writes a solid scheme fill on a class shape: the fill color, no gradient and no transparency.
  * Papyrus CSS applies only to values left at their defaults, so where the scheme's value is the
  * default (white, no gradient, opaque) the value is also marked as forced, as Papyrus does when a
- * modeler sets it by hand. Nothing else of the shape is touched.
+ * modeler sets it by hand. Nothing else of the shape is touched. Also used by
+ * tools/papyrus-render to color the specification's example figures.
  */
-final class Painter {
+public final class Painter {
     static final EStructuralFeature FILL = NotationPackage.Literals.FILL_STYLE__FILL_COLOR;
     static final EStructuralFeature GRADIENT = NotationPackage.Literals.FILL_STYLE__GRADIENT;
     static final EStructuralFeature TRANSPARENCY = NotationPackage.Literals.FILL_STYLE__TRANSPARENCY;
@@ -41,7 +42,7 @@ final class Painter {
         return true;
     }
 
-    static void paint(Shape shape, Rgb color) {
+    public static void paint(Shape shape, Rgb color) {
         for (Object[] entry : wanted(color)) {
             EStructuralFeature feature = (EStructuralFeature) entry[0];
             Object value = entry[1];

@@ -56,7 +56,13 @@ import org.eclipse.papyrus.uml.diagram.clazz.providers.UMLViewProvider;
 import org.eclipse.swt.widgets.Display;
 import org.eclipse.ui.PlatformUI;
 import org.eclipse.ui.application.WorkbenchAdvisor;
+import org.eclipse.emf.ecore.EAnnotation;
+import org.eclipse.emf.ecore.EcoreFactory;
+import org.eclipse.gmf.runtime.notation.Shape;
 import org.eclipse.uml2.uml.Association;
+import org.example.ontouml.coloring.ClassColors;
+import org.example.ontouml.coloring.papyrus.Painter;
+import org.example.ontouml.validation.core.NatureResolver;
 import org.eclipse.uml2.uml.Classifier;
 import org.eclipse.uml2.uml.DataType;
 import org.eclipse.uml2.uml.Dependency;
@@ -247,6 +253,13 @@ public class RenderApp implements IApplication {
         style.setOwner(model);
         style.setDiagramKindId("org.eclipse.papyrus.uml.diagram.class");
         notationResource.getContents().add(diagram);
+        // OntoUML class coloring (1.1) is enabled for the example, as its Enable command stores it
+        // (ColoringService.SETTING), so the figure shows the scheme and stays in step when edited.
+        EAnnotation coloring = EcoreFactory.eINSTANCE.createEAnnotation();
+        coloring.setSource("org.example.ontouml/coloring");
+        coloring.getDetails().put("scheme", "OntoUML class colors 1.1");
+        notationResource.getContents().add(coloring);
+        NatureResolver resolver = new NatureResolver();
 
         UMLViewProvider provider = new UMLViewProvider();
         Map<EObject, View> views = new LinkedHashMap<>();
@@ -288,6 +301,13 @@ public class RenderApp implements IApplication {
             bounds.setHeight(44 + (attributes.isEmpty() ? 0 : 8 + 18 * attributes.size())
                     + (tagRows == 0 ? 0 : 8 + 18 * tagRows));
             node.setLayoutConstraint(bounds);
+            if (classifier instanceof org.eclipse.uml2.uml.Class type) {
+                try {
+                    ClassColors.fill(type, resolver).ifPresent(color -> Painter.paint((Shape) node, color));
+                } catch (NatureResolver.ResolutionException e) {
+                    throw new IllegalStateException("Cannot color " + type.getQualifiedName(), e);
+                }
+            }
             views.put(classifier, node);
             boxes.put(classifier, bounds);
         }
