@@ -1,8 +1,11 @@
 # Specification: OntoUML validation and coloring plug-in for Papyrus
 
-Status: proposed; this document specifies future work. It does not describe an
-implemented plug-in. Baseline: Papyrus Desktop 7.1.0 and the profile and rules
-distributed in this repository. Date: 2026-12-02.
+Status: **1.0 (validation) implemented**. AT-01–AT-15 pass in Papyrus Desktop
+7.1.0 (`plugin/test.sh`), and the spike results are recorded in appendix A.
+**1.1 (coloring) is not implemented**: sections 6 and AT-16–AT-26 still specify
+future work. User documentation: [PAPYRUS_PLUGIN.md](PAPYRUS_PLUGIN.md).
+Baseline: Papyrus Desktop 7.1.0 and the profile and rules distributed in this
+repository. Date: 2026-12-02.
 
 Release plan: **1.0 is validation only.** Optional class coloring is specified
 here as **1.1**, in a fragment that can be omitted without affecting validation.
@@ -608,8 +611,10 @@ resources and references to editor objects no later than section 3.3 requires.
 
 ## 8. Packaging and compatibility
 
-The implementation shall provide these logical deliverables; exact bundle IDs
-will be assigned during implementation:
+The implementation shall provide these logical deliverables. The 1.0 bundle
+IDs are `org.example.ontouml.validation.core` (validation core),
+`org.example.ontouml.validation.papyrus` (Papyrus adapter), and the feature
+`org.example.ontouml.validation`. The build is `plugin/build.sh` (section 10):
 
 - A reusable validation-core OSGi bundle containing the shared engine, the
   resolver, the OCL/EVL resources, and the rule inventory, with no Eclipse UI
@@ -774,16 +779,17 @@ in appendix A before continuing step 3. Do not mix snapshot OCL with live EVL.
 
 ## Appendix A. Open decisions
 
-These are the only items this specification still defers. Closed choices are
-written as requirements in the sections cited.
+These are the items this specification deferred. A1–A5 are closed by the 1.0
+implementation, with the results recorded below; A6 remains open for 1.1.
+Closed choices are written as requirements in the sections cited.
 
 | ID | Decision | Default in this spec | When |
 | --- | --- | --- | --- |
-| A1 | How a constraint callback finds the session of its validation | Before-hook starts the session; callbacks look it up by editing domain | Spike A |
-| A2 | Whether a supported signal can release that session as soon as the run is cancelled | Release by after-hook, next validation, or domain dispose; cancel checked between phases | Spike A |
-| A3 | Whether a UML-metaclass constraint is also invoked for stereotype applications | Must not be; each rule reports once against the base element | Spike A |
-| A4 | Whether Papyrus creates and clears markers for controlled sub-models in the validated tree | If not, 1.0 documents the combination as unsupported | Spike A |
-| A5 | Whether Classic OCL can call the resolver (`effectiveRestrictedTo` or equivalent) without rewriting every invariant | Required design is the resolver. Snapshot of filled tags is fallback only, then both hosts use it; do not mix | Step 1; stop before step 3 if fallback is taken |
+| A1 | How a constraint callback finds the session of its validation | Before-hook starts the session; callbacks look it up by editing domain | **Closed (Spike A)**: as the default. The hook receives the selected element on the diagnosis thread inside the editor's transaction; callbacks find the session by the element's editing domain. If a validation ran without hooks, the first callback starts a session for the element's model. A post-commit listener marks a session stale on any model change. |
+| A2 | Whether a supported signal can release that session as soon as the run is cancelled | Release by after-hook, next validation, or domain dispose; cancel checked between phases | **Closed (Spike A)**: no. Papyrus 7.1.0 gives hooks and constraints no cancel signal, and after a cancel it skips the after-hook. The session is released by the next validation or when the editing domain is disposed (AT-11). Papyrus discards a cancelled diagnosis, so markers stay unchanged. |
+| A3 | Whether a UML-metaclass constraint is also invoked for stereotype applications | Must not be; each rule reports once against the base element | **Closed (Spike A)**: it is not. Every marker targets the base element, never a stereotype application (AT-05), and each finding appears once (AT-02 parity with the CLI). |
+| A4 | Whether Papyrus creates and clears markers for controlled sub-models in the validated tree | If not, 1.0 documents the combination as unsupported | **Closed (Spike A)**: supported. Elements in a sub-model controlled with Papyrus's Control command are validated with the model. Their markers are created on the validated model's file, cleared like the others, and match the CLI before and after reopening (test A4). |
+| A5 | Whether Classic OCL can call the resolver (`effectiveRestrictedTo` or equivalent) without rewriting every invariant | Required design is the resolver. Snapshot of filled tags is fallback only, then both hosts use it; do not mix | **Closed (step 1)**: yes. A custom Classic OCL environment adds the helper operation `effectiveRestrictedTo()` to OntoUMLClass, and its evaluation calls the resolver. The invariants replace `restrictedTo` with that call and are otherwise unchanged. No snapshot is used. |
 | A6 | Representation of the coloring enablement flag in the root `.notation` file | Annotation or Papyrus named style; not the semantic model | Spike B (1.1) |
 
 Not open: resolver-aware evaluation (section 5.1); generated inventory plus

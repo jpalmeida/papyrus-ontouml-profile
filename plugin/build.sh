@@ -8,7 +8,8 @@
 # p2 publisher runs in a private APFS clone of it under target/plugin. The third-party bundles that
 # Papyrus lacks are downloaded once and checked against plugin/thirdparty.txt.
 #
-# Output: target/plugin/site, a p2 repository with the feature org.example.ontouml.validation.
+# Output: target/plugin/site, a p2 repository with the feature org.example.ontouml.validation, and
+# the same repository zipped as target/plugin/ontouml-validation-site.zip.
 # Needs macOS, a JDK 21 or newer, Maven 3.9 and curl (the CLI build's prerequisites).
 set -euo pipefail
 repo="$(cd "$(dirname "$0")/.." && pwd)"
@@ -100,6 +101,8 @@ open(target, "w", encoding="utf-8").write(text)
 EOF
 cp "$repo/LICENSE" "$repo/THIRD_PARTY_NOTICES.md" "$feature/"
 cp "$repo/third-party/EPL-2.0.txt" "$feature/"
+cp "$repo/third-party/commons-collections-3.2.2/META-INF/LICENSE.txt" "$feature/commons-collections-LICENSE.txt"
+cp "$repo/third-party/commons-collections-3.2.2/META-INF/NOTICE.txt" "$feature/commons-collections-NOTICE.txt"
 (cd "$feature" && jar --create --file "$work/repo/features/org.example.ontouml.validation_$version.jar" .)
 
 # 6. Publish the p2 repository with Papyrus's own publisher, in a private clone of Papyrus.
@@ -121,4 +124,7 @@ site="file:$work/site"
     -metadataRepository "$site" -categoryDefinition "file:$plugin/site/category.xml" \
     -categoryQualifier -compress >> "$work/publish.log" 2>&1 \
     || { cat "$work/publish.log" >&2; exit 1; }
+rm -f "$work/ontouml-validation-site.zip"
+(cd "$work/site" && zip -q -r "$work/ontouml-validation-site.zip" .)
 echo "Published org.example.ontouml.validation $version to $work/site"
+echo "and to the archive $work/ontouml-validation-site.zip"

@@ -393,6 +393,77 @@ final class AcceptanceTests {
         return selected;
     }
 
+    /** Section 9: markers in Problems and Model Validation, decorations in Model Explorer and a diagram. */
+    @Test("AT-05b")
+    void at05bMarkersAndDecorationsAreVisible() throws Exception {
+        for (String extension : List.of(".uml", ".di", ".notation")) {
+            h.copy("examples/spec/kind" + extension, "spec/kind" + extension);
+        }
+        var editor = h.open("spec/kind");
+        Model root = editor.root("spec/kind");
+        Class car = editor.find(root, "kind::Car", Class.class);
+        var notation = editor.modelSet.getResource(Harness.uri("spec/kind.notation"), true);
+        var diagram = (org.eclipse.gmf.runtime.notation.Diagram) notation.getContents().get(0);
+        var pages = editor.services.getService(org.eclipse.papyrus.infra.core.sashwindows.di.service.IPageManager.class);
+        if (!pages.isOpen(diagram)) {
+            pages.openPage(diagram);
+        }
+        h.spin();
+        var viewer = diagramViewer(editor);
+        int before = decorationFigures(viewer);
+        editor.edit("Car is two natures", () -> Harness.setNatures(car, "COLLECTIVE", "QUANTITY"));
+        h.validateModel(root);
+        var markers = on("kind.uml", car);
+        check(!markers.isEmpty(), "A finding on Car: " + h.ontoUml("kind.uml").stream().map(Harness.Marker::message).toList());
+
+        // Problems shows problem markers; Model Validation shows Papyrus's validation markers.
+        check(markers.get(0).marker().isSubtypeOf(IMarker.PROBLEM), "A problem marker, shown in Problems");
+        var markerService = editor.services
+                .getService(org.eclipse.papyrus.infra.services.validation.IValidationMarkersService.class);
+        check(markerService.getMarkers(car).stream().anyMatch(marker -> marker.getAttribute(IMarker.MESSAGE, "")
+                .startsWith(markers.get(0).rule() + ": ")), "Model Validation lists the finding");
+        Harness.page().showView("org.eclipse.ui.views.ProblemView");
+        Harness.page().showView("org.eclipse.papyrus.views.validation.ModelValidationView");
+        h.spin();
+
+        // Model Explorer and diagram decorations come from Papyrus's decoration service.
+        var decorations = editor.services
+                .getService(org.eclipse.papyrus.infra.services.decoration.DecorationService.class)
+                .getDecorations(car, false);
+        check(!decorations.isEmpty(), "Car is decorated");
+        check(decorations.stream().anyMatch(decoration -> decoration.getDecorationImageForME() != null),
+                "Model Explorer decoration");
+        h.spin();
+        int after = decorationFigures(diagramViewer(editor));
+        check(after > before, "The diagram shows a decoration (" + before + " -> " + after + " decoration figures)");
+        notes.add("decorations: " + decorations.size() + "; diagram decoration figures " + before + " -> " + after);
+    }
+
+    private static org.eclipse.gmf.runtime.diagram.ui.parts.IDiagramGraphicalViewer diagramViewer(Harness.Editor editor)
+            throws Exception {
+        var container = editor.services
+                .getService(org.eclipse.papyrus.infra.core.sasheditor.editor.ISashWindowsContainer.class);
+        var active = container.getActiveEditor();
+        var part = active == null ? null
+                : active.getAdapter(org.eclipse.gmf.runtime.diagram.ui.parts.IDiagramWorkbenchPart.class);
+        if (part == null && active instanceof org.eclipse.gmf.runtime.diagram.ui.parts.IDiagramWorkbenchPart direct) {
+            part = direct;
+        }
+        check(part != null, "A diagram editor is active: " + active);
+        return part.getDiagramGraphicalViewer();
+    }
+
+    private static int decorationFigures(org.eclipse.gmf.runtime.diagram.ui.parts.IDiagramGraphicalViewer viewer) {
+        var root = (org.eclipse.gmf.runtime.diagram.ui.editparts.DiagramRootEditPart) viewer.getRootEditPart();
+        int count = 0;
+        for (String layer : List.of(org.eclipse.gmf.runtime.diagram.ui.editparts.DiagramRootEditPart.DECORATION_PRINTABLE_LAYER,
+                org.eclipse.gmf.runtime.diagram.ui.editparts.DiagramRootEditPart.DECORATION_UNPRINTABLE_LAYER)) {
+            var figure = root.getLayer(layer);
+            count += figure == null ? 0 : figure.getChildren().size();
+        }
+        return count;
+    }
+
     @Test("AT-06")
     void at06ModelWithoutOntoUmlIsLeftToUml() throws Exception {
         var resources = Harness.fixtures();

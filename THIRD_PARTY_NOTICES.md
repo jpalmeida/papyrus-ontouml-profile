@@ -43,6 +43,27 @@ assigned by the bootstrap script, whose generated POMs omit license metadata.
 | `org.eclipse.epsilon:org.eclipse.epsilon.evl.engine:2.9.0` | EPL-2.0; [license](third-party/EPL-2.0.txt) |
 | `org.eclipse.epsilon:org.eclipse.epsilon.erl.engine:2.9.0` | EPL-2.0; [license](third-party/EPL-2.0.txt) |
 
+## Redistributed in the Papyrus validation feature
+
+The p2 update site built by `plugin/build.sh` redistributes these bundles
+unmodified, because Papyrus Desktop 7.1.0 does not include them. They are pinned
+by version and SHA-256 in [plugin/thirdparty.txt](plugin/thirdparty.txt). All
+other runtime dependencies, including EMF, UML2, OCL and ANTLR, come from the
+user's Papyrus installation and are not redistributed.
+
+| Bundle | License and included notices |
+| --- | --- |
+| `org.eclipse.epsilon.common` 2.9.0.202610022019 | EPL-2.0; `about.html` and `EPL-2.0.html` inside the bundle |
+| `org.eclipse.epsilon.eol.engine` 2.9.0.202610022019 | EPL-2.0; `about.html` and `EPL-2.0.html` inside the bundle |
+| `org.eclipse.epsilon.erl.engine` 2.9.0.202610022019 | EPL-2.0; `about.html` and `EPL-2.0.html` inside the bundle |
+| `org.eclipse.epsilon.evl.engine` 2.9.0.202610022019 | EPL-2.0; `about.html` and `EPL-2.0.html` inside the bundle |
+| `org.eclipse.epsilon.emc.emf` 2.9.0.202610022019 | EPL-2.0; `about.html` and `EPL-2.0.html` inside the bundle |
+| `org.apache.commons.collections` 3.2.2 (Maven Central `commons-collections:commons-collections:3.2.2`) | Apache-2.0; `META-INF/LICENSE.txt` and `META-INF/NOTICE.txt` inside the bundle |
+
+The feature `org.example.ontouml.validation` also carries this file, the
+project's [LICENSE](LICENSE), the [EPL-2.0 text](third-party/EPL-2.0.txt), and
+copies of the Commons Collections license and NOTICE.
+
 ## Attributions and license copies
 
 This product includes software developed by the Apache Software Foundation

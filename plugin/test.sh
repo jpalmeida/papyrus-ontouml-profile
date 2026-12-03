@@ -64,6 +64,16 @@ if [[ ! -s "$report" ]]; then
     exit 1
 fi
 grep -E "^(PASS|FAIL)" "$report" | cut -c1-200
+
+# Removal, as Installation Details > Uninstall does: no bundle of the feature stays configured.
+p2 -application org.eclipse.equinox.p2.director -uninstallIU org.example.ontouml.validation.feature.group \
+    -destination "$eclipse" -profile org.eclipse.papyrus
+bundles="$eclipse/configuration/org.eclipse.equinox.simpleconfigurator/bundles.info"
+if grep -E "^(org\.example\.ontouml\.validation\.(core|papyrus)|org\.eclipse\.epsilon|org\.apache\.commons\.collections)," "$bundles"; then
+    echo "FAIL uninstall: bundles remain configured" | tee -a "$report" >&2
+else
+    echo "PASS uninstall: the feature's bundles are no longer configured" | tee -a "$report"
+fi
 if grep -q "^FAIL" "$report"; then
     echo "Acceptance tests failed: $report" >&2
     exit 1

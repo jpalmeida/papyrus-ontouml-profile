@@ -3,7 +3,8 @@
 Produce OntoUML models in [Eclipse Papyrus](https://eclipse.dev/papyrus/) and check them against the rules of the OntoUML specification. This repository gives you:
 
 - **The OntoUML profile**, `examples/OntoUML.profile.uml`. It holds every class, relation and property stereotype of the specification with their tags (`restrictedTo`, `order`, `isPowertype`), ready to apply to a Papyrus model.
-- **A validator** that you run from a terminal on a saved model. It reports broken UML and every breach of the constraints in chapters 10 to 13 of the OntoUML specification (2026-12-02), one line per problem, naming the rule and the element.
+- **OntoUML validation inside Papyrus**: a feature that adds the rules to Papyrus's own **Validation → Validate model**. It reports every breach of the constraints in chapters 10 to 13 of the OntoUML specification (2026-12-02) as a validation marker naming the rule, on the element concerned, including unsaved edits; see [docs/PAPYRUS_PLUGIN.md](docs/PAPYRUS_PLUGIN.md).
+- **A command-line validator** with the same rules, for saved models, scripts and CI. It also reports broken UML, one line per problem.
 - **Two sample models**: a small university model that passes, and a model in which every rule fails at least once.
 - **The specification's examples, drawn in Papyrus**: each example figure of chapters 10 to 13 as a model with its class diagram, rendered by Papyrus itself; see [docs/EXAMPLES.md](docs/EXAMPLES.md).
 - **A record of how the specification is implemented**, item by item; see [How the profile implements the specification](#how-the-profile-implements-the-specification).
@@ -13,20 +14,26 @@ It is meant for modelers who know OntoUML. No Papyrus experience is needed: the 
 ## Quick start
 
 1. Install [Papyrus Desktop 7.1.0](https://download.eclipse.org/modeling/mdt/papyrus/papyrus-desktop/rcp/2025-06/7.1.0/).
-2. Copy `examples/OntoUML.profile.uml` into your Papyrus project and apply it to your model.
-3. Draw classes and associations, and give each an OntoUML stereotype.
-4. Save, then check the model from this repository's folder:
+2. Build the OntoUML validation feature and install it in Papyrus from `target/plugin/ontouml-validation-site.zip` with **Help → Install New Software…**; see [Install](docs/PAPYRUS_PLUGIN.md#install):
 
    ```bash
    ./scripts/bootstrap.sh    # once, see "Before you start"
-   mvn -q compile exec:java '-Dexec.args=validate "/path/to/workspace/project/model.uml" rules'
+   plugin/build.sh
    ```
 
-Each step is explained in [Model with OntoUML in Papyrus](#model-with-ontouml-in-papyrus).
+3. Copy `examples/OntoUML.profile.uml` into your Papyrus project and apply it to your model.
+4. Draw classes and associations, and give each an OntoUML stereotype.
+5. Right-click the model in **Model Explorer** and choose **Validation → Validate model**. The OntoUML findings appear in **Problems** and **Model Validation**.
+
+Each step is explained in [Model with OntoUML in Papyrus](#model-with-ontouml-in-papyrus). Without the feature, or in a script, check a saved model from this repository's folder instead:
+
+```bash
+mvn -q compile exec:java '-Dexec.args=validate "/path/to/workspace/project/model.uml" rules'
+```
 
 ## Before you start
 
-Papyrus needs nothing beyond its download, which includes its own Java runtime. The validator needs JDK 21 or newer, Maven 3.9, Bash and curl. Clone or download this repository, and run this once from its folder:
+Papyrus needs nothing beyond its download, which includes its own Java runtime. Building the validation feature and running the command-line validator need JDK 21 or newer, Maven 3.9, Bash and curl; the feature build also needs Papyrus Desktop 7.1.0 on macOS (see [For developers](docs/PAPYRUS_PLUGIN.md#for-developers)). Once installed, the feature needs none of them. Clone or download this repository, and run this once from its folder:
 
 ```bash
 ./scripts/bootstrap.sh
@@ -98,12 +105,13 @@ Non-sortals (`category`, `mixin`, `roleMixin`, `phaseMixin`, `historicalRoleMixi
 - **Parthood** (`componenthood`, `membership`, `subCollection`, `subQuantity`, `participational`, `temporal`, `structural`): mark the whole. Select the association end typed by the part, in **Model Explorer** or in the association's properties, and set its **Aggregation** to `composite` or `shared`. UML then draws the diamond at the whole. Exactly one end may carry an aggregation.
 - **Property stereotypes**: `begin`, `end` and `addOnly` apply to attributes and association ends. Select the attribute or end in **Model Explorer** and apply the stereotype in the same tab.
 
-### 7. Save and check the model
+### 7. Check the model
 
-Save with **File → Save**. Then check the model in two ways:
+Right-click the root model in **Model Explorer** and choose **Validation → Validate model**. With the OntoUML validation feature installed, Papyrus checks UML well-formedness and the OntoUML rules together, on the model as it is in the editor, whether saved or not. The results appear in the **Problems** and **Model Validation** views, and as decorations in **Model Explorer** and on diagrams. Each OntoUML message starts with the rule's name, for example `sortalMustSpecializeUltimateSortal: Every class decorated with a subordinate sortal stereotype must specialize a unique class decorated with an ultimate sortal stereotype.` Double-click a marker to go to the element. Fix the model and validate again. [docs/PAPYRUS_PLUGIN.md](docs/PAPYRUS_PLUGIN.md) explains rule selection, **Validate subtree**, referenced models and what each kind of result means.
 
-- **Papyrus's own UML checks**: right-click the root model in **Model Explorer** and choose **Validation → Validate model**. The results appear in the **Model Validation** view. These checks cover UML well-formedness, not OntoUML. The validator below repeats their errors, so this step is optional.
-- **The OntoUML rules**: from this repository's folder, after the one-time setup in [Before you start](#before-you-start), run the validator on your model's `.uml` file, which is in your project inside the workspace folder:
+Without the feature, Papyrus's **Validate model** checks UML only. You can then check the OntoUML rules with the command-line validator, which is also the way to check models in scripts and CI:
+
+- Save with **File → Save**. Then, from this repository's folder, after the one-time setup in [Before you start](#before-you-start), run the validator on your model's `.uml` file, which is in your project inside the workspace folder:
 
   ```bash
   mvn -q compile exec:java '-Dexec.args=validate "/path/to/workspace/university/university.uml" rules'
@@ -174,9 +182,7 @@ The profile follows the MagicDraw 2026x export "2026-11-03 - OntoUML Profile.xml
 
 ## Validation rules
 
-For the proposed integration with Papyrus's existing Validate action and Problems
-view, see the [validation plug-in specification](docs/PAPYRUS_VALIDATION_PLUGIN.md).
-That plug-in is not implemented yet; the instructions here use the CLI validator.
+In Papyrus, the OntoUML validation feature runs these rules under **Validation → Validate model**; its behavior is described in [docs/PAPYRUS_PLUGIN.md](docs/PAPYRUS_PLUGIN.md) and specified in [docs/PAPYRUS_VALIDATION_PLUGIN.md](docs/PAPYRUS_VALIDATION_PLUGIN.md). The feature and the command-line validator share one engine (`org.example.ontouml.validation.core`) and report the same rule findings. The rest of this section describes the command-line validator.
 
 The validator loads the saved model, resolves cross-references, and requires the defined OntoUML profile on its root package.
 
@@ -198,6 +204,7 @@ It then runs the OntoUML rules, which use the specification's rule names and mes
 | Eclipse OCL | Classic Ecore binding **3.22.0.v20240902-1518** from Eclipse 2025‑06. |
 | Epsilon EVL | **2.9.0** from Maven Central. |
 | Build | JDK 21 or newer, Maven 3.9, Bash, and curl. The bundled Papyrus runtime is sufficient for the editor. |
+| Papyrus feature | Built by `plugin/build.sh` against the plug-ins of the installed Papyrus Desktop 7.1.0 (build 7.1.0.202511140857), with Epsilon **2.9.0.202610022019** OSGi bundles and Apache Commons Collections **3.2.2**, pinned by SHA-256 in `plugin/thirdparty.txt`. |
 
 Sources: [Papyrus releases](https://eclipse.dev/papyrus/download.html), [Papyrus 7.1.0 announcement](https://gitlab.eclipse.org/eclipse/papyrus/discussion/-/issues/17), [2025‑06 p2 repository](https://download.eclipse.org/releases/2025-06/202506111000/), [2026‑09 UML2 bundle](https://download.eclipse.org/releases/2026-09/202609091000/buildInfo/archive/download.eclipse.org/releases/2026-09/202609091000/index/org.eclipse.uml2.uml_5.6.0.v20260601-1345.html).
 
@@ -214,6 +221,8 @@ mvn test
 mvn -q compile exec:java "-Dexec.args=validate examples/valid.uml rules"
 mvn -q compile exec:java "-Dexec.args=validate examples/invalid.uml rules"
 ```
+
+To run the Papyrus acceptance tests (AT-01 to AT-15 of the plug-in specification) in a fresh copy of Papyrus Desktop 7.1.0 with the feature installed from its update site, run `plugin/test.sh`. Papyrus opens a window while they run; see [For developers](docs/PAPYRUS_PLUGIN.md#for-developers).
 
 `.mvn/jvm.config` silences the `sun.misc.Unsafe` warnings that Maven 3.9 prints on JDK 24 and later. It sets `--sun-misc-unsafe-memory-access=allow`. It also sets `-XX:+IgnoreUnrecognizedVMOptions`, so that JDKs older than 23, which do not know that option, still start.
 
@@ -241,7 +250,7 @@ Commit the declarative inputs, released profile, semantic models, and any diagra
 
 ### Status in Papyrus
 
-The OntoUML profile has been applied in Papyrus 7.1.0 and used to stereotype classes and associations, and the validator checks models saved there. Papyrus's own **Validate model** does not yet run the OntoUML rules; that is specified as a 1.0 plug-in in [docs/PAPYRUS_VALIDATION_PLUGIN.md](docs/PAPYRUS_VALIDATION_PLUGIN.md), with optional class coloring as 1.1. The previous Research profile was also checked by hand in Papyrus 7.1.0: applying the profile, saving the model, running native validation and reloading the result in the validator. The standalone build, generation and validation are covered by `mvn test` and `./scripts/smoke.sh`.
+The OntoUML profile has been applied in Papyrus 7.1.0 and used to stereotype classes and associations. With the OntoUML validation feature 1.0, Papyrus's own **Validate model** runs the OntoUML rules; `plugin/test.sh` checks this in Papyrus Desktop 7.1.0 against acceptance tests AT-01 to AT-15 of [docs/PAPYRUS_VALIDATION_PLUGIN.md](docs/PAPYRUS_VALIDATION_PLUGIN.md). Optional class coloring is specified there as 1.1 and is not implemented yet. The previous Research profile was also checked by hand in Papyrus 7.1.0: applying the profile, saving the model, running native validation and reloading the result in the validator. The standalone build, generation and validation are covered by `mvn test` and `./scripts/smoke.sh`.
 
 ## Licenses and third-party notices
 

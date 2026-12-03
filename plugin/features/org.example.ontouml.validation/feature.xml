@@ -21,7 +21,10 @@ Copyright (c) the OntoUML profile for Papyrus contributors. MIT License.
 The feature's own bundles are under the MIT License (LICENSE). It redistributes Eclipse Epsilon
 2.9.0 (Eclipse Public License 2.0, https://www.eclipse.org/legal/epl-2.0/) and Apache Commons
 Collections 3.2.2 (Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0) unmodified,
-each with its own notices. See THIRD_PARTY_NOTICES.md in this feature.
+each with its own notices: EPL-2.0.txt, commons-collections-LICENSE.txt and
+commons-collections-NOTICE.txt in this feature, and the about.html files in the Epsilon bundles.
+This product includes software developed by the Apache Software Foundation (http://www.apache.org/).
+See THIRD_PARTY_NOTICES.md in this feature.
    </license>
 
    <requires>
