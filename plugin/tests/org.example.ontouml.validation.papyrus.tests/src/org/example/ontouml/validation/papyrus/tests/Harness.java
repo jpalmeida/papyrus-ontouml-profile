@@ -288,6 +288,48 @@ final class Harness {
         spin();
     }
 
+    /**
+     * Answers, while open, every dialog with the given title by pressing its default (affirmative)
+     * button, as the user would.
+     */
+    final class Answer implements AutoCloseable {
+        private final String title;
+        private boolean open = true;
+        private int answered;
+
+        private Answer(String title) {
+            this.title = title;
+            display.timerExec(20, this::poll);
+        }
+
+        private void poll() {
+            if (!open) {
+                return;
+            }
+            for (org.eclipse.swt.widgets.Shell shell : display.getShells()) {
+                if (shell.isVisible() && title.equals(shell.getText()) && shell.getDefaultButton() != null) {
+                    shell.getDefaultButton().notifyListeners(org.eclipse.swt.SWT.Selection,
+                            new org.eclipse.swt.widgets.Event());
+                    answered++;
+                }
+            }
+            display.timerExec(20, this::poll);
+        }
+
+        int answered() {
+            return answered;
+        }
+
+        @Override
+        public void close() {
+            open = false;
+        }
+    }
+
+    Answer answer(String title) {
+        return new Answer(title);
+    }
+
     void spin() {
         while (display.readAndDispatch()) {
             // process pending UI work

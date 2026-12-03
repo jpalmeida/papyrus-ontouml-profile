@@ -57,7 +57,7 @@ p2 -application org.eclipse.equinox.p2.director -repository "file:$test/site" \
 report="$test/acceptance.txt"
 "$clone/Contents/MacOS/papyrus-desktop" -nosplash -consoleLog -data "$test/workspace" \
     -application org.example.ontouml.validation.papyrus.tests.app \
-    -repo "$repo" -report "$report" "${only[@]}" > "$test/papyrus.log" 2>&1 || true
+    -repo "$repo" -report "$report" ${only[@]+"${only[@]}"} > "$test/papyrus.log" 2>&1 || true
 if [[ ! -s "$report" ]]; then
     echo "The acceptance tests did not run; see $test/papyrus.log" >&2
     tail -40 "$test/papyrus.log" >&2

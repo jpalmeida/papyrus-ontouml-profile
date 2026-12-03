@@ -398,7 +398,9 @@ final class AcceptanceTests {
         var resources = Harness.fixtures();
         Model model = Harness.model(resources, null, "plain");
         Class type = model.createOwnedClass("Thing", false);
-        type.createOwnedAttribute("broken", null, 2, 1);
+        var broken = type.createOwnedAttribute("broken", null);
+        broken.setUpper(1);
+        broken.setLower(2);
         h.save(model);
         var before = ValidationProbe.lastRun();
         var editor = h.open("plain");
@@ -457,7 +459,11 @@ final class AcceptanceTests {
         // An unsaved edit of the referenced model, in the same editor.
         Model libInEditor = editor.root("lib08");
         Class personInEditor = editor.find(libInEditor, "lib08::Person", Class.class);
-        editor.edit("Person is a collective", () -> Harness.setNatures(personInEditor, "COLLECTIVE"));
+        // Papyrus asks before it lets the editor change a referenced model; the user confirms.
+        try (var confirm = h.answer("Enable Write")) {
+            editor.edit("Person is a collective", () -> Harness.setNatures(personInEditor, "COLLECTIVE"));
+            notes.add("Papyrus asked to enable writing to the referenced model: " + confirm.answered());
+        }
         h.validateModel(editor.root());
         var withEdit = markerLines(editor, "app08.uml");
         check(withEdit.stream().anyMatch(line -> line.contains("restrictionCompatibleSpecialization")),
@@ -561,6 +567,7 @@ final class AcceptanceTests {
 
         // Cancel from the progress dialog, as the Cancel button does.
         AtomicBoolean cancelled = new AtomicBoolean();
+        AtomicBoolean pressed = new AtomicBoolean();
         Runnable canceller = new Runnable() {
             @Override
             public void run() {
@@ -571,6 +578,7 @@ final class AcceptanceTests {
                     if (shell.getData() instanceof ProgressMonitorDialog dialog && shell.isVisible()) {
                         dialog.getProgressMonitor().setCanceled(true);
                         cancelled.set(true);
+                        pressed.set(true);
                         return;
                     }
                 }
@@ -580,7 +588,8 @@ final class AcceptanceTests {
         h.display.timerExec(5, canceller);
         h.validateModel(root);
         cancelled.set(true);
-        check(cancelled.get(), "The validation was cancelled");
+        check(pressed.get(), "The validation was cancelled from its progress dialog");
+        check(on("at11.uml", orphan[0]).isEmpty(), "The cancelled validation published nothing");
         same(before, snapshot(h.markers("at11.uml")), "Cancelling leaves all previous markers unchanged");
         notes.add("after cancel, session held: " + ValidationProbe.holdsSession(editor.domain));
         h.validateModel(root);
@@ -601,8 +610,12 @@ final class AcceptanceTests {
 
         // A session left by a cancelled validation is released when the editor closes.
         cancelled.set(false);
+        pressed.set(false);
         h.display.timerExec(5, canceller);
         h.validateModel(root);
+        cancelled.set(true);
+        check(pressed.get(), "The second validation was cancelled too");
+        check(ValidationProbe.holdsSession(editor.domain), "A cancelled validation leaves its session until later");
         editor.close();
         same(0, ValidationProbe.sessionCount(), "No session survives the editor");
     }
@@ -734,9 +747,13 @@ final class AcceptanceTests {
                 "org.eclipse.epsilon.evl.engine", "org.apache.commons.collections")) {
             var installed = Platform.getBundle(bundle);
             check(installed != null, bundle + " is installed");
-            check(installed.getLocation().contains("/Contents/Eclipse/plugins/"),
-                    bundle + " comes from the Papyrus installation: " + installed.getLocation());
-            check(!installed.getLocation().contains(h.repo.toString()), bundle + " does not come from the checkout");
+            var file = org.eclipse.core.runtime.FileLocator.getBundleFileLocation(installed).orElseThrow().toPath()
+                    .toAbsolutePath().normalize();
+            var install = java.nio.file.Path.of(Platform.getInstallLocation().getURL().toURI()).toAbsolutePath()
+                    .normalize();
+            check(file.startsWith(install.resolve("plugins")), bundle + " is installed in Papyrus: " + file);
+            check(!file.startsWith(h.repo.resolve("target/plugin/site")) && !file.startsWith(h.repo.resolve("rules")),
+                    bundle + " is not loaded from the checkout: " + file);
             notes.add(bundle + " " + installed.getVersion() + " state " + installed.getState());
         }
         int descriptors = 0;
