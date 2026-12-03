@@ -9,6 +9,8 @@ Produce OntoUML models in [Eclipse Papyrus](https://eclipse.dev/papyrus/) and ch
 - **The specification's examples, drawn in Papyrus**: each example figure of chapters 10 to 13 as a model with its class diagram, rendered by Papyrus itself; see [docs/EXAMPLES.md](docs/EXAMPLES.md).
 - **A record of how the specification is implemented**, item by item; see [How the profile implements the specification](#how-the-profile-implements-the-specification).
 
+The [project site](https://jpalmeida.github.io/papyrus-ontouml-profile/) publishes this README, the [tutorial](docs/TUTORIAL.md) and the other documents of `docs`, including the conformance report.
+
 It is meant for modelers who know OntoUML. No Papyrus experience is needed: the walkthrough below starts from installing it. The project's own code is under the MIT license; see [Licenses and third-party notices](#licenses-and-third-party-notices).
 
 ## Quick start
@@ -138,7 +140,7 @@ A specification can't be carried over to a UML tool as is, because UML tools dif
 To look deeper:
 
 - [docs/CONFORMANCE.md](docs/CONFORMANCE.md) explains these solutions: how the profile differs from the MagicDraw export, which rule implements which constraint, how association ends are matched to their roles, and where and why the rules depart from the specification.
-- [docs/conformance.html](docs/conformance.html) traces each item of the specification to its implementation, and shows the finding each rule produces on the invalid sample. Open it in a browser from a local copy of the repository; GitHub shows only its source.
+- [The conformance report](docs/conformance.html) traces each item of the specification to its implementation, and shows the finding each rule produces on the invalid sample. Read it on the [project site](https://jpalmeida.github.io/papyrus-ontouml-profile/conformance-report.html), or open `docs/conformance.html` in a browser from a local copy of the repository; GitHub shows only its source.
 
 ---
 

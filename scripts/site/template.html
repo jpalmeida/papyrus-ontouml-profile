@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$pagetitle$$if(home)$$else$ · OntoUML profile for Papyrus$endif$</title>
+<meta name="description" content="$description$">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>OntoUML profile for Papyrus</a>
+    <nav aria-label="Site">$nav$</nav>
+    <a class="repo" href="$repo$">GitHub</a>
+  </div>
+</header>
+$if(home)$
+<section class="hero">
+  <div class="inner">
+    <p class="lede">Model in OntoUML with Eclipse Papyrus, and check your models against the rules of the OntoUML specification as you work.</p>
+    <div class="cards">
+      <a class="card" href="tutorial.html"><b>Tutorial</b><span>Build and validate an employment model, step by step, with screenshots.</span></a>
+      <a class="card" href="papyrus-plugin.html"><b>Validation in Papyrus</b><span>Install the feature, validate, choose rules, color classes by nature.</span></a>
+      <a class="card" href="examples.html"><b>Examples</b><span>The specification's example figures, drawn and validated in Papyrus.</span></a>
+      <a class="card" href="conformance.html"><b>Conformance</b><span>How the profile and rules implement the specification, item by item.</span></a>
+    </div>
+  </div>
+</section>
+$endif$
+<div class="layout">
+$if(toc)$
+  <aside class="toc" aria-label="On this page">
+    <p>On this page</p>
+    $table-of-contents$
+  </aside>
+$endif$
+  <main>
+$body$
+  </main>
+</div>
+<footer class="site">
+  <div class="bar">
+    <span>The project's code is under the MIT license. Built from <a href="$repo$/blob/$branch$/$source$">$source$</a>.</span>
+    <a href="$repo$">Source on GitHub</a>
+  </div>
+</footer>
+</body>
+</html>

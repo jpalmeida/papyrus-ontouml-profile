@@ -4,7 +4,7 @@ This document explains how the OntoUML profile for Papyrus and its validator imp
 
 The specification defines the profile in a tool-neutral way, but UML tools implement profiles differently. Papyrus turns each stereotype into an Ecore class, which cannot redefine an inherited tag or give a multi-valued tag a default. It stores an association's member ends in an order that depends on the direction it was drawn in. And parts of the specification's OCL either cannot be evaluated as written or contradict its text. The sections below record the solution chosen for each such point.
 
-[conformance.html](conformance.html) complements this document. It traces every stereotype, meta-property, constraint and "Allowed Supertypes", "Allowed Subtypes" and "Allowed Ends" section to its implementation, states whether it is implemented as specified, adjusted, or read from prose, and shows the finding each rule produces on `examples/invalid.uml`. Open it in a browser from a local copy of the repository.
+[The conformance report](conformance.html) complements this document. It traces every stereotype, meta-property, constraint and "Allowed Supertypes", "Allowed Subtypes" and "Allowed Ends" section to its implementation, states whether it is implemented as specified, adjusted, or read from prose, and shows the finding each rule produces on `examples/invalid.uml`. Read it on the [project site](https://jpalmeida.github.io/papyrus-ontouml-profile/conformance-report.html), or open `docs/conformance.html` in a browser from a local copy of the repository; GitHub shows only its source.
 
 ## Differences from the MagicDraw export
 

@@ -242,6 +242,7 @@ feature never writes to them.
 | `plugin/features/org.example.ontouml.coloring` | The optional coloring feature. It requires the validation feature. |
 | `plugin/tests/org.example.ontouml.validation.papyrus.tests` | The acceptance tests, which run in Papyrus. |
 | `tools/papyrus-tutorial` | Takes the screenshots of [TUTORIAL.md](TUTORIAL.md) in Papyrus with both features installed. |
+| `scripts/site` | Builds the project site from the README and `docs` with pandoc: `python3 scripts/site/build_site.py`, then open `target/site/index.html`. It fails on any broken link inside the site. `.github/workflows/pages.yml` builds it on pull requests and publishes it from `main`. |
 
 `plugin/build.sh` builds both features without Tycho. It compiles the bundles
 against the plug-ins of the pinned Papyrus 7.1.0 installation and generates
