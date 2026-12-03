@@ -241,7 +241,7 @@ Commit the declarative inputs, released profile, semantic models, and any diagra
 
 ### Status in Papyrus
 
-The OntoUML profile has been applied in Papyrus 7.1.0 and used to stereotype classes and associations, and the validator checks models saved there. The previous Research profile was also checked by hand in Papyrus 7.1.0: applying the profile, saving the model, running native validation and reloading the result in the validator. The standalone build, generation and validation are covered by `mvn test` and `./scripts/smoke.sh`.
+The OntoUML profile has been applied in Papyrus 7.1.0 and used to stereotype classes and associations, and the validator checks models saved there. Papyrus's own **Validate model** does not yet run the OntoUML rules; that is specified as a 1.0 plug-in in [docs/PAPYRUS_VALIDATION_PLUGIN.md](docs/PAPYRUS_VALIDATION_PLUGIN.md), with optional class coloring as 1.1. The previous Research profile was also checked by hand in Papyrus 7.1.0: applying the profile, saving the model, running native validation and reloading the result in the validator. The standalone build, generation and validation are covered by `mvn test` and `./scripts/smoke.sh`.
 
 ## Licenses and third-party notices
 
