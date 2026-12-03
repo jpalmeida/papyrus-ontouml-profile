@@ -3,7 +3,10 @@
    <feature id="org.example.ontouml.validation" version="0.0.0">
       <category name="ontouml"/>
    </feature>
+   <feature id="org.example.ontouml.coloring" version="0.0.0">
+      <category name="ontouml"/>
+   </feature>
    <category-def name="ontouml" label="OntoUML for Papyrus">
-      <description>OntoUML validation for Papyrus Desktop 7.1.0.</description>
+      <description>OntoUML validation and optional class coloring for Papyrus Desktop 7.1.0.</description>
    </category-def>
 </site>

@@ -28,7 +28,8 @@ import org.eclipse.ui.ide.IDE;
 /**
  * Runs the acceptance tests in a real Papyrus workbench, then closes it.
  *
- * <pre>-application org.example.ontouml.validation.papyrus.tests.app -repo DIR -report FILE [-only AT-03,AT-04]</pre>
+ * <pre>-application org.example.ontouml.validation.papyrus.tests.app -repo DIR -report FILE
+ *     [-suite validation|coloring] [-only AT-03,AT-04]</pre>
  */
 public class TestApp implements IApplication {
     private static final long TEST_TIMEOUT_MS = 180_000;
@@ -45,6 +46,7 @@ public class TestApp implements IApplication {
         Path repo = Path.of(arg(args, "-repo", null));
         reportFile = Path.of(arg(args, "-report", "acceptance.txt"));
         String only = arg(args, "-only", "");
+        String suite = arg(args, "-suite", "validation");
         Display display = PlatformUI.createDisplay();
         startWatchdog(display);
         PlatformUI.createAndRunWorkbench(display, new WorkbenchAdvisor() {
@@ -75,7 +77,7 @@ public class TestApp implements IApplication {
             public void postStartup() {
                 display.asyncExec(() -> {
                     try {
-                        runAll(repo, only);
+                        runAll(repo, only, suite);
                     } finally {
                         PlatformUI.getWorkbench().close();
                     }
@@ -103,10 +105,11 @@ public class TestApp implements IApplication {
         return args.get(index + 1);
     }
 
-    private void runAll(Path repo, String only) {
-        AcceptanceTests tests;
+    private void runAll(Path repo, String only, String suite) {
+        Suite tests;
         try {
-            tests = new AcceptanceTests(new Harness(repo));
+            Harness harness = new Harness(repo);
+            tests = suite.equals("coloring") ? new ColoringTests(harness) : new AcceptanceTests(harness);
             tests.setUp();
         } catch (Throwable exception) {
             record("FAIL setup: " + stackTrace(exception));
@@ -114,7 +117,7 @@ public class TestApp implements IApplication {
             write();
             return;
         }
-        var methods = Arrays.stream(AcceptanceTests.class.getDeclaredMethods())
+        var methods = Arrays.stream(tests.getClass().getDeclaredMethods())
                 .filter(method -> method.isAnnotationPresent(AcceptanceTests.Test.class))
                 .sorted((a, b) -> a.getName().compareTo(b.getName())).toList();
         for (Method method : methods) {

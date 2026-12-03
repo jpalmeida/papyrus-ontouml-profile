@@ -3,7 +3,7 @@
 Produce OntoUML models in [Eclipse Papyrus](https://eclipse.dev/papyrus/) and check them against the rules of the OntoUML specification. This repository gives you:
 
 - **The OntoUML profile**, `examples/OntoUML.profile.uml`. It holds every class, relation and property stereotype of the specification with their tags (`restrictedTo`, `order`, `isPowertype`), ready to apply to a Papyrus model.
-- **OntoUML validation inside Papyrus**: a feature that adds the rules to Papyrus's own **Validation → Validate model**. It reports every breach of the constraints in chapters 10 to 13 of the OntoUML specification (2026-12-02) as a validation marker naming the rule, on the element concerned, including unsaved edits; see [docs/PAPYRUS_PLUGIN.md](docs/PAPYRUS_PLUGIN.md).
+- **OntoUML validation inside Papyrus**: a feature that adds the rules to Papyrus's own **Validation → Validate model**. It reports every breach of the constraints in chapters 10 to 13 of the OntoUML specification (2026-12-02) as a validation marker naming the rule, on the element concerned, including unsaved edits; see [docs/PAPYRUS_PLUGIN.md](docs/PAPYRUS_PLUGIN.md). An optional second feature fills OntoUML classes in diagrams by their ontological nature; see [Color classes by nature](docs/PAPYRUS_PLUGIN.md#color-classes-by-nature).
 - **A command-line validator** with the same rules, for saved models, scripts and CI. It also reports broken UML, one line per problem.
 - **Two sample models**: a small university model that passes, and a model in which every rule fails at least once.
 - **The specification's examples, drawn in Papyrus**: each example figure of chapters 10 to 13 as a model with its class diagram, rendered by Papyrus itself; see [docs/EXAMPLES.md](docs/EXAMPLES.md).
@@ -222,7 +222,7 @@ mvn -q compile exec:java "-Dexec.args=validate examples/valid.uml rules"
 mvn -q compile exec:java "-Dexec.args=validate examples/invalid.uml rules"
 ```
 
-To run the Papyrus acceptance tests (AT-01 to AT-15 of the plug-in specification) in a fresh copy of Papyrus Desktop 7.1.0 with the feature installed from its update site, run `plugin/test.sh`. Papyrus opens a window while they run; see [For developers](docs/PAPYRUS_PLUGIN.md#for-developers).
+To run the Papyrus acceptance tests (AT-01 to AT-26 of the plug-in specification) in a fresh copy of Papyrus Desktop 7.1.0 with the features installed from their update site, run `plugin/test.sh`. Papyrus opens a window while they run; see [For developers](docs/PAPYRUS_PLUGIN.md#for-developers).
 
 `.mvn/jvm.config` silences the `sun.misc.Unsafe` warnings that Maven 3.9 prints on JDK 24 and later. It sets `--sun-misc-unsafe-memory-access=allow`. It also sets `-XX:+IgnoreUnrecognizedVMOptions`, so that JDKs older than 23, which do not know that option, still start.
 
@@ -250,7 +250,7 @@ Commit the declarative inputs, released profile, semantic models, and any diagra
 
 ### Status in Papyrus
 
-The OntoUML profile has been applied in Papyrus 7.1.0 and used to stereotype classes and associations. With the OntoUML validation feature 1.0, Papyrus's own **Validate model** runs the OntoUML rules; `plugin/test.sh` checks this in Papyrus Desktop 7.1.0 against acceptance tests AT-01 to AT-15 of [docs/PAPYRUS_VALIDATION_PLUGIN.md](docs/PAPYRUS_VALIDATION_PLUGIN.md). Optional class coloring is specified there as 1.1 and is not implemented yet. The previous Research profile was also checked by hand in Papyrus 7.1.0: applying the profile, saving the model, running native validation and reloading the result in the validator. The standalone build, generation and validation are covered by `mvn test` and `./scripts/smoke.sh`.
+The OntoUML profile has been applied in Papyrus 7.1.0 and used to stereotype classes and associations. With the OntoUML validation feature 1.0, Papyrus's own **Validate model** runs the OntoUML rules; `plugin/test.sh` checks this in Papyrus Desktop 7.1.0 against acceptance tests AT-01 to AT-15 of [docs/PAPYRUS_VALIDATION_PLUGIN.md](docs/PAPYRUS_VALIDATION_PLUGIN.md), and the optional class coloring feature 1.1 against AT-16 to AT-26. The previous Research profile was also checked by hand in Papyrus 7.1.0: applying the profile, saving the model, running native validation and reloading the result in the validator. The standalone build, generation and validation are covered by `mvn test` and `./scripts/smoke.sh`.
 
 ## Licenses and third-party notices
 

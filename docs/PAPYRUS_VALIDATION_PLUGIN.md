@@ -1,9 +1,9 @@
 # Specification: OntoUML validation and coloring plug-in for Papyrus
 
-Status: **1.0 (validation) implemented**. AT-01–AT-15 pass in Papyrus Desktop
-7.1.0 (`plugin/test.sh`), and the spike results are recorded in appendix A.
-**1.1 (coloring) is not implemented**: sections 6 and AT-16–AT-26 still specify
-future work. User documentation: [PAPYRUS_PLUGIN.md](PAPYRUS_PLUGIN.md).
+Status: **1.0 (validation) and 1.1 (coloring) implemented**. AT-01–AT-15 pass
+in Papyrus Desktop 7.1.0 with the validation feature alone, and AT-16–AT-26 pass
+with the coloring feature added (`plugin/test.sh`). The spike results are
+recorded in appendix A. User documentation: [PAPYRUS_PLUGIN.md](PAPYRUS_PLUGIN.md).
 Baseline: Papyrus Desktop 7.1.0 and the profile and rules distributed in this
 repository. Date: 2026-12-02.
 
@@ -614,7 +614,11 @@ resources and references to editor objects no later than section 3.3 requires.
 The implementation shall provide these logical deliverables. The 1.0 bundle
 IDs are `org.example.ontouml.validation.core` (validation core),
 `org.example.ontouml.validation.papyrus` (Papyrus adapter), and the feature
-`org.example.ontouml.validation`. The build is `plugin/build.sh` (section 10):
+`org.example.ontouml.validation`. 1.1 adds the bundle
+`org.example.ontouml.coloring.papyrus` (the calculator, package
+`org.example.ontouml.coloring`, and the Papyrus coloring service) in the
+separate feature `org.example.ontouml.coloring`, which requires the validation
+feature. The build is `plugin/build.sh` (section 10):
 
 - A reusable validation-core OSGi bundle containing the shared engine, the
   resolver, the OCL/EVL resources, and the rule inventory, with no Eclipse UI
@@ -780,7 +784,7 @@ in appendix A before continuing step 3. Do not mix snapshot OCL with live EVL.
 ## Appendix A. Open decisions
 
 These are the items this specification deferred. A1–A5 are closed by the 1.0
-implementation, with the results recorded below; A6 remains open for 1.1.
+implementation and A6 by 1.1, with the results recorded below.
 Closed choices are written as requirements in the sections cited.
 
 | ID | Decision | Default in this spec | When |
@@ -790,7 +794,7 @@ Closed choices are written as requirements in the sections cited.
 | A3 | Whether a UML-metaclass constraint is also invoked for stereotype applications | Must not be; each rule reports once against the base element | **Closed (Spike A)**: it is not. Every marker targets the base element, never a stereotype application (AT-05), and each finding appears once (AT-02 parity with the CLI). |
 | A4 | Whether Papyrus creates and clears markers for controlled sub-models in the validated tree | If not, 1.0 documents the combination as unsupported | **Closed (Spike A)**: supported. Elements in a sub-model controlled with Papyrus's Control command are validated with the model. Their markers are created on the validated model's file, cleared like the others, and match the CLI before and after reopening (test A4). |
 | A5 | Whether Classic OCL can call the resolver (`effectiveRestrictedTo` or equivalent) without rewriting every invariant | Required design is the resolver. Snapshot of filled tags is fallback only, then both hosts use it; do not mix | **Closed (step 1)**: yes. A custom Classic OCL environment adds the helper operation `effectiveRestrictedTo()` to OntoUMLClass, and its evaluation calls the resolver. The invariants replace `restrictedTo` with that call and are otherwise unchanged. No snapshot is used. |
-| A6 | Representation of the coloring enablement flag in the root `.notation` file | Annotation or Papyrus named style; not the semantic model | Spike B (1.1) |
+| A6 | Representation of the coloring enablement flag in the root `.notation` file | Annotation or Papyrus named style; not the semantic model | **Closed (Spike B)**: a root `EAnnotation` with source `org.example.ontouml/coloring` (detail `scheme`) among the contents of the root model's `.notation` resource. It is added and removed by undoable commands, saved with the notation, and survives closing, reopening and copying the files to another folder (AT-26); the `.uml` file is unchanged. Further results: fills are written as solid notation fills with no gradient and zero transparency, and a fill that equals the notation default (white) carries Papyrus's CSS force-value annotation, so a stylesheet does not override it (AT-16, AT-20). Load-time reconciliation writes through an unprotected transaction and reports the change through a saveable part registered with Papyrus's save-and-dirty service, so the editor is dirty without an undo entry (AT-25). The edit trigger is inactive until the editor has opened, because other Papyrus services run commands during startup that Papyrus then drops from the undo history. |
 
 Not open: resolver-aware evaluation (section 5.1); generated inventory plus
 severity overlay (section 4.1); coloring deferred to 1.1; multiple profile

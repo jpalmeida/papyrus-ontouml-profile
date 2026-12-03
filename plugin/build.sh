@@ -8,7 +8,8 @@
 # p2 publisher runs in a private APFS clone of it under target/plugin. The third-party bundles that
 # Papyrus lacks are downloaded once and checked against plugin/thirdparty.txt.
 #
-# Output: target/plugin/site, a p2 repository with the feature org.example.ontouml.validation, and
+# Output: target/plugin/site, a p2 repository with the features org.example.ontouml.validation (1.0)
+# and the optional org.example.ontouml.coloring (1.1), and
 # the same repository zipped as target/plugin/ontouml-validation-site.zip.
 # Needs macOS, a JDK 21 or newer, Maven 3.9 and curl (the CLI build's prerequisites).
 set -euo pipefail
@@ -80,32 +81,51 @@ manifest "$plugin/bundles/org.example.ontouml.validation.papyrus/META-INF/MANIFE
 jar --create --file "$work/repo/plugins/org.example.ontouml.validation.papyrus_$version.jar" \
     --manifest "$adapter/META-INF/MANIFEST.MF" -C "$adapter/classes" .
 
-# 5. The feature, listing the exact bundle versions.
-feature="$work/build/feature"
-mkdir -p "$feature"
-plugins=""
-for entry in "org.example.ontouml.validation.core $version" "org.example.ontouml.validation.papyrus $version" \
-        "${thirdparty[@]}"; do
-    set -- $entry
-    plugins+="   <plugin id=\"$1\" version=\"$2\" unpack=\"false\"/>"$'\n'
-done
+# 5. The optional coloring adapter (1.1): the UI-independent calculator and the Papyrus service.
+coloring_version="1.1.0.$qualifier"
+coloring="$work/build/coloring"
+mkdir -p "$coloring/classes" "$coloring/META-INF"
+javac --release 21 -nowarn -encoding UTF-8 -cp "$core/classes:$classpath" -d "$coloring/classes" \
+    "$repo"/src/main/java/org/example/ontouml/coloring/*.java \
+    $(find "$plugin/bundles/org.example.ontouml.coloring.papyrus/src" -name '*.java')
+cp "$plugin/bundles/org.example.ontouml.coloring.papyrus/plugin.xml" "$repo/LICENSE" "$coloring/classes/"
+sed "s/1\.1\.0\.qualifier/$coloring_version/" "$plugin/bundles/org.example.ontouml.coloring.papyrus/META-INF/MANIFEST.MF" \
+    > "$coloring/META-INF/MANIFEST.MF"
+jar --create --file "$work/repo/plugins/org.example.ontouml.coloring.papyrus_$coloring_version.jar" \
+    --manifest "$coloring/META-INF/MANIFEST.MF" -C "$coloring/classes" .
+
+# 6. The features, listing the exact bundle versions.
 ruleset=$(python3 -c "import json,sys; d=json.load(open(sys.argv[1]))['ruleSet']; print(d['version'])" "$repo/rules/ontouml.rules.json")
 profiles=$(python3 -c "import json,sys; print(', '.join(json.load(open(sys.argv[1]))['ruleSet']['profiles']))" "$repo/rules/ontouml.rules.json")
-python3 - "$plugin/features/org.example.ontouml.validation/feature.xml" "$feature/feature.xml" "$version" "$plugins" "$ruleset" "$profiles" <<'EOF'
-import sys
+feature() { # id, version, then "bundle version" entries
+    local id="$1" feature_version="$2" plugins="" dir="$work/build/feature-$1"
+    shift 2
+    for entry in "$@"; do
+        set -- $entry
+        plugins+="   <plugin id=\"$1\" version=\"$2\" unpack=\"false\"/>"$'\n'
+    done
+    mkdir -p "$dir"
+    python3 - "$plugin/features/$id/feature.xml" "$dir/feature.xml" "$feature_version" "$plugins" "$ruleset" "$profiles" <<'PY'
+import re, sys
 source, target, version, plugins, ruleset, profiles = sys.argv[1:]
 text = open(source, encoding="utf-8").read()
-text = text.replace('version="1.0.0.qualifier"', f'version="{version}"').replace("@PLUGINS@\n", plugins)
+text = re.sub(r'version="1\.[01]\.0\.qualifier"', f'version="{version}"', text, count=1).replace("@PLUGINS@\n", plugins)
 text = text.replace("@RULESET@", ruleset).replace("@PROFILES@", profiles)
 open(target, "w", encoding="utf-8").write(text)
-EOF
-cp "$repo/LICENSE" "$repo/THIRD_PARTY_NOTICES.md" "$feature/"
-cp "$repo/third-party/EPL-2.0.txt" "$feature/"
-cp "$repo/third-party/commons-collections-3.2.2/META-INF/LICENSE.txt" "$feature/commons-collections-LICENSE.txt"
-cp "$repo/third-party/commons-collections-3.2.2/META-INF/NOTICE.txt" "$feature/commons-collections-NOTICE.txt"
-(cd "$feature" && jar --create --file "$work/repo/features/org.example.ontouml.validation_$version.jar" .)
+PY
+    cp "$repo/LICENSE" "$dir/"
+    echo "$dir"
+}
+dir=$(feature org.example.ontouml.validation "$version" "org.example.ontouml.validation.core $version" \
+    "org.example.ontouml.validation.papyrus $version" "${thirdparty[@]}")
+cp "$repo/THIRD_PARTY_NOTICES.md" "$repo/third-party/EPL-2.0.txt" "$dir/"
+cp "$repo/third-party/commons-collections-3.2.2/META-INF/LICENSE.txt" "$dir/commons-collections-LICENSE.txt"
+cp "$repo/third-party/commons-collections-3.2.2/META-INF/NOTICE.txt" "$dir/commons-collections-NOTICE.txt"
+(cd "$dir" && jar --create --file "$work/repo/features/org.example.ontouml.validation_$version.jar" .)
+dir=$(feature org.example.ontouml.coloring "$coloring_version" "org.example.ontouml.coloring.papyrus $coloring_version")
+(cd "$dir" && jar --create --file "$work/repo/features/org.example.ontouml.coloring_$coloring_version.jar" .)
 
-# 6. Publish the p2 repository with Papyrus's own publisher, in a private clone of Papyrus.
+# 7. Publish the p2 repository with Papyrus's own publisher, in a private clone of Papyrus.
 clone="$work/papyrus/Papyrus.app"
 if [[ ! -d "$clone" ]]; then
     mkdir -p "$work/papyrus"
@@ -126,5 +146,5 @@ site="file:$work/site"
     || { cat "$work/publish.log" >&2; exit 1; }
 rm -f "$work/ontouml-validation-site.zip"
 (cd "$work/site" && zip -q -r "$work/ontouml-validation-site.zip" .)
-echo "Published org.example.ontouml.validation $version to $work/site"
+echo "Published org.example.ontouml.validation $version and org.example.ontouml.coloring $coloring_version to $work/site"
 echo "and to the archive $work/ontouml-validation-site.zip"

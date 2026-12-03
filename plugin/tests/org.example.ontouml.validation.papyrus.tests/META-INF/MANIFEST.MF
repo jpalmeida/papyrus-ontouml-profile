@@ -35,4 +35,9 @@ Require-Bundle: org.eclipse.core.runtime,
  org.eclipse.papyrus.infra.services.validation,
  org.eclipse.papyrus.views.modelexplorer,
  org.example.ontouml.validation.core;resolution:=optional,
- org.example.ontouml.validation.papyrus;resolution:=optional
+ org.example.ontouml.validation.papyrus;resolution:=optional,
+ org.example.ontouml.coloring.papyrus;resolution:=optional,
+ org.eclipse.papyrus.infra.gmfdiag.css;resolution:=optional,
+ org.eclipse.papyrus.infra.gmfdiag.css.model;resolution:=optional,
+ org.eclipse.emf.workspace,
+ org.eclipse.core.commands

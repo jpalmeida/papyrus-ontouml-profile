@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feature
+      id="org.example.ontouml.coloring"
+      label="OntoUML class coloring for Papyrus"
+      version="1.1.0.qualifier"
+      provider-name="OntoUML profile for Papyrus">
+
+   <description>
+Optional: fills OntoUML classes in Papyrus diagrams by their effective ontological nature, once
+you enable coloring for a model (OntoUML menu in Model Explorer or a diagram). Fills are written
+to the model's .notation file; the .uml file is never changed. Requires OntoUML validation for
+Papyrus; uninstalling this feature does not affect validation.
+   </description>
+
+   <copyright>
+Copyright (c) the OntoUML profile for Papyrus contributors. MIT License.
+   </copyright>
+
+   <license url="https://opensource.org/license/mit">
+MIT License. See LICENSE in this feature.
+   </license>
+
+   <requires>
+      <import feature="org.example.ontouml.validation" version="1.0.0" match="greaterOrEqual"/>
+      <import plugin="org.eclipse.papyrus.infra.gmfdiag.css" version="7.1.0" match="equivalent"/>
+   </requires>
+
+@PLUGINS@
+</feature>

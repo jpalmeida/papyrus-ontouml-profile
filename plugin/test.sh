@@ -3,7 +3,10 @@
 # as a user would install it from the update site (AT-15), and runs the acceptance tests
 # (AT-01 to AT-15) in that Papyrus. The report is target/plugin/test/acceptance.txt.
 #
-#   plugin/test.sh [-only AT-03,AT-04] [PAPYRUS_APP]
+#   plugin/test.sh [-only AT-03,AT-16] [PAPYRUS_APP]
+#
+# AT-01..AT-15 run with the validation feature alone; AT-16..AT-26 then run with the coloring
+# feature added.
 #
 # Papyrus opens a window while the tests run. /Applications/Papyrus.app is never changed.
 set -euo pipefail
@@ -55,24 +58,36 @@ p2 -application org.eclipse.equinox.p2.director -repository "file:$test/site" \
     -destination "$eclipse" -profile org.eclipse.papyrus
 
 report="$test/acceptance.txt"
-"$clone/Contents/MacOS/papyrus-desktop" -nosplash -consoleLog -data "$test/workspace" \
-    -application org.example.ontouml.validation.papyrus.tests.app \
-    -repo "$repo" -report "$report" ${only[@]+"${only[@]}"} > "$test/papyrus.log" 2>&1 || true
-if [[ ! -s "$report" ]]; then
-    echo "The acceptance tests did not run; see $test/papyrus.log" >&2
-    tail -40 "$test/papyrus.log" >&2
-    exit 1
-fi
+: > "$report"
+run_suite() { # suite name; appends to the report
+    local part="$test/acceptance-$1.txt"
+    "$clone/Contents/MacOS/papyrus-desktop" -nosplash -consoleLog -clean -data "$test/workspace-$1" \
+        -application org.example.ontouml.validation.papyrus.tests.app \
+        -repo "$repo" -report "$part" -suite "$1" ${only[@]+"${only[@]}"} > "$test/papyrus-$1.log" 2>&1 || true
+    if [[ ! -s "$part" ]]; then
+        echo "FAIL $1: the acceptance tests did not run; see $test/papyrus-$1.log" | tee -a "$report" >&2
+        tail -40 "$test/papyrus-$1.log" >&2
+        return
+    fi
+    cat "$part" >> "$report"
+}
+
+# 1.0: validation alone. 1.1: the optional coloring feature added to it.
+run_suite validation
+p2 -application org.eclipse.equinox.p2.director -repository "file:$work/site" \
+    -installIU org.example.ontouml.coloring.feature.group -destination "$eclipse" -profile org.eclipse.papyrus
+run_suite coloring
 grep -E "^(PASS|FAIL)" "$report" | cut -c1-200
 
-# Removal, as Installation Details > Uninstall does: no bundle of the feature stays configured.
-p2 -application org.eclipse.equinox.p2.director -uninstallIU org.example.ontouml.validation.feature.group \
+# Removal, as Installation Details > Uninstall does: no bundle of either feature stays configured.
+p2 -application org.eclipse.equinox.p2.director \
+    -uninstallIU org.example.ontouml.coloring.feature.group,org.example.ontouml.validation.feature.group \
     -destination "$eclipse" -profile org.eclipse.papyrus
 bundles="$eclipse/configuration/org.eclipse.equinox.simpleconfigurator/bundles.info"
-if grep -E "^(org\.example\.ontouml\.validation\.(core|papyrus)|org\.eclipse\.epsilon|org\.apache\.commons\.collections)," "$bundles"; then
+if grep -E "^(org\.example\.ontouml\.(validation|coloring)\.(core|papyrus)|org\.eclipse\.epsilon|org\.apache\.commons\.collections)," "$bundles"; then
     echo "FAIL uninstall: bundles remain configured" | tee -a "$report" >&2
 else
-    echo "PASS uninstall: the feature's bundles are no longer configured" | tee -a "$report"
+    echo "PASS uninstall: the features' bundles are no longer configured" | tee -a "$report"
 fi
 if grep -q "^FAIL" "$report"; then
     echo "Acceptance tests failed: $report" >&2

@@ -58,7 +58,7 @@ import org.example.ontouml.validation.papyrus.ValidationProbe;
  * Desktop with the feature installed from its update site. Each test drives the real editor and the
  * commands behind Validation > Validate model / Validate subtree, and reads the workspace markers.
  */
-final class AcceptanceTests {
+final class AcceptanceTests implements Suite {
     @Retention(RetentionPolicy.RUNTIME)
     @Target(ElementType.METHOD)
     @interface Test {
@@ -77,7 +77,8 @@ final class AcceptanceTests {
         this.h = harness;
     }
 
-    void setUp() throws Exception {
+    @Override
+    public void setUp() throws Exception {
         rules = RuleSet.load(RuleSource.bundled());
         h.ruleIds.addAll(rules.inventory().ids());
         h.ruleIds.add(FAILURE);
@@ -88,12 +89,14 @@ final class AcceptanceTests {
         }
     }
 
-    void tearDown() {
+    @Override
+    public void tearDown() {
         h.closeAll();
     }
 
     /** Observations to keep in the report (spike results), cleared after each test. */
-    String notes() {
+    @Override
+    public String notes() {
         String text = notes.isEmpty() ? "" : "\n    note: " + String.join("\n    note: ", notes);
         notes.clear();
         return text;
@@ -211,7 +214,7 @@ final class AcceptanceTests {
     }
 
     /** A content fingerprint of a resource that reads the model without serializing or notifying. */
-    private static String fingerprint(Resource resource) {
+    static String fingerprint(Resource resource) {
         var text = new StringBuilder();
         for (var contents = resource.getAllContents(); contents.hasNext();) {
             EObject object = contents.next();

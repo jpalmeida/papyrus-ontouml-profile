@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+   <!-- One coloring service per Papyrus editor: listeners and indexes live and die with it. -->
+   <extension point="org.eclipse.papyrus.infra.core.service">
+      <service
+            classname="org.example.ontouml.coloring.papyrus.ColoringService"
+            id="org.example.ontouml.coloring.papyrus.ColoringService"
+            description="OntoUML class coloring (OntoUML validation for Papyrus 1.1)"
+            priority="1"
+            startKind="startup">
+         <dependsOn serviceKeyRef="org.eclipse.papyrus.infra.core.resource.ModelSet"/>
+         <dependsOn serviceKeyRef="org.eclipse.emf.transaction.TransactionalEditingDomain"/>
+         <dependsOn serviceKeyRef="org.eclipse.papyrus.infra.ui.lifecycleevents.ISaveAndDirtyService"/>
+      </service>
+   </extension>
+
+   <extension point="org.eclipse.ui.commands">
+      <category id="org.example.ontouml.commands" name="OntoUML"/>
+      <command id="org.example.ontouml.coloring.enable" categoryId="org.example.ontouml.commands"
+            name="Enable OntoUML Class Coloring"
+            description="Fill OntoUML classes in this model's diagrams by their effective ontological nature"/>
+      <command id="org.example.ontouml.coloring.disable" categoryId="org.example.ontouml.commands"
+            name="Disable OntoUML Class Coloring"
+            description="Stop updating OntoUML class fills; existing fills are kept"/>
+      <command id="org.example.ontouml.coloring.apply" categoryId="org.example.ontouml.commands"
+            name="Apply Colors to Existing Diagrams"
+            description="Load this model's diagrams and bring every OntoUML class fill up to date"/>
+   </extension>
+
+   <extension point="org.eclipse.ui.handlers">
+      <handler commandId="org.example.ontouml.coloring.enable"
+            class="org.example.ontouml.coloring.papyrus.ColoringHandler$Enable"/>
+      <handler commandId="org.example.ontouml.coloring.disable"
+            class="org.example.ontouml.coloring.papyrus.ColoringHandler$Disable"/>
+      <handler commandId="org.example.ontouml.coloring.apply"
+            class="org.example.ontouml.coloring.papyrus.ColoringHandler$Apply"/>
+   </extension>
+
+   <extension point="org.eclipse.ui.menus">
+      <menuContribution locationURI="popup:org.eclipse.papyrus.views.modelexplorer.modelexplorer.popup?after=tools">
+         <menu id="org.example.ontouml.menu.explorer" label="OntoUML">
+            <command commandId="org.example.ontouml.coloring.enable" style="push"/>
+            <command commandId="org.example.ontouml.coloring.disable" style="push"/>
+            <command commandId="org.example.ontouml.coloring.apply" style="push"/>
+         </menu>
+      </menuContribution>
+      <menuContribution locationURI="popup:org.eclipse.gmf.runtime.diagram.ui.DiagramEditorContextMenu">
+         <menu id="org.example.ontouml.menu.diagram" label="OntoUML">
+            <command commandId="org.example.ontouml.coloring.enable" style="push"/>
+            <command commandId="org.example.ontouml.coloring.disable" style="push"/>
+            <command commandId="org.example.ontouml.coloring.apply" style="push"/>
+         </menu>
+      </menuContribution>
+   </extension>
+</plugin>

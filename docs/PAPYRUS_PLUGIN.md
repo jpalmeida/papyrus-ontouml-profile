@@ -7,8 +7,9 @@ ordinary validation markers in **Problems** and **Model Validation**, on
 to check a model. The command-line validator is still available for headless
 use and CI.
 
-This guide covers release **1.0**, which is validation only. Optional class
-coloring is planned for 1.1 and is not part of this feature. The design is in
+This guide covers release **1.0**, validation, and release **1.1**, which adds
+optional class coloring as a separate feature (see
+[Color classes by nature](#color-classes-by-nature)). The design is in
 [PAPYRUS_VALIDATION_PLUGIN.md](PAPYRUS_VALIDATION_PLUGIN.md).
 
 ## Supported versions
@@ -37,8 +38,9 @@ coloring is planned for 1.1 and is not part of this feature. The design is in
 2. In Papyrus, choose **Help → Install New Software…**, then **Add… →
    Archive…** and select `ontouml-validation-site.zip`. You can also choose
    **Local…** and select the `target/plugin/site` folder.
-3. Under **OntoUML for Papyrus**, check **OntoUML validation for Papyrus** and
-   finish the wizard. The feature is not signed, so Papyrus asks for trust
+3. Under **OntoUML for Papyrus**, check **OntoUML validation for Papyrus**. To
+   color classes by nature too, also check **OntoUML class coloring for
+   Papyrus**. Then finish the wizard. The feature is not signed, so Papyrus asks for trust
    before it installs; accept to continue. Restart Papyrus when asked.
 
 The feature brings everything it needs. It does not need Maven, this
@@ -128,11 +130,100 @@ turned off, because it reports validations that could not run (see below).
   or file concerned. The full details are in the **Error Log** view. This
   marker is never a pass. Fix the cause and validate again.
 
-## Remove the feature
+## Color classes by nature
+
+With the **OntoUML class coloring for Papyrus** feature installed, Papyrus can
+fill OntoUML classes in diagrams by their ontological nature. Coloring is off
+until you turn it on for a model.
+
+### Turn coloring on or off
+
+Right-click in **Model Explorer** or on a diagram of the model and open the
+**OntoUML** menu:
+
+- **Enable OntoUML Class Coloring** fills every OntoUML class shape in the
+  model's loaded diagrams and keeps the fills up to date from then on.
+- **Disable OntoUML Class Coloring** stops the updates. The fills stay as they
+  are; there is no command that restores earlier fills.
+- **Apply Colors to Existing Diagrams** loads all of the model's diagrams,
+  including those of controlled sub-models, and brings every fill up to date.
+
+The menu is available only for models whose root applies the OntoUML profile.
+Enabling, disabling and applying are each one step that **Edit → Undo**
+reverses, fills included. The setting is stored in the model's `.notation`
+file, so it travels with the model's diagrams when you share them. It is never
+stored in the `.uml` file or in preferences.
+
+### The palette
+
+The fill depends on the class's effective natures, that is, its stored
+`restrictedTo`, or the default of its stereotype or the natures inherited from
+its ultimate sortal when nothing is stored (see
+[What the rules see](#what-the-rules-see)). Ultimate sortals («kind»,
+«collective», «quantity», «relator», «intrinsicMode», «extrinsicMode»,
+«quality», «event», «situation», «abstract» and «type») get the main tone. Every other OntoUML
+class, such as a «subkind», «role», «phase», «category» or «mixin», gets the
+light tone.
+
+| Natures | Main tone | Light tone |
+| --- | --- | --- |
+| Functional complex, collective, quantity | `#FF99A3` | `#FFDADD` |
+| Intrinsic mode, quality, extrinsic mode | `#70D7FF` | `#C0EDFF` |
+| Relator | `#99FF99` | `#D3FFD3` |
+| Event | `#FFFF80` | `#FFFFCC` |
+| Situation | `#FFBF80` | `#FFE5CC` |
+| Type | `#A6A6FF` | `#DADAFF` |
+| Abstract | `#FFFFFF` | `#FFFFFF` |
+
+A class whose natures all have one color gets that color, so a «category»
+restricted to functional complexes and collectives is light pink. Gray
+(`#E0E0E0`) means coloring worked, and the class is one of these:
+
+- it has no effective natures, for example a «category» with nothing stored;
+- its natures have different colors, for example functional complex and
+  relator;
+- it has more than one OntoUML class stereotype.
+
+Gray never means that something went wrong. When the natures cannot be worked
+out, for example because an ancestor is in a model file that cannot be loaded,
+the fill is left as it was, and the status line and the **Error Log** report
+the failure. Classes without an OntoUML stereotype keep their fill.
+
+### What changes, and when
+
+- **Your diagrams change, so Save writes them.** Enabling coloring, and any later
+  edit that changes a class's natures, changes fills in the `.notation` file.
+  The editor becomes dirty even if you only changed a stereotype or a
+  generalization, and **Save** writes the new fills. Coloring never saves by
+  itself and never changes the `.uml` file.
+- **Edits recolor at once.** Changing a stereotype, `restrictedTo` or a
+  generalization recolors the class and every class that inherits from it, in
+  every diagram of the model, including diagrams in closed tabs. **Undo** and
+  **Redo** reverse the edit and its fills together. Edits to a referenced model
+  made in the same editor are seen as well.
+- **Opening a model.** If a referenced model changed since you last saved, so
+  that some fills are out of date, Papyrus updates them when the model opens.
+  The status line says so, the editor is dirty, and there is nothing to undo.
+  Save to keep them. A model whose fills are up to date opens clean.
+- **Scope.** Only the model's own diagrams change, including those of
+  controlled sub-models. Diagrams of referenced models and of unrelated models
+  are never changed. Read-only `.notation` files are skipped and listed on the
+  status line and in the **Error Log**.
+- **Stylesheets and manual fills.** While coloring is on, the scheme's solid
+  fill wins over CSS stylesheets and gradients on OntoUML class shapes, and a
+  fill you set by hand on such a shape is replaced at the next update. Labels,
+  borders, fonts, compartments and other shapes are not touched.
+- **Removing a stereotype or disabling coloring** leaves the class's current
+  fill as it is.
+- **Validation** is unaffected: it never changes fills, even with coloring on.
+
+## Remove the features
 
 Choose **Help → About Papyrus → Installation Details**. In **Installed
-Software**, select **OntoUML validation for Papyrus** and click
-**Uninstall…**, then restart Papyrus. Markers from earlier validations stay in
+Software**, select **OntoUML validation for Papyrus** (and **OntoUML class
+coloring for Papyrus**, if installed) and click **Uninstall…**, then restart
+Papyrus. You can uninstall coloring alone and keep validation. Fills that
+coloring wrote stay in the `.notation` files. Markers from earlier validations stay in
 the workspace until you delete them with **Validation → Remove markers from
 model** or validate again. The models themselves are unchanged, because the
 feature never writes to them.
@@ -145,27 +236,33 @@ feature never writes to them.
 | `plugin/bundles/org.example.ontouml.validation.core` | The manifest that packages the core and `rules/` as an OSGi bundle. |
 | `plugin/bundles/org.example.ontouml.validation.papyrus` | The Papyrus adapter. It provides a validation hook that evaluates once per run, one generated EMF Validation constraint per rule that publishes the run's findings, and the execution-failure constraint. |
 | `plugin/features/org.example.ontouml.validation` | The feature, including Epsilon 2.9.0 and Commons Collections 3.2.2, which are pinned in `plugin/thirdparty.txt`. |
+| `src/main/java/org/example/ontouml/coloring` | The 1.1 color calculator: palette and fill of a class from its effective natures, with no user interface. Unit-tested by `ClassColorsTest`. |
+| `plugin/bundles/org.example.ontouml.coloring.papyrus` | The 1.1 coloring adapter: the calculator plus a Papyrus service, one per editor, with the edit trigger, load-time reconciliation, the setting and the **OntoUML** menu commands. |
+| `plugin/features/org.example.ontouml.coloring` | The optional coloring feature. It requires the validation feature. |
 | `plugin/tests/org.example.ontouml.validation.papyrus.tests` | The acceptance tests, which run in Papyrus. |
 
-`plugin/build.sh` builds the feature without Tycho. It compiles both bundles
+`plugin/build.sh` builds both features without Tycho. It compiles the bundles
 against the plug-ins of the pinned Papyrus 7.1.0 installation and generates
 the adapter's `plugin.xml` from the rule inventory (`Main plugin-xml`). It then
 publishes the p2 site with Papyrus's own publisher, which runs in a copy of
 Papyrus under `target/`. The bundle qualifier is the time of the last commit.
 
 `plugin/test.sh` runs the acceptance tests. It builds the site, makes a fresh
-copy of Papyrus and installs the feature into it with the p2 director, as an
-update-site install would. It then installs the test bundle and runs the tests
-in a Papyrus window, finally uninstalls the feature and checks that no bundle
-is left configured. The tests open the models in the real editor and run the
+copy of Papyrus and installs the validation feature into it with the p2
+director, as an update-site install would. It then installs the test bundle and
+runs AT-01 to AT-15 in a Papyrus window. It then adds the coloring feature,
+runs AT-16 to AT-26, and finally uninstalls both features and checks that no
+bundle is left configured. The tests open the models in the real editor and run the
 commands behind **Validate model** and **Validate subtree**. They then read
 the workspace markers, Papyrus's marker and decoration services, and the
-diagram's decoration layer. They cover AT-01 to AT-15 of the specification,
-marker visibility, and controlled sub-models. The report is
+diagram's decoration layer. They cover AT-01 to AT-26 of the specification,
+marker visibility, and controlled sub-models. The coloring tests use the
+**OntoUML** menu commands and check notation fills, rendered figures, the undo
+history and the editor's dirty state. The report is
 `target/plugin/test/acceptance.txt`. To run only some tests, pass their IDs:
 
 ```bash
-plugin/test.sh -only AT-03,AT-04
+plugin/test.sh -only AT-03,AT-16
 ```
 
 `/Applications/Papyrus.app` itself is never changed.
